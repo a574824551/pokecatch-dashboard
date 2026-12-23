@@ -1,0 +1,201 @@
+const REG=['关都','城都','丰缘','神奥','合众','卡洛斯'], END=[151,251,386,493,649,721], OFFSET=[0,14,31,48,66,84];
+const TYPES={normal:'一般',fire:'火',water:'水',grass:'草',electric:'电',ice:'冰',fighting:'格斗',poison:'毒',ground:'地面',flying:'飞行',psychic:'超能',bug:'虫',rock:'岩石',ghost:'幽灵',dragon:'龙',dark:'恶',steel:'钢',fairy:'妖精'};
+const GRADES=['普通','少见','稀有','传说','至尊'];
+const kind={chapter_raid:'团战',wild:'野外',spot:'地点',milestone:'成就',casino:'推币',geode:'晶洞'};
+const cn=id=>DB.mon[id]?.[0]||'#'+id, nfmt=n=>n==null?'—':n.toLocaleString('zh-CN'), pad=n=>String(n).padStart(2,'0');
+const stamp=ms=>{const d=new Date(ms+28800000);return pad(d.getUTCMonth()+1)+'/'+pad(d.getUTCDate())+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const region=i=>i==null||i<0||i>=102?-1:OFFSET.filter(n=>n<=i).length-1;
+const route=i=>region(i)<0?'未知章节':REG[region(i)]+' '+pad(i+1-OFFSET[region(i)]);
+const locationInfo=id=>(DB.where[id]||'暂无位置记录').replace(/Ch\.([0-9]+) /g,(_,n)=>route(Number(n)-1)+' ');
+const MINE_NAMES={galleries:'普通坑道',flooded:'水淹',volcanic:'火山',crystal:'水晶',dark:'幽暗',ancient:'远古'};
+const mineName=k=>Object.hasOwn(MINE_NAMES,k)?MINE_NAMES[k]:'未知坑位';
+function validMines(m){
+  if(!m||typeof m!=='object'||!Array.isArray(m.slots))return null;
+  const safe=(n,max,min=0)=>Number.isSafeInteger(n)&&n>=min&&n<=max?n:null;
+  const pit=v=>typeof v==='string'&&Object.hasOwn(MINE_NAMES,v)?v:null;
+  const list=(a,n)=>Array.isArray(a)?a.slice(0,n):[];
+  const sanitize=(v,n)=>list(v,n).filter(x=>Array.isArray(x)&&safe(x[0],999999,1))
+    .map(x=>[x[0],safe(x[1],100,1),safe(x[2],5),+(x[3]===1||x[3]===true)]);
+  const slots=list(m.slots,4).filter(x=>safe(x?.index,4,1)).map(x=>({
+    index:x.index,theme:pit(x.theme),next:pit(x.next),status:['idle','active','ready'].includes(x.status)?x.status:null,
+    end:safe(x.end,8500000000000000,1),team:sanitize(x.team,3)
+  }));
+  const friends=!Array.isArray(m.friends)?null:list(m.friends,2000).filter(x=>safe(x?.id,999999,1)).map(x=>({
+    no:safe(x.no,2000,1),id:x.id,level:safe(x.level,100,1),rank:safe(x.rank,5),shiny:+(x.shiny===1||x.shiny===true),
+    bonus:safe(x.bonus,100),state:['ready','used','busy','locked'].includes(x.state)?x.state:'unknown'
+  }));
+  const limit=safe(m.limit,100);
+  return {remaining:safe(m.remaining,limit??100),limit,resetAt:safe(m.resetAt,8500000000000000,1),slots,used:sanitize(m.used,60),friends,partial:m.partial===true};
+}
+function mineLines(m){
+  if(!m)return ['矿坑和好友 · 旧摘要或未读取'];
+  const status={idle:'空闲',active:'探险中',ready:'待领取'};
+  const lines=['地下剩余 '+(m.remaining??'—')+'/'+(m.limit??'—')+' 趟'+(m.resetAt?' · '+stamp(m.resetAt)+' 刷新':'')];
+  for(const slot of m.slots)lines.push(slot.index+'号 '+mineName(slot.theme)+' '+(status[slot.status]||'未知')+(slot.end?' '+stamp(slot.end):'')+(slot.next?' → '+mineName(slot.next):'')+(slot.team.length?' · '+slot.team.map(tagMon).join('、'):''));
+  if(m.used.length)lines.push('今日已派或在外 '+m.used.map(tagMon).join('、'));
+  const f=m.friends;
+  if(!f)return [...lines,'未读取借宠。打开地下通道选队的「好友借出的」再提取。'];
+  const ready=f.filter(x=>x.state==='ready').sort((x,y)=>y.rank-x.rank||y.level-x.level);
+  lines.push('可借 '+ready.length+'/'+f.length+(m.partial?' · 名单可能不全':'')+' · '+ready.map(x=>'#'+x.no+' '+tagMon([x.id,x.level,x.rank,x.shiny])+(x.bonus==null?'':' +'+x.bonus+'%')).join(' / '));
+  return lines;
+}
+function validCopy(raw){
+  if(raw?.schema!=='pc-view-1')throw Error('请选择“PokeCatch-”开头的进度摘要。');
+  const list=x=>Array.isArray(x)?x:[], pos=x=>Number.isSafeInteger(x)&&x>=0?x:null, ids=x=>list(x).filter(n=>pos(n)>0);
+  if(!pos(raw.at)||raw.at>8500000000000000||!Array.isArray(raw.mons)||!Array.isArray(raw.dex))throw Error('摘要缺少必填信息。');
+  const out={schema:'pc-view-1',special:!!raw.special,mons:[],gems:null,mega:null,eggs:[],parents:[],hits:null,eggNext:null};
+  for(const k of ['at','chapter','zone','money','shards','underBest','tower','battles','fruit','berryEnd','wild'])out[k]=pos(raw[k]);
+  out.mines=validMines(raw.mines);
+  out.routeSeconds=Number.isFinite(raw.routeSeconds)&&raw.routeSeconds>0&&raw.routeSeconds<3600?raw.routeSeconds:null;
+  out.dex=ids(raw.dex);out.spark=ids(raw.spark);
+  for(const m of raw.mons)if(Array.isArray(m)&&pos(m[0]))out.mons.push([m[0],pos(m[1]),pos(m[2])||0,+!!m[3],Number.isInteger(m[4])&&m[4]>=-3&&m[4]<=6?m[4]:0]);
+  out.extra=[pos(raw.extra?.[0]),pos(raw.extra?.[1])];
+  if(list(raw.hits).length===3)out.hits=raw.hits.map(h=>ids(h).slice(0,5));
+  if(ids(raw.eggNext).length===2)out.eggNext=raw.eggNext;
+  for(const a of list(raw.eggs))if(pos(a?.[0]))out.eggs.push([a[0],typeof a[1]==='boolean'?a[1]:null,!!a[2]]);
+  for(const a of list(raw.parents))if(pos(a?.[0]))out.parents.push([a[0],+!!a[1]]);
+  if(raw.gems&&typeof raw.gems==='object'){
+    out.gems={};
+    for(const [k,v] of Object.entries(raw.gems)){
+      const [type,grade,extra]=k.split(':');
+      if(extra===undefined&&Object.hasOwn(TYPES,type)&&/^(?:[0-4]|common|uncommon|rare|legendary|supreme)$/.test(grade)&&pos(v)!=null)out.gems[k]=v;
+    }
+  }
+  if(raw.mega&&typeof raw.mega==='object'){
+    const m=out.mega={};
+    for(const name of ['stoneDry','geodes','opened'])m[name]=pos(raw.mega[name]);
+    for(const name of ['g','s','n','nd','q','qd','qb','wait','dry','r']){
+      m[name]={};
+      for(const key of new Set(DB.stones.flatMap(x=>[x.k,x.tag]))){
+        const v=raw.mega[name]?.[key];
+        if(v==null)continue;
+        if(name==='g'||name==='s'){if(Array.isArray(v))m[name][key]=[pos(v[0])||0,pos(v[1])||0];}
+        else if(name==='dry')m[name][key]={n:pos(v.n),s:pos(v.s)};
+        else if(pos(v)!=null)m[name][key]=v;
+      }
+    }
+  }
+  return out;
+}
+function getDex(s){
+  const owned=new Set(s.mons.map(m=>DB.mon[m[0]]?.[1]).filter(n=>n>0&&n<=721));
+  const dex=new Set(s.dex.map(id=>DB.mon[id]?.[1]??id)),miss=[],rs=END.map((end,i)=>{
+    const start=(END[i-1]||0)+1;
+    let num=0;
+    for(let id=start;id<=end;id++)if(dex.has(id))num++;else miss.push(id);
+    return {num,total:end-start+1,shiny:new Set(s.spark.map(id=>DB.mon[id]?.[1]??id).filter(n=>n>=start&&n<=end)).size};
+  });
+  return {owned,miss,rs};
+}
+function stones(s){
+  const m=s?.mega;
+  const status=(x,col)=>{
+    const counts=m?.[col]?.[x.k]||[0,0];
+    if(counts[0])return '库存 '+counts[0];
+    if(counts[1])return '已用';
+    if(s?.mons.some(row=>row[0]===x.mid&&row[3]===+(col==='s')))return '已进化';
+    return m?'缺':'—';
+  };
+  const all=DB.stones.map(x=>{
+    const a=status(x,'g'),b=status(x,'s'),has=z=>z!=='缺'&&z!=='—';
+    return {...x,a,b,A:has(a),B:has(b),tip:'',rateNow:null};
+  });
+  if(!m)return all;
+  for(const x of all){
+    const {k,tag,type,A,B}=x;
+    let best=0;
+    function chance(d,unit,base=x.rate,boost=x.threshold,step=x.step,cap=x.limit){
+      if(d==null||!boost||!step||!cap)return '计数未知';
+      const rate=Math.min(1,base+Math.max(0,d+2-boost)*step);
+      best=Math.max(best,rate);
+      return '连空 '+d+' · 下次 '+(Math.round(rate*10000)/100)+'% · 最多再 '+Math.max(1,cap-d)+unit;
+    }
+    if(A&&B){x.tip='已集齐';continue;}
+    if(type==='wild'){
+      const own=all.some(y=>y.tag===tag&&(y.A||y.B));
+      x.tip=chance(m.nd[tag]??(own?0:m.n[tag]??0),' 次击败')+(tag==='charizardite'?' · X/Y 共用':'');
+    }
+    if(type==='spot'){
+      const need=m.qb[k]!=null&&s.battles!=null?Math.max(0,15-s.battles+m.qb[k]):0;
+      x.tip=m.wait[k]!=null?('待领取 · '+(m.wait[k]?'异色':'普通')):chance(m.qd[k]??(A||B?0:m.q[k]??0),' 次判定')+(need?' · 至少再战 '+need+' 次':'');
+    }
+    if(type==='geode'){
+      const own=all.some(y=>y.type===type&&(y.A||y.B));
+      x.tip=chance(m.stoneDry??(own?0:m.opened??0),' 个至尊晶洞')+' · 三种共用';
+    }
+    if(type==='chapter_raid'){
+      if(k==='lucarionite'){x.tip=B?'普通石看剧情':'异色团战胜利必得';continue;}
+      const win=m.r[k]??0;
+      const lines=[];
+      if(!A)lines.push('普 '+chance(m.dry[k]?.n??win,' 胜',.03,30,.005,223));
+      if(!B)lines.push('闪 '+chance(m.dry[k]?.s??Math.floor(win/10),' 胜',.03,10,.01,106));
+      x.tip=lines.join(' / ')+(!m.dry[k]&&win?'（旧计数估算）':'');
+    }
+    if(k==='metagrossite'&&s.tower!=null)x.tip='对战塔最高 '+s.tower+' 层';
+    x.rateNow=best||null;
+  }
+  return all;
+}
+function forecast(s,previous,manual,choice='auto'){
+  if(!s||s.special||!s.hits||s.wild==null||region(s.chapter)<0)return null;
+  const r=region(s.chapter),p=getDex(s).rs[r];
+  const first=(END[r-1]||0)+1;
+  const primary=new Set(s.dex.filter(id=>id>=first&&id<=END[r]));
+  const full=choice==='auto'?primary.size===p.total:choice==='yes';
+  const [natural,berry]=s.hits.slice(+full,+full+2);
+  let speed=null,how='缺少速度';
+  const dt=s.at-previous?.at,dn=s.wild-previous?.wild;
+  if(Number.isFinite(manual)&&manual>0&&manual<=200){speed=manual;how='手动速度'}
+  else if(previous?.chapter===s.chapter&&!previous.special&&previous.wild!=null&&dt>=30000&&dt<=1800000&&dn>=2&&dn*60000/dt<100){speed=dn*60000/dt;how='两次读取实测'}
+  else if(s.routeSeconds>0){speed=60/s.routeSeconds;how='按路线估算'}
+  const eta=n=>speed&&n?Math.round(s.at+60000*n/speed):null;
+  const nt=natural[0],bt=berry[0],until=s.berryEnd>s.at?s.berryEnd:null,live=until&&eta(bt)&&eta(bt)<=until?bt:nt;
+  return {full,natural,berry,nt,bt,extra:s.extra?.[+full],eta,how,speed,until,live,region:REG[r]};
+}
+const tagMon=([id,lv,rank,sh])=>(sh?'★':'')+cn(id)+' Lv.'+(lv??'?')+' '+rank+'阶';
+const team=s=>s.mons.filter(x=>x[4]>0).sort((a,b)=>a[4]-b[4]);
+const gemText=([k,v])=>{const [t,rar]=k.split(':');const index=Number.isInteger(+rar)?+rar:['common','uncommon','rare','legendary','supreme'].indexOf(rar);return TYPES[t]+'·'+GRADES[index]+' ×'+v;};
+function report(s,previous,manual=0,choice='auto',now=Date.now()){
+  const ss=stones(s),f=forecast(s,previous,manual,choice),d=getDex(s);
+  const show=n=>n?n+' 次'+(f.eta(n)?'（约 '+stamp(f.eta(n))+'）':''):'无结果';
+  const gems=Object.entries(s.gems||{}).filter(x=>x[1]).map(gemText);
+  const owned=col=>ss.filter(x=>x[col]).map(x=>x.name).join('、')||(s.mega?'无':'未知');
+  const list=['PokeCatch · 北京时间 '+stamp(s.at)+' 读取 · '+route(s.chapter)+(s.special?'（特殊场景）':''),
+   '已登记物种（同编号合并） '+(721-d.miss.length)+'/721 · 持有 '+d.owned.size+' 种 · 地下 '+nfmt(s.underBest)+' · 塔 '+nfmt(s.tower)+' · 金币 '+nfmt(s.money)+' · 碎片 '+nfmt(s.shards),
+   '队伍 '+(team(s).map(tagMon).join(' / ')||'未读到'),
+   '普通石 '+owned('A'),'异色石 '+owned('B'),
+   '野生计数 '+nfmt(s.wild)+(f?' · 自然闪 '+show(f.nt)+' · 星桃果覆盖 '+show(f.bt)+' · '+f.how+'（社区模型，当前版本未核验）':' · 暂无法估算'),
+   '培育屋 '+(s.parents.map(([id,sh])=>(sh?'★':'')+cn(id)).join('、')||'—')+' · '+(s.eggNext?'按模型第 '+s.eggNext[0]+' 颗新蛋可能异色':'暂无推算'),
+   '宝石 '+(gems.join('、')||'—'),
+   '近期时段 '+schedule(now).filter(e=>{let x=ss.find(y=>y.k===e.key);return !x||!(x.A&&x.B)}).slice(0,6).map(e=>stamp(e.time)+' '+e.route+' '+e.name).join(' / ')];
+  list.push(...mineLines(s.mines));
+  const diff=changes(previous,s);if(diff)list.push(diff);
+  return list.join('\n');
+}
+function changes(before,after){
+  if(!before||!after||before.at>=after.at)return '';
+  const result=[],limit=arr=>arr.slice(0,10).join('、')+(arr.length>10?' 等 '+arr.length+' 项':'');
+  const newer=(a,b)=>{const set=new Set(a);return [...new Set(b)].filter(n=>!set.has(n)).map(cn)};
+  const base=ids=>ids.map(id=>DB.mon[id]?.[1]??id);
+  const dex=newer(base(before.dex),base(after.dex)),shiny=newer(base(before.spark),base(after.spark));
+  if(dex.length)result.push('新登记 '+limit(dex));
+  if(shiny.length)result.push('异色新登记 '+limit(shiny));
+  if(before.mega&&after.mega){
+    const old=stones(before),now=stones(after),added=[];
+    now.forEach((x,i)=>{if(!old[i].A&&x.A)added.push(x.name+'普通石');if(!old[i].B&&x.B)added.push(x.name+'异色石')});
+    if(added.length)result.push('新增 '+limit(added));
+  }
+  if(after.wild!=null&&before.wild!=null&&after.wild>=before.wild)result.push('野生遭遇 +'+nfmt(after.wild-before.wild));
+  if(before.money!=null&&after.money!=null&&before.money!==after.money)result.push('金币 '+(after.money>before.money?'+':'')+nfmt(after.money-before.money));
+  return '与 '+stamp(before.at)+' 比较　'+(result.join('　·　')||'暂未发现新登记或新石头');
+}
+// Fixed chance conditional on a qualifying victory. This isn't a game counter.
+function catchPlan(ratePct,n,perHour=0){
+  const p=ratePct/100;
+  if(!(p>0&&p<=1)||!Number.isSafeInteger(n)||n<1||n>1000000||!Number.isFinite(perHour)||perHour<0||1/p>1e12)return null;
+  const q=Math.log1p(-p);
+  return {mean:1/p,probability:-Math.expm1(n*q),targets:[50,90,95].map(t=>{
+    const w=p===1?1:Math.max(1,Math.ceil(Math.log1p(-t/100)/q-1e-12));
+    return [t,w,perHour>0?w/perHour:null];
+  })};
+}

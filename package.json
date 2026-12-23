@@ -1,0 +1,17 @@
+{
+  "name": "pokecatch-dashboard",
+  "version": "1.1.0",
+  "private": true,
+  "description": "PokeCatch 中文挂机看板，提供离线 HTML、Chrome 扩展和本地摘要分析。",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "terser": "5.44.0"
+  }
+}

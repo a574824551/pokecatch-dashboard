@@ -1,0 +1,239 @@
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const put=(id,s)=>$(id).innerHTML=s, empty=s=>'<div class="empty">'+esc(s)+'</div>';
+const ext=location.protocol==='chrome-extension:';
+let firstRead=null,snap=null,prev=null,table=[],dx=null,events=[],page='home',reading=false,backup=null;
+function note(s=''){$('note').textContent=s;$('note').hidden=!s}
+function show(p){
+  page=p;
+  for(const a of document.querySelectorAll('article'))a.hidden=a.id!==p;
+  for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.page===p);
+  ({home:home,mines:renderMines,meg:renderStones,boss:renderBoss,clock:calendar,box:box,dex:missing})[p]();
+}
+const meter=(title,value,desc)=>'<div class="stat"><span>'+title+'</span><b>'+value+'</b><small>'+desc+'</small></div>';
+function render(){
+  table=stones(snap);dx=snap?getDex(snap):null;
+  const ok=!!snap;
+  $('save').disabled=$('copy').disabled=!ok;
+  $('intro').hidden=ext||!!ok;
+  $('toolbar').hidden=!ext;
+  $('diff').textContent=changes(firstRead,snap);$('diff').hidden=!$('diff').textContent;
+  $('source').textContent=!snap?'等待游戏摘要 · 可先查看挂图表':'读取时间 '+stamp(snap.at)+' · '+route(snap.chapter)+(snap.special?' · 特殊场景':'');
+  const g=snap?.gems?Object.values(snap.gems).reduce((a,b)=>a+b,0):null;
+  const count=key=>snap?.mega?table.filter(x=>x[key]).length:'—';
+  put('stats',meter('已登记物种 · 合并同编号',(dx?721-dx.miss.length:'—')+' / 721','持有 '+(dx?dx.owned.size:'—')+' 种')
+    +meter('Mega 石 · 普通',count('A')+' / 42','异色 '+count('B')+' / 42')
+    +meter('宝石',nfmt(g),'碎片 '+nfmt(snap?.shards)+' · 地下 '+nfmt(snap?.underBest)+' 层')
+    +meter('金币',nfmt(snap?.money),'对战塔最佳 '+nfmt(snap?.tower)+' 层'));
+  updateEvents();show(page);
+}
+function renderFlash(){
+  const f=forecast(snap,prev,+val('speed'),val('full'));
+  if(!f){
+    const why=!snap?'导入新摘要后，显示自然遇闪和星桃果覆盖时的两组预测。':snap.special?'当前为特殊场景，回到普通路线后再读取。':'缺少野生计数、可识别的路线或计算所需字段。';
+    put('flash',empty(why)+'<p>野外遇闪按有效遭遇次数推算。团战、传说战和孵蛋另计。</p>');return;
+  }
+  const cell=(title,n,den)=>{
+    const t=f.eta(n);
+    return '<div><small>'+title+' · 1/'+den+'</small><b>'+(n?'还差 '+nfmt(n)+' 次':'暂无结果')+'</b><span>'+(t?'约 '+stamp(t)+(t<Date.now()?' · 已过估时':''):n?'待校准速度':'扫描上限 3 万次')+'</span></div>';
+  };
+  const den=f.full?1024:2048;
+  const berry=f.until?'星桃果至 '+stamp(f.until)+(f.eta(f.bt)&&f.eta(f.bt)>f.until?'，覆盖不到该次':''):'星桃果库存 '+nfmt(snap.fruit);
+  put('flash','<small>'+f.region+' · 按'+(f.full?'已集齐':'未集齐')+'计算 · 野生计数 '+nfmt(snap.wild)+'</small><div class="compare">'+cell('自然遇闪',f.nt,den)+cell('星桃果覆盖时',f.bt,den/2)+'</div><p>'+berry+'。'+(f.bt===f.nt&&f.nt?'两档首次命中相同。'+(f.extra?'仅星桃果能命中的下一次在第 '+nfmt(f.extra)+' 只。':''):f.bt?'右侧假定遭遇当时果子仍有效。':'')+'</p><p class="muted">'+f.how+(f.speed?' · '+f.speed.toFixed(2)+' 只/分钟':'')+' · 后续自然命中距离 '+(f.natural.slice(1,4).join('、')||'—')+'</p>');
+}
+function monHTML([id,lv,r,sh,pos]){
+  const place=pos>0?'队伍 '+pos:({'0':'盒子','-1':'培育屋','-2':'地下','-3':'寄存'})[pos];
+  return '<div class="mon"><b class="'+(sh?'star':'')+'">'+(sh?'★ ':'')+esc(cn(id))+'</b><small>Lv.'+(lv??'?')+' · '+r+' 阶 · '+place+'</small></div>';
+}
+function home(){
+  renderFlash();renderNext();
+  mineOverview();
+  put('team',snap&&team(snap).map(monHTML).join('')||empty('暂未读取到队伍'));
+  let eggs=empty('需要新摘要才能检查亲本和蛋。');
+  if(snap){
+    eggs='<p>亲本　'+(snap.parents.map(([id,sh])=>(sh?'★':'')+esc(cn(id))).join('、')||'未读到')+'</p>';
+    eggs+=snap.eggs.map(([i,sh,known])=>'<p>'+esc(cn(i))+'　'+(sh==null?'颜色未知':(known?'已记录':'模型推算')+' · '+(sh?'★ 异色':'普通'))+'</p>').join('')||'<p>没有已记录的蛋</p>';
+    eggs+='<p>'+(snap.eggNext?'当前组合的第 <b>'+snap.eggNext[0]+'</b> 颗新蛋可能出闪，亲本为 '+esc(cn(snap.eggNext[1]))+'。':'无法推算下一颗闪蛋，或扫描范围内未命中。')+'</p><p class="muted">按亲本顺序和现有靛莓果估算。模型与亲本资格尚未在当前版本核验，换亲本后请重新读取。</p>';
+  }
+  put('eggs',eggs);
+  put('regional',REG.map((r,i)=>{
+    const v=dx?.rs[i],n=v?.num??null,t=END[i]-(END[i-1]||0);
+    return '<div><b>'+r+'</b> '+nfmt(n)+' / '+t+'<br><progress value="'+(n||0)+'" max="'+t+'"></progress><br><small>异色 '+nfmt(v?.shiny??null)+'</small></div>';
+  }).join(''));
+}
+function mineTrips(m){
+  if(m?.remaining==null)return '次数未读取';
+  return '剩余 '+m.remaining+(m.limit==null?'':' / '+m.limit)+' 趟';
+}
+function friendCounts(friends){
+  if(!Array.isArray(friends))return '借宠名单未读取';
+  if(!friends.length)return '暂无好友借宠';
+  const people=new Set(friends.map(f=>f.no).filter(n=>n!=null));
+  const ready=friends.filter(f=>f.state==='ready').length;
+  const unknown=friends.filter(f=>f.state==='unknown').length;
+  return [people.size&&people.size+' 位好友',unknown<friends.length&&ready+' / '+friends.length+' 只可借',
+    unknown&&unknown+' 只状态未知'].filter(Boolean).join(' · ');
+}
+const pastReset=m=>m?.resetAt!=null&&m.resetAt<=Date.now();
+function mineOverview(){
+  const m=snap?.mines;
+  $('mineStrip').hidden=!snap;
+  const pits=m?.slots?.length?m.slots.map(x=>x.theme?mineName(x.theme):'未知坑位').join('、'):'坑位未读取';
+  $('mineSummary').textContent=m?[
+    pastReset(m)?'已过刷新时间，请重新读取':mineTrips(m),pits,friendCounts(m.friends)
+  ].join(' · '):'这份摘要没有矿坑记录，请用新版书签或扩展重新提取。';
+}
+function mineMember([id,level,rank,shiny]){
+  return '<div class="line"><b'+(shiny?' class="star"':'')+'>'+(shiny?'★ ':'')+esc(cn(id))+'</b><small>Lv.'+(level??'—')+' · '+(rank??'—')+' 阶</small></div>';
+}
+function renderMines(){
+  const m=snap?.mines;
+  const current=m?.slots||[],used=m?.used||[];
+  $('tripsLeft').textContent=mineTrips(m);
+  $('mineReset').textContent=m?.resetAt==null?'':stamp(m.resetAt)+(pastReset(m)?' 已过刷新时间，请重新读取':' 刷新 · 北京时间');
+  $('mineReset').classList.toggle('star',pastReset(m));
+  const status={idle:'空闲',active:'探险中',ready:'待领取'};
+  put('mineSlots',current.map(slot=>{
+    const timing=slot.status==='active'&&slot.end!=null?'预计 '+stamp(slot.end)+' 归来':'';
+    const next=slot.next?'下次 · '+mineName(slot.next):'';
+    const title=slot.theme?mineName(slot.theme):'未知矿坑';
+    return '<div class="mineSlot"><div class="line"><strong>'+slot.index+' 号 · '+esc(title)+'</strong><span class="pill '+(slot.status==='ready'?'amber':slot.status==='active'?'neutral':'')+'">'+(status[slot.status]||'未知')+'</span></div>'+
+      (slot.team?.length?'<div class="mineParty">'+slot.team.map(mineMember).join('')+'</div>':'')+
+      (timing?'<small>'+timing+'</small>':'')+(next?'<small>'+esc(next)+'</small>':'')+'</div>';
+  }).join('')||empty(m?'未读取到已开放的坑位，请核对游戏内地下通道。':'请用新版书签或扩展在游戏页重新提取，导入新摘要即可查看坑位和剩余次数。'));
+  $('dispatched').hidden=!used.length;
+  $('usedCount').textContent='已派出的精灵 · '+used.length+' 只';
+  put('spentTeam',used.map(mineMember).join(''));
+  renderFriends();
+}
+function renderFriends(){
+  const friends=snap?.mines?.friends;
+  $('friendFilters').hidden=!friends?.length;
+  $('friendCount').textContent=friendCounts(friends);
+  if(snap?.mines?.partial)$('friendCount').textContent+=' · 仅部分可见，清空筛选后重新提取';
+  if(!friends?.length){
+    put('friendCards',empty(snap?.mines?.partial?'未识别到完整名单，请清空选队页筛选或切到简体中文再提取。':Array.isArray(friends)?'这次读取时，好友没有出借精灵。':'游戏里打开地下通道 → 选队 → 好友借出的，清空筛选后保持名单展开，再提取一次。'));
+    return;
+  }
+  const query=val('friendSearch'),filter=val('friendFilter'),shiny=$('friendShiny').checked;
+  const labels={ready:'可借',busy:'使用中',used:'已借过',locked:'未解锁',unknown:'状态未知'};
+  const rows=friends.filter(f=>{
+    const matches=query.startsWith('#')?'#'+f.no===query:
+      cn(f.id).includes(query)||String(f.id).includes(query)||String(DB.mon[f.id]?.[1]??'')===query;
+    return matches&&(!filter||f.state===filter)&&(!shiny||f.shiny);
+  }).sort((a,b)=>Number(b.state==='ready')-Number(a.state==='ready')||b.rank-a.rank||b.level-a.level||b.bonus-a.bonus||b.shiny-a.shiny||a.no-b.no);
+  if(query||filter||shiny)$('friendCount').textContent+=' · 筛选出 '+rows.length+' 只';
+  put('friendCards',rows.map(f=>
+    '<div class="friendCard"><div class="line"><b'+(f.shiny?' class="star"':'')+'>'+(f.shiny?'★ ':'')+esc(cn(f.id))+'</b>'+
+    '<span class="pill'+(f.state==='ready'?'':' neutral')+'">'+(labels[f.state]||'状态未知')+'</span></div>'+
+    '<div class="line"><span>Lv.'+(f.level??'—')+' · '+(f.rank??'—')+' 阶</span><small>好友 #'+(f.no??'—')+'</small></div>'+
+    '<small>战利品加成 '+(f.bonus==null?'未知':'+'+f.bonus+'%')+'</small></div>'
+  ).join('')||empty('没有符合条件的借宠，试试其他名称或状态。'));
+}
+function renderStones(){
+  const list=table.filter(x=>(x.name+x.info).includes(val('query'))&&(!val('method')||x.type===val('method'))&&
+    ({a:x.a==='缺',b:x.b==='缺',both:x.a==='缺'||x.b==='缺',done:x.A&&x.B,have:(x.a+x.b).includes('库存')}[val('color')]??true));
+  $('mcount').textContent=list.length+' / 42';
+  const style=(str,sh)=>['缺','—'].includes(str)?'<small>'+str+'</small>':'<span class="pill '+(sh?'amber':'')+'">'+str+'</span>';
+  put('stones',list.map(x=>'<tr><td><b>'+esc(x.name)+'</b><br><small>'+kind[x.type]+'</small></td><td>'+style(x.a)+'</td><td>'+style(x.b,true)+'</td><td>'+esc(x.tip||'—').replace(' / ','<br>')+'</td><td>'+esc(x.info)+'</td></tr>').join('')||'<tr><td colspan="5">无匹配记录，检查筛选条件或导入摘要。</td></tr>');
+}
+function updateEvents(){
+  const now=Date.now();
+  events=schedule(now).map(e=>{
+    const x=table.find(x=>x.k===e.key),done=x&&(x.k==='lucarionite'?x.B:x.A&&x.B);
+    return {...e,now:now-e.time>=0&&now-e.time<3600000,done,need:!x||!snap?.mega?'—':done?'集齐':x.A?'缺异色':x.B?'缺普通':'缺两色'};
+  });
+}
+function renderNext(){
+  put('next',events.filter(e=>!e.done).slice(0,4).map(e=>'<div class="event '+(e.now?'now':'')+'"><strong>'+(e.now?'本小时':stamp(e.time))+'</strong><div><b>'+e.name+'</b> · '+e.route+'<small>'+e.type+' · '+e.condition.split(' · ')[0]+'</small></div><span class="pill">'+(e.need==='—'?e.type:e.need)+'</span></div>').join('')||empty('当前没有符合条件的预报。'));
+}
+function calendar(){
+  const filtered=events.filter(e=>(!$('hideDone').checked||!e.done)&&(!val('eventType')||val('eventType')===e.type)&&(e.name+e.condition+e.route+stamp(e.time)).includes(val('eventQuery')));
+  put('schedule',filtered.map(e=>'<tr class="'+(e.now?'now':'')+'"><td><b>'+stamp(e.time)+(e.now?' · 当前':'')+'</b></td><td>'+e.name+'</td><td>'+e.route+'</td><td>'+e.type+'</td><td>'+e.condition+'</td><td>'+e.need+'</td></tr>').join('')||'<tr><td colspan="6">没有符合筛选条件的时段</td></tr>');
+}
+function box(){
+  put('gems','<p>野生遭遇 '+nfmt(snap?.wild)+' · 总战斗 '+nfmt(snap?.battles)+' · 至尊晶洞库存 '+nfmt(snap?.mega?.geodes)+'</p>'+
+    (Object.entries(snap?.gems||{}).filter(x=>x[1]).sort().map(x=>'<span class="pill">'+gemText(x)+'</span>').join('')||empty('暂无可显示的宝石明细')));
+  const rows=(snap?.mons||[]).filter(x=>(cn(x[0])+x[0]).includes(val('mquery'))&&({rank:x[2]>0,team:x[4]>0,mega:DB.mon[x[0]]?.[4]==='mega',lv:x[1]>=100,shiny:!!x[3]}[val('pick')]??true)).sort((a,b)=>b[2]-a[2]||b[3]-a[3]||b[1]-a[1]||a[0]-b[0]);
+  $('bcount').textContent=rows.length+' 只';
+  put('roster',rows.map(monHTML).join('')||empty('没有符合条件的记录'));
+}
+function missing(){
+  const rows=(dx?.miss||[]).filter(id=>(!val('district')||REG[DB.mon[id]?.[2]]===val('district'))&&(cn(id)+id+locationInfo(id)).includes(val('dquery')));
+  $('dcount').textContent=dx?rows.length+' 种':'';
+  put('missing',rows.map(id=>'<div class="miss"><b>#'+id+' '+esc(cn(id))+'</b><small>'+esc(locationInfo(id))+'</small></div>').join('')||empty(dx?'没有符合条件的空缺。':'请先导入一份完整摘要。'));
+}
+function accept(raw){
+  const fresh=validCopy(raw);
+  if(!firstRead||firstRead.at>=fresh.at)firstRead=fresh;
+  if(snap&&snap.chapter===fresh.chapter&&fresh.at>snap.at&&fresh.wild!=null&&snap.wild!=null&&fresh.wild>=snap.wild){
+    if(!backup||fresh.at-backup.at>1800000||fresh.wild<backup.wild)backup=snap;
+    if(fresh.at-snap.at>=30000&&fresh.wild-snap.wild>=2)prev=snap;
+    else if(fresh.at-backup.at>=30000&&fresh.wild-backup.wild>=2){prev=backup;backup=snap}
+  }else{prev=null;backup=null;$('speed').value='';$('full').value='auto'}
+  snap=fresh;note();render();
+}
+async function loadFiles(files){
+  if(!files.length)return;
+  try{
+    if(files.length>2)throw Error('一次可导入一份或两份摘要。');
+    const pair=[];
+    for(const file of files){
+      if(file.size>5000000)throw Error('文件过大，请选摘要。');
+      pair.push(validCopy(JSON.parse(await file.text())));
+    }
+    if(pair.length===2){firstRead=prev=backup=snap=null}
+    pair.sort((a,b)=>a.at-b.at).forEach(accept);
+    if(ext)$('auto').checked=false;
+  }catch(e){note(e instanceof SyntaxError?'文件格式不对，请选择 JSON 摘要。':e.message)}
+}
+async function sync(){
+  if(reading||!ext)return;
+  reading=true;$('sync').disabled=true;
+  try{
+    const tabId=Number(new URLSearchParams(location.search).get('tab'));
+    if(!Number.isInteger(tabId)||tabId<=0)throw Error();
+    const rows=await chrome.scripting.executeScript({target:{tabId},files:['read.js']});
+    const out=rows[0]?.result;
+    if(out?.error){note(out.error);$('auto').checked=false;return}
+    if(!out?.result)throw Error();
+    accept(out.result);
+  }catch{note('没读到新进度。请切回正在玩的标签页，再点一次扩展图标。');$('auto').checked=false}
+  finally{reading=false;$('sync').disabled=false}
+}
+$('save').onclick=()=>{
+  if(!snap)return;
+  const a=document.createElement('a');a.download='PokeCatch-'+snap.at+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(snap)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+};
+$('copy').onclick=async()=>{
+  if(!snap)return;
+  try{await navigator.clipboard.writeText(report(snap,prev,+val('speed'),val('full')));note('已复制队伍、资源、Mega 和预测概况。')}
+  catch{note('浏览器限制剪贴板，请使用“保存摘要”。')}
+};
+$('importer').onclick=()=>$('file').click();
+$('file').onchange=e=>{loadFiles([...e.target.files]);e.target.value=''};
+window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();loadFiles([...e.dataTransfer.files])};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.page);
+$('more').onclick=()=>show('clock');
+$('openMines').onclick=()=>show('mines');
+for(const id of ['friendSearch','friendFilter','friendShiny'])$(id).oninput=renderFriends;
+for(const [k,v] of Object.entries(kind))$('method').add(new Option(v,k));
+for(const v of REG)$('district').add(new Option(v,v));
+for(const [fn,ids] of [[renderFlash,['speed','full']],[renderStones,['query','color','method']],[calendar,['eventQuery','eventType','hideDone']],[box,['mquery','pick']],[missing,['dquery','district']]])for(const id of ids)$(id).oninput=fn;
+$('sync').onclick=sync;$('sync').hidden=!ext;
+if(!ext)$('bookmark').onclick=e=>{e.preventDefault();note('请把这个绿色按钮拖到书签栏，然后在游戏页点击保存好的书签。')};
+function renderBoss(){
+  const mode=val('bossType'),rate=+val('ratePct'),n=+val('wins'),per=+val('perhour');
+  const c=catchPlan(rate,n,per);
+  $('bossHint').textContent=({world:'阿尔宙斯仅计算全服破盾后的捕获期。1% 来自 v0.6.21 社区资料。',legend:'1.18% 是常规传说的图鉴基础值。实际单球概率请按对应战斗填写。',tuesday:'v0.6.29 周二传说超级团体战普通捕获阶段胜后 1 球，1%。',custom:'请按游戏当前战斗的单球概率填写。'})[mode];
+  if(!c){put('bossOutput',empty('请填 0 到 100 之间的正捕获率、正整数胜场和可选的每小时胜场。'));return}
+  const pct=c.probability>.99995&&rate<100?'超过 99.99%':(c.probability*100).toFixed(2)+'%';
+  put('bossOutput','<div class="stats">'+meter('再赢 '+nfmt(n)+' 次',pct,'至少捕获一次')+c.targets.map(([p,w,h])=>meter('累计达到 '+p+'%',nfmt(w)+' 胜',h!==null?'约 '+h.toFixed(2)+' 小时':'填入速度可估时')).join('')+'</div><p>平均约需 '+nfmt(+c.mean.toFixed(1))+' 场胜利。超过这个次数仍可能没抓到。</p>');
+}
+$('bossType').onchange=()=>{$('ratePct').value=({world:1,tuesday:1,legend:1.18,custom:''})[val('bossType')];renderBoss()};
+for(const id of ['ratePct','wins','perhour'])$(id).oninput=renderBoss;
+render();if(ext)sync();
+setInterval(()=>{if(document.hidden)return;if(ext&&$('auto').checked)sync();updateEvents();if(page==='home')renderNext();if(page==='clock')calendar()},30000);
+if(ext)chrome.runtime.onMessage.addListener(msg=>{
+  if(msg.refresh===Number(new URLSearchParams(location.search).get('tab')))sync();
+});

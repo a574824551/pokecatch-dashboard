@@ -1,0 +1,60 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#162f29;--muted:#5e716a;--green:#11734e;--edge:#dae3de;--bg:#f3f6f3;--mint:#baf4ca}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#133c32;color:white}
+.bar,main{width:min(1160px,94%);margin:auto}
+.bar,.line,.options,.actions,.logo,#intro,#toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.bar{padding:18px 0}.logo{font-size:21px;font-weight:700;letter-spacing:-.6px}.logo b{color:var(--mint);font-weight:500;margin-left:5px;font-size:17px}
+button,input,select,#bookmark{font:inherit;line-height:1.45;border-radius:9px;padding:8px 12px;border:1px solid var(--edge);color:inherit;background:#fff;max-width:100%}
+button,select,#bookmark,input[type=checkbox]{cursor:pointer}button:disabled{opacity:.48;cursor:auto}
+.actions button{color:#fff;border-color:#4c7366;background:transparent}.actions .accent{background:var(--mint);color:#143e31}
+button:hover:enabled,#bookmark:hover{filter:brightness(.94);border-color:#76b399}
+a{text-decoration:none}#bookmark{background:var(--green);color:white;padding:13px 20px;font-weight:650}
+#intro{background:#e4f4e9;border-color:#c5e6ce}#intro>div{flex:1;min-width:min(100%,325px)}
+#note{background:#fff0d3;color:#87500d;border-radius:10px;padding:12px;margin-bottom:12px}
+.status{padding:18px 2px 12px;color:var(--muted)}.status strong{color:var(--ink)}
+#toolbar{margin:0 0 14px;color:var(--muted);font-size:13px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}.stat,section{background:white;border:1px solid var(--edge);border-radius:16px;padding:21px;min-width:0}
+.stat{display:grid;gap:2px;padding:15px 20px}.stat b{font-size:27px;letter-spacing:-.8px;line-height:1.5}.stat:first-child{background:#194d3e;color:white}.stat:first-child small{color:#d3e7df}
+nav{display:flex;overflow:auto;white-space:nowrap;margin:17px 0;border-bottom:1px solid var(--edge);gap:15px}
+nav button{border:0;border-radius:0;background:transparent;font-weight:550;color:var(--muted);padding:11px 5px;border-bottom:3px solid transparent}
+nav button.active{color:var(--green);border-color:var(--green)}
+section{margin-bottom:16px}.split{display:grid;grid-template-columns:1.16fr 1fr;gap:16px}
+h2{font-size:17px;letter-spacing:-.3px;margin:0;font-weight:650}p{margin:8px 0 0}small,.muted,footer{font-size:13px;color:var(--muted);font-weight:400}
+.link{color:var(--green);background:none;border:0;padding:2px;font-weight:600}
+.pill{display:inline-block;background:#e6f4eb;color:#196d4b;border-radius:7px;padding:3px 8px;font-size:12px;white-space:nowrap}.amber{background:#fff3d9;color:#945411}
+#flash{margin:14px 0}.compare,.monlist,#regional{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.compare>div,.mon{border-radius:12px;padding:13px;background:#f4f7f5}.compare>div:first-child{background:#ecf7ee}
+.compare b{display:block;font-size:24px;line-height:1.8}.compare small,.mon small{display:block}.compare span{color:var(--green)}
+#speed{width:80px}.predict .options{justify-content:flex-start;color:var(--muted);font-size:13px}
+input[type=checkbox]{accent-color:var(--green);vertical-align:middle;margin:0}
+.event,.miss{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid #edf1ed}.event:last-child{border:0}
+.event strong{width:96px;flex:none}.event div{flex:1}.event small{display:block}.event.now strong,.now td:first-child{color:var(--green)}.miss b{min-width:145px}.miss small{flex:1}
+#roster{grid-template-columns:repeat(4,minmax(0,1fr))}.mon{padding:12px;overflow-wrap:anywhere}.star{color:#9b5b04}
+#regional{grid-template-columns:repeat(6,minmax(0,1fr))}progress{width:100%;height:8px;accent-color:var(--green)}
+.scroll{overflow:auto;max-height:72vh;margin-top:12px}table{border-spacing:0;text-align:left;width:100%;font-size:13px;min-width:770px}
+th{position:sticky;top:0;color:var(--muted);background:#f1f6f2;z-index:1}th,td{padding:11px;border-bottom:1px solid #eaf0ec}
+td:nth-child(-n+3){white-space:nowrap}tr:hover{background:#f6faf6}#stones td:nth-child(4){min-width:230px;max-width:300px}
+#gems span{margin:7px 6px 0 0}.empty{padding:15px 0;color:var(--muted)}footer{padding:10px 0 32px;text-align:center}
+@media(max-width:870px){.split{display:block}.stats,#roster{grid-template-columns:1fr 1fr}#regional{grid-template-columns:repeat(3,1fr)}.stat b{font-size:21px}.stat,section{padding:15px}nav{gap:12px}.bar{padding:13px 0}.actions{gap:5px}.actions button{padding:7px}.options{justify-content:flex-start}.miss{align-items:start;flex-direction:column;gap:4px}}
+@media(max-width:460px){body{font-size:13px}.actions button{font-size:12px}.stat{padding:11px}.compare b{font-size:19px}.event{gap:6px}.event strong{width:77px}.mon{padding:8px}#regional{grid-template-columns:1fr 1fr}}
+#diff{background:#e5f3e9;padding:12px 16px;color:#1c6043;border-radius:12px;margin-top:12px}
+#mineStrip{padding:11px 16px;background:#ecf7ee;border-color:#d2e7d8;color:#194d3e}
+#mineStrip span{flex:1 1 350px}
+#tripsLeft{vertical-align:middle;font-weight:550;margin-left:5px}
+#mineSlots,#friendCards,#spentTeam{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#friendCards,#spentTeam{grid-template-columns:repeat(auto-fill,minmax(min(242px,100%),1fr))}
+#mineSlots .empty,#friendCards .empty{grid-column:1/-1;padding:4px 0}
+.mineSlot,.friendCard{background:#f4f7f5;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.mineSlot>small,.friendCard>.line+.line{display:flex;margin-top:8px}
+.mineSlot .line,.friendCard .line{gap:4px 8px}
+.mineParty{margin:10px 0 4px;border-top:1px solid var(--edge);padding-top:8px}
+.mineParty b,#spentTeam b{font-weight:500;font-size:13px}
+.mineParty small,#spentTeam small{white-space:nowrap}
+.neutral{background:#e4ebe7;color:#4e6159}
+#dispatched{margin-top:14px}
+#dispatched summary{color:var(--green);cursor:pointer}
+#spentTeam>.line{border-bottom:1px solid #eaf0ec;padding:0 4px 5px}
+#friendSearch{width:242px}
+#friendFilters label{white-space:nowrap}
+.bossopts{justify-content:flex-start;margin:22px 0;gap:18px}.bossopts input{width:95px}.bossopts label{font-size:13px}.bossopts input,.bossopts select{display:block;margin-top:4px}#bossOutput{margin-bottom:20px}

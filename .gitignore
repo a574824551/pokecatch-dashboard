@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+*.zip
+coverage/
+.env
+.env.*
+*.pem
+*.key
+*.json
+!package.json
+!package-lock.json
+!src/manifest.json
+!Chrome扩展/manifest.json
+src/baseline.js
+!downloads/PokeCatch-*-zh-CN.zip

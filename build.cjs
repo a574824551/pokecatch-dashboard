@@ -1,0 +1,26 @@
+const fs=require('node:fs');
+process.chdir(__dirname);
+const read=name=>fs.readFileSync('src/'+name,'utf8'),write=(name,data)=>fs.writeFileSync(name,data);
+const extension='Chrome扩展/';
+const app=['catalog.js','sched.js','model.js','ui.js'].map(read).join('\n');
+const catalog=JSON.parse(read('catalog.js').replace(/^const DB=/,'').replace(/;\s*$/,''));
+const labels=Object.fromEntries(Object.entries(catalog.mon).map(([id,meta])=>[id,meta[0]]));
+const capture='const PC_LABELS='+JSON.stringify(labels)+';\n'+read('mines.js')+'\n'+read('capture.js');
+const readTab='(()=>{'+capture+'\nreturn captureTab()})()';
+async function main(){
+  const head=read('index.html');
+  fs.mkdirSync(extension,{recursive:true});
+  for(const f of ['manifest.json','worker.js','ui.css'])write(extension+f,read(f));
+  write(extension+'read.js',readTab);
+  write(extension+'app.js',app);
+  write(extension+'index.html',head.replace('href="BOOKMARK"','href="#"'));
+  const body='void(()=>{'+capture+'\n'+read('bookmark.js')+'})()';
+  const {code:short}=await require('terser').minify(body,{ecma:2021});
+  if(!short)throw Error('书签脚本生成失败');
+  const url='javascript:'+encodeURIComponent(short);
+  const local=head.replace('BOOKMARK',()=>url).replace('<link rel="stylesheet" href="ui.css">','<style>'+read('ui.css')+'</style>')
+    .replace('<script src="app.js"></script>',()=>'<script>'+app.replace(/<\/script/gi,'<\\/script')+'</script>');
+  write('挂机看板.html',local);
+  console.log('看板已生成，书签长度为',url.length);
+}
+main().catch(e=>{console.error(e);process.exitCode=1});
