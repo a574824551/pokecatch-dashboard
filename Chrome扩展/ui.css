@@ -58,3 +58,66 @@ td:nth-child(-n+3){white-space:nowrap}tr:hover{background:#f6faf6}#stones td:nth
 #friendSearch{width:242px}
 #friendFilters label{white-space:nowrap}
 .bossopts{justify-content:flex-start;margin:22px 0;gap:18px}.bossopts input{width:95px}.bossopts label{font-size:13px}.bossopts input,.bossopts select{display:block;margin-top:4px}#bossOutput{margin-bottom:20px}
+
+.eggInventory{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.eggInventory span{white-space:nowrap}
+.eggTip{margin-top:14px;padding:12px 15px;color:#17583f;background:#ebf7ef;border-radius:10px;overflow-wrap:anywhere}
+.eggTip p{margin:3px 0 0}
+.eggCompare{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eggCompare>div:first-child{background:#f4f7f5}
+.eggCompare>div:last-child{background:#ecf7ee}
+.eggTable{min-width:0}
+.eggTable small{display:block;font-size:12px}
+.eggTable tr.toFeed{background:#fffbf2}
+.eggTable .toFeed td:last-child{color:#8a4b06;font-weight:600}
+.eggTable td:nth-child(2){white-space:normal}
+@media(max-width:640px){
+ .eggCompare{grid-template-columns:1fr;gap:6px}
+ .eggCompare>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:8px 10px}
+ .eggCompare b{font-size:16px}
+ .eggTable thead{display:none}
+ .eggTable tr{display:grid;grid-template-columns:1fr auto;padding:8px;border-bottom:1px solid var(--edge);align-items:center}
+ .eggTable td{border:0;padding:3px}
+ .eggTable td:nth-child(even){text-align:right}
+ .eggTable small{display:inline;margin-left:5px}
+ .eggTable td:first-child{white-space:normal}
+}
+
+/* Daily actions, material planning and anonymous expedition suggestions. */
+#quickPlan,.planGrid,.draftGrid,.pcGoals{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+#quickPlan{margin-top:0}
+#quickPlan button,.pcCard,.pcGoal,.pcCandidate{border:1px solid var(--edge);border-radius:13px;padding:15px 17px;min-width:0;overflow-wrap:anywhere;text-align:left}
+#quickPlan button:first-child{background:#e9f7ed;border-color:#c7e8d0}
+#quickPlan b,#quickPlan small,.pcCard b,.pcCard small,.pcReserve small,.pcCandidate small,.draftGrid span{display:block}
+#quickPlan b{font-size:15px;margin-top:5px}
+#quickPlan span{float:right;color:var(--green)}
+.pcCard{background:#f5f8f5;border-color:#e5ece8}
+.pcCard b{font-size:21px;margin:2px 0;color:#164837}
+.pcGoals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pcGoal strong,.pcLoan{color:var(--green)}
+.pcGoal progress{display:block;height:7px;margin:9px 0}
+.pcMore{margin-top:15px;border-top:1px solid var(--edge);padding-top:12px}
+.pcMore summary{cursor:pointer;color:var(--green);font-weight:600}
+.pcMore summary:hover,.link:hover{text-decoration:underline}
+.pcRow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #eaf0ec;padding:9px 0;flex-wrap:wrap}
+.pcRow span{font-size:13px;color:var(--muted)}
+.pcList{max-height:48vh;overflow:auto}
+.pcReserve{margin-top:12px;padding:12px 16px;background:#f2f8f3;border-radius:10px}
+.pcReserve strong{color:var(--green)}
+.pcReserve .star{color:#935500}
+.pcReserve small,.pcCandidate small,.pcTaste{margin-top:4px;line-height:1.6}
+.pcCandidate{display:flex;flex-direction:column}
+.pcCandidate .options{padding-top:13px;margin-top:auto;justify-content:start}
+.pcCandidate button,.pcReserve button{padding:6px 10px;font-size:13px}
+.pcCandidate button:first-child{background:#186248;color:white;border-color:#186248}
+.shopPills,.draftOptions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 0;justify-content:flex-start}
+.draftOptions{gap:8px 18px}
+.draftOptions label{white-space:nowrap}
+.draftGrid{grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
+.draftGrid .pcCard{padding:14px}
+.draftGrid b{font-size:17px}
+.draftGrid span{font-size:13px;margin-top:6px}
+#todayStock,#collectAt:not(:empty),#budget h2+.options{margin:7px 0}
+#quickPlan button:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #79ba92;outline-offset:1px}
+#rankChoices .empty{grid-column:1/-1}
+@media(max-width:1020px){#rankChoices{grid-template-columns:repeat(2,minmax(0,1fr))}#quickPlan b{font-size:14px}}
+@media(max-width:760px){.pcGoals,.planGrid,#quickPlan,#rankChoices{grid-template-columns:1fr;gap:8px}#quickPlan button,.pcCard,.pcGoal,.pcCandidate{padding:11px 13px}.pcCard b{font-size:18px}.pcRow{gap:4px}.pcRow span{display:block;width:100%}.pcReserve{padding:12px}.pcReserve .line{gap:6px}.pcMore{font-size:13px}}

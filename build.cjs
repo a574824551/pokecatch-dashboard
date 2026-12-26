@@ -2,10 +2,13 @@ const fs=require('node:fs');
 process.chdir(__dirname);
 const read=name=>fs.readFileSync('src/'+name,'utf8'),write=(name,data)=>fs.writeFileSync(name,data);
 const extension='Chrome扩展/';
-const app=['catalog.js','sched.js','model.js','ui.js'].map(read).join('\n');
+const facts=JSON.parse(read('facts.js').replace(/^const PC_FACTS=/,'').replace(/;\s*$/,''));
+const moveKeys="const PC_MOVE_KEYS=new Set('"+Object.keys(facts.moves).join(' ')+ "'.split(' '));\n";
+const shared=['training.js','daily.js','elite.js'].map(read).join('\n');
+const app=moveKeys+shared+'\n'+['catalog.js','facts.js','sched.js','model.js','planner.js','dispatch.js','plan-ui.js','ui.js'].map(read).join('\n');
 const catalog=JSON.parse(read('catalog.js').replace(/^const DB=/,'').replace(/;\s*$/,''));
 const labels=Object.fromEntries(Object.entries(catalog.mon).map(([id,meta])=>[id,meta[0]]));
-const capture='const PC_LABELS='+JSON.stringify(labels)+';\n'+read('mines.js')+'\n'+read('capture.js');
+const capture=moveKeys+shared+'\nconst PC_LABELS='+JSON.stringify(labels)+';\n'+['mines.js','breeding.js','nursery.js','capture.js'].map(read).join('\n');
 const readTab='(()=>{'+capture+'\nreturn captureTab()})()';
 async function main(){
   const head=read('index.html');

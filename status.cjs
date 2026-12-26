@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
 const args=process.argv.slice(2),context={};
 const read=n=>fs.readFileSync(path.join(__dirname,'src',n+'.js'),'utf8');
-vm.runInNewContext(['catalog','sched','model'].map(read).join('\n')+'\nthis.tools={getDex,cn,report,validCopy,stones,tagMon,locationInfo,forecast,stamp};',context);
+vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','planner','dispatch'].map(read).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);'+'\nthis.tools={proposeMines,mineDraftLines,getDex,cn,report,validCopy,stones,tagMon,locationInfo,forecast,stamp};',context);
 const {getDex,cn,report,validCopy,stones,tagMon,locationInfo,forecast,stamp}=context.tools;
 function summary(filename){
   const stat=fs.lstatSync(filename);
@@ -22,6 +22,7 @@ try{
   const current=summary(files.at(-1)),old=files.length>1?summary(files.at(-2)):null;
   console.log(new Date(current.at).toISOString(),'· 距读取约',Math.round((Date.now()-current.at)/60000),'分钟');
   console.log(report(current,old));
+  if(current.mines)console.log(context.tools.mineDraftLines(current,context.tools.proposeMines(current)).join('\n'));
   const d=getDex(current);
   console.log('未登记',d.miss.map(cn).join('、'));
   console.log('升阶和满级异色',current.mons.filter(x=>x[2]||x[3]&&x[1]>=100).map(tagMon).join(' / '));

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PokeCatch · 挂机看板 1.1</title>
+<title>PokeCatch · 挂机看板 1.3</title>
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
@@ -15,13 +15,14 @@
 <div id="note" role="status" hidden></div>
 <section id="intro" hidden>
 <div><h2>一键导出游戏进度</h2><p>把绿色按钮拖到 Chrome 书签栏。在已登录的游戏页点这个书签，再把下载的 JSON 文件拖回这里。</p>
-<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
-<a id="bookmark" href="#" draggable="true">↓　抓取 PokeCatch 摘要 1.1</a></section>
+<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.3 书签。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
+<a id="bookmark" href="#" draggable="true">↓　抓取 PokeCatch 摘要 1.3</a></section>
 <div id="toolbar" class="line" hidden><span>读取当前游戏标签页的本地进度</span><label><input type="checkbox" id="auto"> 看板可见时每 30 秒刷新</label></div>
 <div class="stats" id="stats"></div>
 <div id="diff" hidden></div>
-<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="mines">矿坑与好友</button><button data-page="meg">Mega 石</button><button data-page="boss">首领捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
+<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="budget">升阶预算</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">首领捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
 <article id="home">
+<div id="quickPlan" hidden></div>
 <section id="mineStrip" class="line" hidden><span id="mineSummary"></span><button class="link" id="openMines">查看矿坑与好友 →</button></section>
 <div class="split">
 <section class="predict"><div class="line"><h2>下次野外遇闪</h2><span class="pill amber">社区模型 · 待验证</span></div>
@@ -32,14 +33,64 @@
 <section><div class="line"><h2>近期可挂</h2><button class="link" id="more">看全部 →</button></div><div id="next"></div><p class="muted">整点起算，持续一小时。优先显示还缺石头的目标。</p></section>
 </div>
 <div class="split"><section><h2>队伍</h2><div class="monlist" id="team"></div></section>
-<section><h2>培育屋</h2><div id="eggs"></div></section></div>
+<section><div class="line"><h2>培育屋</h2><button class="link" id="openNursery">查看投喂计划 →</button></div><div id="eggs"></div></section></div>
 <section><div class="line"><h2>地区登记</h2><small>普通图鉴按全国编号统计，异色栏为登记数量</small></div><div id="regional"></div></section>
+</article>
+<article id="today" hidden>
+<section><div class="line"><h2>今日进度</h2><small id="todayReset"></small></div>
+<div id="todayRuns"></div><div id="todayDex"></div><div id="todayRaids"></div></section>
+<section>
+<div class="line"><h2>传说宝石从哪拿</h2><label>想找 <select id="gemType" aria-label="传说宝石属性"></select></label></div>
+<div id="eliteSources" aria-live="polite"></div>
+<details class="pcMore"><summary>六区精英联盟 · 已领和待选</summary><div id="leagueCards"></div></details>
+<details class="pcMore"><summary>已读首领 · 各档奖励</summary><div id="bossCards" class="pcList"></div></details>
+</section>
+<section><div class="line"><h2>晶洞与碎片商店</h2><button class="link" data-jump="budget">试算升阶 →</button></div><div id="todayStock"></div></section>
+</article>
+<article id="budget" hidden>
+<section>
+<div class="line"><h2>升阶预算</h2><div class="options"><label><input type="checkbox" id="allowFuse"> 允许三合一</label><button id="clearPlan">清空计划</button></div></div>
+<div class="muted">按加入顺序预留材料，每颗只算一次。可调整先后，双属性优先用现货。待选联盟奖励单独建议，每档只分给一只。合成只算同属性普通 → 少见 → 稀有。每次升阶都需满级，升后回到 5 级。</div>
+<div id="planned" aria-live="polite"></div>
+</section>
+<section><div class="line"><h2>选精灵 <small id="rankCount"></small></h2>
+<div class="options"><input type="search" id="rankSearch" placeholder="名字或编号" aria-label="按名字或图鉴号查升阶对象">
+<select id="rankFilter" aria-label="筛选升阶对象"><option value="">所有可培养精灵</option><option value="ready">可直接升阶</option><option value="stone">Ⅴ阶送石</option><option value="ranked">已升阶</option><option value="legend">传说及至尊</option></select>
+<label><input type="checkbox" id="rankShiny"> 仅异色</label></div></div>
+<p class="muted">候选按剩余库存逐只试算，加入后会重新分配双属性现货。优先展示能解锁同色 Mega 石和已经投入过资源的精灵。筛选项不改变计划。</p>
+<div id="rankChoices" class="planGrid"></div><button id="rankMore" class="link" hidden>再看 24 只</button>
+</section>
+</article>
+<article id="nursery" hidden>
+<section>
+<div class="line"><h2>培育屋 · 靛莓果投喂计划</h2><span class="pill amber">本地估算 · 以实际孵化为准</span></div>
+<div id="eggFamily"></div>
+<div id="eggForecast"></div>
+</section>
+<section id="eggDetail" hidden>
+<div class="line"><h2>新产亲本蛋 <small id="eggCount"></small></h2>
+<div class="options">
+<select id="eggRange" aria-label="预测范围"><option value="75">前 75 颗</option><option value="100">前 100 颗</option></select>
+<select id="eggFilter" aria-label="筛选蛋"><option value="hits">所有预计闪蛋</option><option value="feed">只看值得补喂</option><option value="all">逐颗查看</option></select>
+</div></div>
+<div id="eggAction" aria-live="polite"></div>
+<div class="scroll"><table class="eggTable"><thead><tr><th>新蛋序号</th><th>亲本 → 预计孵出</th><th>闪光条件</th><th>投喂建议</th></tr></thead><tbody id="eggRows"></tbody></table></div>
+<p class="muted">第 1 颗指读取后下一颗新产的亲本蛋。已在孵化器里的蛋不计，赠送蛋单独计算。每颗靛莓果只覆盖一颗新产的亲本蛋，最多排队 4 颗，产出后再喂就晚了。</p>
+<p class="muted">序号从本次读取算起。产蛋、领到赠送蛋、喂果或更换亲本后，请重新提取。联网时服务器可能另行判定。若实际蛋种或颜色对不上，先暂停按表喂果。</p>
+</section>
 </article>
 <article id="mines" hidden>
 <section>
 <div class="line"><h2>地下通道 <span class="pill" id="tripsLeft"></span></h2><small id="mineReset"></small></div>
+<div id="collectAt" class="muted"></div>
 <div id="mineSlots"></div>
 <details id="dispatched" hidden><summary id="usedCount"></summary><div id="spentTeam"></div></details>
+</section>
+<section id="batchSection" hidden>
+<div class="line"><h2>本轮候选队 <small id="waveLabel"></small></h2><button id="copyTeams" class="link">复制本轮</button></div>
+<div class="options draftOptions"><label><input type="checkbox" id="holdParty" checked> 保留冒险队</label><label id="planLock" hidden><input type="checkbox" id="holdPlan" checked> 保留升阶计划中的 <span id="lockCount"></span> 只</label><label><input type="checkbox" id="useLoans" checked> 纳入可借精灵</label><label><input type="checkbox" id="reserveMine" checked> 为普通坑留主力</label></div>
+<div id="draftLines"></div>
+<p class="muted">只排已知空坑。综合等级、阶级、攻防、属性和可用攻击招式筛选，队员不重复，每队至多借一只。未模拟实际楼层或收益，好友口味及游戏内临时限制请在派出前确认。下轮坑型仍可能变化。为普通坑留主力时，优先保留满级Ⅳ阶及以上的超级班基拉斯、焰白酋雷姆和借来的巨金怪。</p>
 </section>
 <section>
 <div class="line"><h2>好友借宠 <small id="friendCount"></small></h2>
@@ -73,9 +124,9 @@
 <p class="muted">含当前小时。覆盖章节团战及部分重点天气，游走引起的天气覆盖、任务解锁和临时活动以游戏为准。</p>
 <div class="scroll"><table><thead><tr><th>起始时间</th><th>目标</th><th>地图</th><th>类型</th><th>条件与兼刷</th><th>缺石</th></tr></thead><tbody id="schedule"></tbody></table></div></section></article>
 <article id="box" hidden><section><h2>宝石及资源</h2><div id="gems"></div></section>
-<section><div class="line"><h2>持有精灵 <small id="bcount"></small></h2><div class="options"><input type="search" id="mquery" placeholder="精灵名称或编号"><select id="pick"><option value="">全部精灵</option><option value="shiny">异色</option><option value="rank">已升阶</option><option value="team">队伍</option><option value="mega">Mega</option><option value="lv">满级</option></select></div></div><div id="roster" class="monlist"></div></section></article>
+<section><div class="line"><h2>持有精灵 <small id="bcount"></small></h2><div class="options"><input type="search" id="mquery" placeholder="精灵名称或编号"><select id="pick"><option value="">全部精灵</option><option value="shiny">异色</option><option value="taste">已读口味</option><option value="ban">已禁用招式</option><option value="rank">已升阶</option><option value="team">队伍</option><option value="mega">Mega</option><option value="lv">满级</option></select></div></div><div id="roster" class="monlist"></div></section></article>
 <article id="dex" hidden><section><div class="line"><h2>未登记的全国编号 <small id="dcount"></small></h2><div class="options"><input id="dquery" type="search" placeholder="精灵名称或地点"><select id="district"><option value="">全部地区</option></select></div></div>
 <p class="muted">按全国编号合并已登记的形态，保留已经进化或离队的历史登记。统计口径可能与游戏任务不同。列出部分获取方式，同一编号的其他形态不重复列出。</p><div id="missing"></div></section></article>
-<footer>中文版 1.1.0 · 本地只读 · 不上传进度 · 资料版 v0.6.27 · 闪光预测尚未在此版本验证 · 与游戏官方无关</footer>
+<footer>中文版 1.3.0 · 本地只读 · 不上传进度 · 资料版 v0.6.27 · 闪光预测尚未在此版本验证 · 与游戏官方无关</footer>
 </main><script src="app.js"></script>
 </body></html>

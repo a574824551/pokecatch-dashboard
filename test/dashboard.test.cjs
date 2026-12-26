@@ -7,7 +7,7 @@ const fake={fmt:2,trainer:{id:'PRIVATE-FAKE',since:1512531000},name:'fake-name',
 under:{gems:{'fire:2':4,'token':999},best:130,stoneDry:44},mega:{g:{'charizardite-x':[0,1]},s:{pinsirite:[1,0]},nd:{charizardite:99},dry:{pidgeotite:{n:29,s:9}},qb:{gengarite:77},wait:{ampharosite:0},qd:{gengarite:34}},pension:{laid:184,mons:[{mon:{id:132}},{mon:{id:248,shiny:true}}],eggs:[{id:246,k:183,shiny:false}]}};
 const cap=f=>vm.runInNewContext(runtime,{location:{origin:'https://pokecatch-online.app'},localStorage:{getItem(k){assert.equal(k,'gachamon-save-v1');return JSON.stringify(f)}}});
 const snap=JSON.parse(JSON.stringify(cap(fake).result));snap.at=at;
-const modulePC={};vm.runInNewContext(['src/catalog.js','src/sched.js','src/model.js'].map(read).join('\n'),modulePC);
+const modulePC={};vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','planner','dispatch'].map(k=>'src/'+k+'.js').map(read).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',modulePC);
 test('exact game origin, read once, no login, IDs, raw save or unexpected fields in projection',()=>{
  assert.match(vm.runInNewContext(runtime,{location:{origin:'https://not.example'}}).error,/标签页/);
  assert.equal(snap.gems['fire:2'],4);

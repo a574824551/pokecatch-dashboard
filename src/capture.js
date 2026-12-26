@@ -7,7 +7,8 @@ function extractPC(s, time=Date.now(), doc=null){
   if(!Array.isArray(m)||!s.dex||!s.adv)throw Error('没有识别到队伍、图鉴和冒险记录。请选择游戏进度文件。');
   const u=s.under||{},p=s.pension||{},adv=s.adv,mega=s.mega,group=a(s.team);
   const out={schema:'pc-view-1',at:time,chapter:count(adv.chapter),zone:count(adv.zone?.id??adv.zone),special:!!(adv.event||adv.zone||adv.tower||adv.league||adv.elite),money:count(s.money),shards:count(u.shards??s.shards??s.items?.['event-shard']),underBest:count(u.best??u.record),tower:count(s.tower?.best?.floor),battles:count(s.stats?.battles),fruit:count(s.items?.['starf-berry']),berryEnd:s.buffs?.shiny?.key==='starf-berry'&&!(s.buffs.shiny.side==='from'&&s.link?.side==='to')?count(s.buffs.shiny.until):null,mons:[],dex:[],spark:[],gems:null,mega:null,eggs:[],parents:[]};
-  const seen=new Set();
+  const seen=new Set(),busy=new Set(a(s.candy?.run?.mons).map(x=>x?.src).filter(x=>x!=null));
+  out.training={};
   function mon(row,source){
     if(!row)return;
     const o=Array.isArray(row)?{uid:row[0],id:row[1],level:row[2],...row[7]}:row;
@@ -15,6 +16,7 @@ function extractPC(s, time=Date.now(), doc=null){
     if(o.uid!=null)seen.add(o.uid);
     const ix=o.uid==null?-1:group.indexOf(o.uid);
     out.mons.push([o.id,count(o.level),count(o.rank)||0,+is(o.shiny),ix<0?source:ix+1]);
+    collectTraining(out,o,busy);
   }
   m.forEach(r=>mon(r,0));
   a(p.mons).forEach(r=>mon(r?.mon,-1));
@@ -77,24 +79,9 @@ function extractPC(s, time=Date.now(), doc=null){
     }
     if(wild)out.routeSeconds=2.8*steps/wild/(adv.speed===1?1:2.5);
   }
-  for(const r of a(p.mons))if(count(r?.mon?.id))out.parents.push([r.mon.id,+is(r.mon.shiny)]);
-  for(const egg of a(p.eggs)){
-    if(!count(egg?.id))continue;
-    const known=[true,false,0,1].includes(egg.shiny);
-    const chance=(Number(egg.sp)===2?1/16:egg.sp?1/10:1/512)*(egg.bx?2:1);
-    const predicted=start&&count(egg.k)!=null?roll('egg',egg.k)<chance:null;
-    out.eggs.push([egg.id,known?!!egg.shiny:predicted,known]);
-  }
-  const pool=a(p.mons).map(r=>r?.mon).filter(o=>count(o?.id)&&!o.noEgg&&![132,137,442,479,556,47901,47902,47903,47904,47905].includes(o.id));
-  out.eggNext=null;
-  if(start&&out.parents.some(([i])=>i===132)&&pool.length&&count(p.laid)!=null){
-    for(let i=0;i<6000;i++){
-      const index=p.laid+i,parent=pool[Math.floor(pool.length*roll('egg',index,1))];
-      if(roll('egg',index)<(is(parent.shiny)?1/16:1/512)*(i<Number(p.bx||0)?2:1)){
-        out.eggNext=[i+1,parent.id];break;
-      }
-    }
-  }
+  readNursery(s,out,start?roll:null);
+  out.daily=readDaily(s,time);
+  out.elite=readElite(s);
   out.mines=readMines(s,time,m,doc);
   return out;
 }

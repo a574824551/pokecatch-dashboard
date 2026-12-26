@@ -8,14 +8,14 @@ function show(p){
   page=p;
   for(const a of document.querySelectorAll('article'))a.hidden=a.id!==p;
   for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.page===p);
-  ({home:home,mines:renderMines,meg:renderStones,boss:renderBoss,clock:calendar,box:box,dex:missing})[p]();
+  ({home:home,today:renderToday,budget:renderBudget,nursery:renderNursery,mines:renderMines,meg:renderStones,boss:renderBoss,clock:calendar,box:box,dex:missing})[p]();
 }
 const meter=(title,value,desc)=>'<div class="stat"><span>'+title+'</span><b>'+value+'</b><small>'+desc+'</small></div>';
 function render(){
   table=stones(snap);dx=snap?getDex(snap):null;
   const ok=!!snap;
   $('save').disabled=$('copy').disabled=!ok;
-  $('intro').hidden=ext||!!ok;
+  $('intro').hidden=ext||!!(ok&&snap.daily&&snap.elite&&snap.training&&snap.eggPlan);
   $('toolbar').hidden=!ext;
   $('diff').textContent=changes(firstRead,snap);$('diff').hidden=!$('diff').textContent;
   $('source').textContent=!snap?'等待游戏摘要 · 可先查看挂图表':'读取时间 '+stamp(snap.at)+' · '+route(snap.chapter)+(snap.special?' · 特殊场景':'');
@@ -41,21 +41,66 @@ function renderFlash(){
   const berry=f.until?'星桃果至 '+stamp(f.until)+(f.eta(f.bt)&&f.eta(f.bt)>f.until?'，覆盖不到该次':''):'星桃果库存 '+nfmt(snap.fruit);
   put('flash','<small>'+f.region+' · 按'+(f.full?'已集齐':'未集齐')+'计算 · 野生计数 '+nfmt(snap.wild)+'</small><div class="compare">'+cell('自然遇闪',f.nt,den)+cell('星桃果覆盖时',f.bt,den/2)+'</div><p>'+berry+'。'+(f.bt===f.nt&&f.nt?'两档首次命中相同。'+(f.extra?'仅星桃果能命中的下一次在第 '+nfmt(f.extra)+' 只。':''):f.bt?'右侧假定遭遇当时果子仍有效。':'')+'</p><p class="muted">'+f.how+(f.speed?' · '+f.speed.toFixed(2)+' 只/分钟':'')+' · 后续自然命中距离 '+(f.natural.slice(1,4).join('、')||'—')+'</p>');
 }
-function monHTML([id,lv,r,sh,pos]){
+function monHTML(row){
+  const [id,lv,r,sh,pos]=row;
+  const ix=snap?.mons.indexOf(row),detail=snap?.training?.[ix];
   const place=pos>0?'队伍 '+pos:({'0':'盒子','-1':'培育屋','-2':'地下','-3':'寄存'})[pos];
-  return '<div class="mon"><b class="'+(sh?'star':'')+'">'+(sh?'★ ':'')+esc(cn(id))+'</b><small>Lv.'+(lv??'?')+' · '+r+' 阶 · '+place+'</small></div>';
+  return '<div class="mon"><b class="'+(sh?'star':'')+'">'+(sh?'★ ':'')+esc(cn(id))+'</b><small>Lv.'+(lv??'?')+' · '+r+' 阶 · '+place+'</small>'+(detail||pos>0&&snap?.training?'<small class="pcTaste">'+esc(trainingText(snap,ix))+'</small>':'')+'</div>';
+}
+function eggFamily(){
+  if(!snap||!dx)return empty('请用 1.3 版书签或扩展提取游戏摘要。');
+  const family=snap.parents.map(([id,sh])=>(sh?'★':'')+esc(cn(id))).join('、');
+  const current=snap.eggs.map(([id,sh,known])=>esc(cn(id))+
+    '（'+(sh==null?'颜色未知':(known?'已记录':'预计')+(sh?'★ 异色':'普通'))+'）');
+  return '<p>亲本　'+(family||'未读到')+'</p><p>孵化中　'+(current.join('、')||'暂无')+'</p>';
+}
+function noEggPlan(){
+  if(!snap||!dx)return '';
+  if(snap.eggPlan)return empty(eggReasons[snap.eggPlan.reason]);
+  const old=snap.eggNext?'旧版预计'+eggLabel(snap.eggNext[0])+'新蛋出闪，亲本为 '+esc(cn(snap.eggNext[1]))+'。':'';
+  return '<p>'+old+'</p><p class="muted">缺少逐蛋记录，请用 1.3 版'+(ext?'扩展重新读取。':'绿色书签重新提取。旧书签不会自动升级。')+'</p>';
+}
+function eggSummary(){
+  const a=eggAdvice(snap);
+  if(!a)return eggFamily()+noEggPlan();
+  const next=snap.eggNext;
+  return eggFamily()+'<p>按已喂果效，'+(next?'预计'+eggLabel(next[0])+'新蛋出闪。':'暂未命中。')+'</p>'+
+    '<p class="eggTip"><b>'+(a.feed.length?'前 75 颗建议补喂 '+a.feed.length+' 颗</b><br>'+esc(a.action):esc(a.action)+'</b>')+
+    (a.shortage?' 库存还差 '+a.shortage+' 颗。':'')+'</p>';
+}
+function renderNursery(){
+  put('eggFamily',eggFamily());
+  const limit=Number(val('eggRange')),a=eggAdvice(snap,limit),filter=val('eggFilter');
+  $('eggDetail').hidden=!a;
+  if(!a){put('eggForecast',noEggPlan());put('eggRows','');put('eggAction','');return}
+  const p=snap.eggPlan;
+  const cell=(title,pair)=>'<div><small>'+title+'</small><b>'+(pair?eggLabel(pair[0]):'未命中')+'</b><span>'+
+    (pair?esc(cn(pair[1])):'扫描上限 6,000 颗')+'</span></div>';
+  put('eggForecast','<div class="compare eggCompare">'+cell('自然出闪 · 不计果效',p.natural)+
+    cell('维持当前果效 · 不再喂',snap.eggNext)+cell('最早可闪 · 按需喂果',p.boosted)+'</div>'+
+    '<div class="eggInventory"><span>靛莓果库存 <b>'+nfmt(p.stock)+'</b></span><span>已喂剩余 <b>'+p.queued+'</b> / 4</span>'+
+    '<span>排队赠蛋 <b>'+p.waiting+'</b></span><span>已产蛋计数 <b>'+nfmt(p.laid)+'</b></span></div>'+
+    (p.waiting?'<p class="star">前面还有 '+p.waiting+' 颗赠送蛋，已计入预测偏移，不消耗靛莓果。</p>':'')+
+    '<p class="muted">闪光亲本 1/16，喂果后 1/8。普通亲本 1/512，喂果后 1/256。最早可闪按果子充足估算，表中只建议补喂能改变结果的蛋。</p>');
+  const shown=a.rows.filter(r=>filter==='all'||(filter==='feed'?r.need:r.mode>0));
+  $('eggCount').textContent='显示 '+shown.length+' / '+limit+' 颗';
+  const numbers=a.feed.map(x=>x.no).join('、');
+  put('eggAction','<div class="eggTip"><b>'+(numbers?'建议补喂 '+a.feed.length+' 颗 · 第 '+numbers+' 颗':'前 '+limit+' 颗不用补喂')+'</b>'+
+    (numbers?'<p>'+esc(a.action)+'</p>':'')+
+    (a.shortage?'<p class="star">若要覆盖全部建议，库存还差 '+a.shortage+' 颗靛莓果。</p>':'')+'</div>');
+  put('eggRows',shown.map(r=>{
+    const cond=['喂了也不闪','喂果才闪','自然闪'][r.mode];
+    const tip=r.covered?'已覆盖，别补喂':r.need?(r.no===1?'产出前喂 1 颗':'先产 '+(r.no-1)+' 颗，再喂 1 颗'):'不用喂';
+    return '<tr'+(r.need?' class="toFeed"':'')+'><td><b>'+eggLabel(r.no)+'</b><small>累计 #'+r.total+'</small></td>'+
+      '<td>'+esc(r.parent)+' → '+esc(r.baby)+'</td><td><span class="pill '+(r.mode===1?'amber':r.mode===0?'neutral':'')+'">'+cond+'</span></td>'+
+      '<td>'+tip+'</td></tr>';
+  }).join('')||'<tr><td colspan="4" class="empty">所选范围内没有符合条件的蛋。</td></tr>');
 }
 function home(){
-  renderFlash();renderNext();
+  renderFlash();renderNext();renderQuick();
   mineOverview();
   put('team',snap&&team(snap).map(monHTML).join('')||empty('暂未读取到队伍'));
-  let eggs=empty('需要新摘要才能检查亲本和蛋。');
-  if(snap){
-    eggs='<p>亲本　'+(snap.parents.map(([id,sh])=>(sh?'★':'')+esc(cn(id))).join('、')||'未读到')+'</p>';
-    eggs+=snap.eggs.map(([i,sh,known])=>'<p>'+esc(cn(i))+'　'+(sh==null?'颜色未知':(known?'已记录':'模型推算')+' · '+(sh?'★ 异色':'普通'))+'</p>').join('')||'<p>没有已记录的蛋</p>';
-    eggs+='<p>'+(snap.eggNext?'当前组合的第 <b>'+snap.eggNext[0]+'</b> 颗新蛋可能出闪，亲本为 '+esc(cn(snap.eggNext[1]))+'。':'无法推算下一颗闪蛋，或扫描范围内未命中。')+'</p><p class="muted">按亲本顺序和现有靛莓果估算。模型与亲本资格尚未在当前版本核验，换亲本后请重新读取。</p>';
-  }
-  put('eggs',eggs);
+  put('eggs',eggSummary());
   put('regional',REG.map((r,i)=>{
     const v=dx?.rs[i],n=v?.num??null,t=END[i]-(END[i-1]||0);
     return '<div><b>'+r+'</b> '+nfmt(n)+' / '+t+'<br><progress value="'+(n||0)+'" max="'+t+'"></progress><br><small>异色 '+nfmt(v?.shiny??null)+'</small></div>';
@@ -104,7 +149,7 @@ function renderMines(){
   $('dispatched').hidden=!used.length;
   $('usedCount').textContent='已派出的精灵 · '+used.length+' 只';
   put('spentTeam',used.map(mineMember).join(''));
-  renderFriends();
+  renderFriends();renderDraft();
 }
 function renderFriends(){
   const friends=snap?.mines?.friends;
@@ -154,7 +199,7 @@ function calendar(){
 function box(){
   put('gems','<p>野生遭遇 '+nfmt(snap?.wild)+' · 总战斗 '+nfmt(snap?.battles)+' · 至尊晶洞库存 '+nfmt(snap?.mega?.geodes)+'</p>'+
     (Object.entries(snap?.gems||{}).filter(x=>x[1]).sort().map(x=>'<span class="pill">'+gemText(x)+'</span>').join('')||empty('暂无可显示的宝石明细')));
-  const rows=(snap?.mons||[]).filter(x=>(cn(x[0])+x[0]).includes(val('mquery'))&&({rank:x[2]>0,team:x[4]>0,mega:DB.mon[x[0]]?.[4]==='mega',lv:x[1]>=100,shiny:!!x[3]}[val('pick')]??true)).sort((a,b)=>b[2]-a[2]||b[3]-a[3]||b[1]-a[1]||a[0]-b[0]);
+  const rows=(snap?.mons||[]).filter((x,i)=>(cn(x[0])+x[0]).includes(val('mquery'))&&({taste:!!snap.training?.[i]?.down,ban:!!snap.training?.[i]?.off?.length,rank:x[2]>0,team:x[4]>0,mega:DB.mon[x[0]]?.[4]==='mega',lv:x[1]>=100,shiny:!!x[3]}[val('pick')]??true)).sort((a,b)=>b[2]-a[2]||b[3]-a[3]||b[1]-a[1]||a[0]-b[0]);
   $('bcount').textContent=rows.length+' 只';
   put('roster',rows.map(monHTML).join('')||empty('没有符合条件的记录'));
 }
@@ -171,7 +216,7 @@ function accept(raw){
     if(fresh.at-snap.at>=30000&&fresh.wild-snap.wild>=2)prev=snap;
     else if(fresh.at-backup.at>=30000&&fresh.wild-backup.wild>=2){prev=backup;backup=snap}
   }else{prev=null;backup=null;$('speed').value='';$('full').value='auto'}
-  snap=fresh;note();render();
+  refreshPlan(snap,fresh);snap=fresh;note();render();
 }
 async function loadFiles(files){
   if(!files.length)return;
@@ -207,7 +252,7 @@ $('save').onclick=()=>{
 };
 $('copy').onclick=async()=>{
   if(!snap)return;
-  try{await navigator.clipboard.writeText(report(snap,prev,+val('speed'),val('full')));note('已复制队伍、资源、Mega 和预测概况。')}
+  try{await navigator.clipboard.writeText(report(snap,prev,+val('speed'),val('full')));note('已复制今日进度、精英奖励、口味、队伍和预测概况。')}
   catch{note('浏览器限制剪贴板，请使用“保存摘要”。')}
 };
 $('importer').onclick=()=>$('file').click();
@@ -215,6 +260,8 @@ $('file').onchange=e=>{loadFiles([...e.target.files]);e.target.value=''};
 window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();loadFiles([...e.dataTransfer.files])};
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.page);
 $('more').onclick=()=>show('clock');
+$('openNursery').onclick=()=>show('nursery');
+for(const id of ['eggRange','eggFilter'])$(id).onchange=renderNursery;
 $('openMines').onclick=()=>show('mines');
 for(const id of ['friendSearch','friendFilter','friendShiny'])$(id).oninput=renderFriends;
 for(const [k,v] of Object.entries(kind))$('method').add(new Option(v,k));
@@ -232,8 +279,8 @@ function renderBoss(){
 }
 $('bossType').onchange=()=>{$('ratePct').value=({world:1,tuesday:1,legend:1.18,custom:''})[val('bossType')];renderBoss()};
 for(const id of ['ratePct','wins','perhour'])$(id).oninput=renderBoss;
-render();if(ext)sync();
-setInterval(()=>{if(document.hidden)return;if(ext&&$('auto').checked)sync();updateEvents();if(page==='home')renderNext();if(page==='clock')calendar()},30000);
+setupPlan();render();if(ext)sync();
+setInterval(()=>{if(document.hidden)return;if(ext&&$('auto').checked)sync();updateEvents();if(page==='home'){renderNext();renderQuick()}if(page==='mines')refreshCollection();if(page==='today')renderToday();if(page==='clock')calendar()},30000);
 if(ext)chrome.runtime.onMessage.addListener(msg=>{
   if(msg.refresh===Number(new URLSearchParams(location.search).get('tab')))sync();
 });
