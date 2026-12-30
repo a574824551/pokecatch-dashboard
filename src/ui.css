@@ -121,3 +121,31 @@ td:nth-child(-n+3){white-space:nowrap}tr:hover{background:#f6faf6}#stones td:nth
 #rankChoices .empty{grid-column:1/-1}
 @media(max-width:1020px){#rankChoices{grid-template-columns:repeat(2,minmax(0,1fr))}#quickPlan b{font-size:14px}}
 @media(max-width:760px){.pcGoals,.planGrid,#quickPlan,#rankChoices{grid-template-columns:1fr;gap:8px}#quickPlan button,.pcCard,.pcGoal,.pcCandidate{padding:11px 13px}.pcCard b{font-size:18px}.pcRow{gap:4px}.pcRow span{display:block;width:100%}.pcReserve{padding:12px}.pcReserve .line{gap:6px}.pcMore{font-size:13px}}
+.pitInputs{justify-content:flex-start;gap:12px 20px;margin:16px 0 9px}
+.pitInputs select{margin-left:5px}
+.pitTotal{background:#164837;color:white;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;margin:16px 0}
+.pitTotal strong{font-size:16px;color:#d5ffe0}
+.pitTotal button{background:var(--mint);color:#123d2d;border:none}
+.pitCrew{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 0}
+.pitMember{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.pitMember button{flex-shrink:0;font-size:12px}
+.draftGrid .pcCard{display:flex;flex-direction:column;background:#fff;border-color:var(--edge)}
+.draftGrid .pcCard span{margin:0}
+.pitScore{padding:10px 0;margin-bottom:8px;border-block:1px solid var(--edge);color:var(--green);font-size:13px}
+.pitScore strong{font-size:15px}
+.pitNotice{padding:9px 13px;border-radius:10px;background:#fff3d8;color:#74420c}
+.pitBanRow{margin:12px 0;font-size:13px}
+.pitBanRow button{margin:3px;padding:5px 7px}
+.pitLog{display:grid;gap:3px 16px;grid-template-columns:minmax(130px,1fr) minmax(115px,1fr) 3fr;padding:8px 0;border-bottom:1px solid var(--edge)}
+@media(max-width:640px){.pitLog{grid-template-columns:auto auto}.pitLog span{grid-column:1/-1}.pitInputs{gap:10px}.pitInputs select{padding:7px}.draftGrid{grid-template-columns:1fr}}
+
+.spikyBrief,.spikyPanel{background:#fff8e8;color:#644309;border-radius:12px;padding:13px 16px;overflow-wrap:anywhere}
+.spikyPanel{margin-top:14px;border:1px solid #eedcaa}
+.spikyPanel .line{margin:0 0 8px;gap:6px;flex-wrap:wrap}
+.spikyPanel strong{font-size:18px;line-height:1.5}
+.spikyPanel p{margin:5px 0}
+.spikyPanel .muted{color:#715e40;font-size:13px}
+.spikyList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.spikyList>div{display:grid;gap:3px;background:#fffefa;padding:10px 13px;border-radius:9px}
+.spikyList b{font-size:17px}.spikyList small{color:#806231}.eggTable .spikySlot{color:#92600b;font-weight:600}
+@media(max-width:620px){.spikyList{grid-template-columns:1fr}.spikyList>div{grid-template-columns:1fr auto;align-items:center}.spikyPanel{padding:12px}.spikyList b{font-size:15px}}

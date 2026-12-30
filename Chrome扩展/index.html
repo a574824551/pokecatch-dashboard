@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PokeCatch · 挂机看板 1.3</title>
+<title>PokeCatch · 挂机看板 1.7</title>
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
@@ -15,14 +15,16 @@
 <div id="note" role="status" hidden></div>
 <section id="intro" hidden>
 <div><h2>一键导出游戏进度</h2><p>把绿色按钮拖到 Chrome 书签栏。在已登录的游戏页点这个书签，再把下载的 JSON 文件拖回这里。</p>
-<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.3 书签。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
-<a id="bookmark" href="#" draggable="true">↓　抓取 PokeCatch 摘要 1.3</a></section>
+<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.7 书签。查看游戏城前请停下自动旋转，等 5 秒让游戏保存。查看神兽投球数或刺刺耳倒计时，无需切换队伍。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
+<a id="bookmark" href="#" draggable="true">↓　抓取 PokeCatch 摘要 1.7</a></section>
 <div id="toolbar" class="line" hidden><span>读取当前游戏标签页的本地进度</span><label><input type="checkbox" id="auto"> 看板可见时每 30 秒刷新</label></div>
 <div class="stats" id="stats"></div>
 <div id="diff" hidden></div>
-<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="budget">升阶预算</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">首领捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
+<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="casino">游戏城</button><button data-page="budget">升阶预算</button><button data-page="taste">口味培养</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">神兽捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
 <article id="home">
 <div id="quickPlan" hidden></div>
+<section id="slotStrip" class="line" hidden><span id="slotIntro"></span><button class="link" data-jump="casino">查看游戏城 →</button></section>
+<section id="huntStrip" class="line" hidden><span id="huntSummary"></span><button class="link" data-jump="boss">查看神兽捕获 →</button></section>
 <section id="mineStrip" class="line" hidden><span id="mineSummary"></span><button class="link" id="openMines">查看矿坑与好友 →</button></section>
 <div class="split">
 <section class="predict"><div class="line"><h2>下次野外遇闪</h2><span class="pill amber">社区模型 · 待验证</span></div>
@@ -63,15 +65,16 @@
 </article>
 <article id="nursery" hidden>
 <section>
-<div class="line"><h2>培育屋 · 靛莓果投喂计划</h2><span class="pill amber">本地估算 · 以实际孵化为准</span></div>
+<div class="line"><h2>培育屋 · 刺刺耳皮丘与闪蛋</h2><span class="pill amber">本地估算 · 以实际孵化为准</span></div>
 <div id="eggFamily"></div>
+<div id="spiky" aria-live="polite" hidden></div>
 <div id="eggForecast"></div>
 </section>
 <section id="eggDetail" hidden>
 <div class="line"><h2>新产亲本蛋 <small id="eggCount"></small></h2>
 <div class="options">
 <select id="eggRange" aria-label="预测范围"><option value="75">前 75 颗</option><option value="100">前 100 颗</option></select>
-<select id="eggFilter" aria-label="筛选蛋"><option value="hits">所有预计闪蛋</option><option value="feed">只看值得补喂</option><option value="all">逐颗查看</option></select>
+<select id="eggFilter" aria-label="筛选蛋"><option value="hits">所有预计闪蛋</option><option value="feed">只看值得补喂</option><option value="spiky">刺刺耳机会</option><option value="all">逐颗查看</option></select>
 </div></div>
 <div id="eggAction" aria-live="polite"></div>
 <div class="scroll"><table class="eggTable"><thead><tr><th>新蛋序号</th><th>亲本 → 预计孵出</th><th>闪光条件</th><th>投喂建议</th></tr></thead><tbody id="eggRows"></tbody></table></div>
@@ -79,6 +82,43 @@
 <p class="muted">序号从本次读取算起。产蛋、领到赠送蛋、喂果或更换亲本后，请重新提取。联网时服务器可能另行判定。若实际蛋种或颜色对不上，先暂停按表喂果。</p>
 </section>
 </article>
+<article id="taste" hidden>
+  <section>
+    <div class="line">
+      <h2>方块库存与兑换</h2>
+      <label>可用 BP <input id="tasteBP" type="number" min="0" step="1" placeholder="手填余额"></label>
+    </div>
+    <div id="tasteStock"></div>
+    <div id="tasteTotal" aria-live="polite"></div>
+    <p class="muted">合众解锁后可培养口味。对战塔单色每颗 20 BP，彩虹每颗 150 BP。先打方块首领，再按缺口兑换。这里只试算，不会喂食或购买。</p>
+  </section>
+  <section>
+    <div class="line"><h2>口味培养</h2><button class="link" id="tasteClear">清空计划</button></div>
+    <div class="options">
+      <input id="tasteQuery" type="search" aria-label="搜索精灵" placeholder="搜索名字或编号">
+      <select id="tasteFilter" aria-label="口味范围">
+        <option value="all">全部精灵</option><option id="tastePicked" value="picked">仅看已选</option>
+        <option id="tasteMines" value="mines">本轮矿队</option>
+        <option value="ready">已解锁</option><option value="fresh">未解锁</option><option value="party">队伍中</option>
+      </select>
+      <label><input id="tasteShiny" type="checkbox"> 只看异色</label>
+      <label><input id="tasteSingle" type="checkbox"> 只看单色可提升</label>
+      <label>建议方向 <select id="tasteMode">
+        <option value="general">通用输出</option><option value="kyogre">打盖欧卡</option>
+        <option value="white">打焰白酋雷姆</option><option value="hooh">打凤王</option>
+      </select></label>
+    </div>
+    <p id="tasteGuide" class="muted"></p>
+    <details class="pcMore"><summary>减速要洗吗？怎么省彩虹？</summary>
+      <p>物攻手优先减特攻，特攻手优先减物攻。慢速或耐久型可以保留减速，靠先手控制的精灵要慎重。双攻都用时，先看目标对手，再决定减哪项。</p>
+      <p>先定减项再喂单色。彩虹重抽会排除上一次的减项，但不能指定新减项，且会清除已喂的加成。只要减项能接受，就能用单色转向。最多同时提升两项，合计上限 20%，转向会冲淡原加成。已有两项时，改喂第三项会先挤掉较弱的一项。</p>
+      <p>刚好喜欢目标属性时，继续喂 6 颗约到 15%，16 颗满。改喂另一属性时从零算，15 颗约到 15%，25 颗满。分摊状态按已读点数估算，临近上限请看游戏预览。</p>
+    </details>
+    <div id="tasteRows"></div>
+    <button id="tasteMore" hidden>显示更多</button>
+  </section>
+</article>
+
 <article id="mines" hidden>
 <section>
 <div class="line"><h2>地下通道 <span class="pill" id="tripsLeft"></span></h2><small id="mineReset"></small></div>
@@ -87,10 +127,21 @@
 <details id="dispatched" hidden><summary id="usedCount"></summary><div id="spentTeam"></div></details>
 </section>
 <section id="batchSection" hidden>
-<div class="line"><h2>本轮候选队 <small id="waveLabel"></small></h2><button id="copyTeams" class="link">复制本轮</button></div>
-<div class="options draftOptions"><label><input type="checkbox" id="holdParty" checked> 保留冒险队</label><label id="planLock" hidden><input type="checkbox" id="holdPlan" checked> 保留升阶计划中的 <span id="lockCount"></span> 只</label><label><input type="checkbox" id="useLoans" checked> 纳入可借精灵</label><label><input type="checkbox" id="reserveMine" checked> 为普通坑留主力</label></div>
-<div id="draftLines"></div>
-<p class="muted">只排已知空坑。综合等级、阶级、攻防、属性和可用攻击招式筛选，队员不重复，每队至多借一只。未模拟实际楼层或收益，好友口味及游戏内临时限制请在派出前确认。下轮坑型仍可能变化。为普通坑留主力时，优先保留满级Ⅳ阶及以上的超级班基拉斯、焰白酋雷姆和借来的巨金怪。</p>
+<div class="line"><h2>矿坑自动配队 <small id="waveLabel"></small></h2><button id="copyTeams" class="link">复制本轮</button></div>
+<div class="options pitInputs">
+<label>目标 <select id="pitGoal"><option value="balanced">综合收益</option><option value="depth">冲高层</option><option value="shards">单趟碎片</option><option value="speed">碎片 / 小时</option></select></label>
+<label>起层 <select id="pitStart"><option value="0">自动推荐</option></select></label>
+<label><input type="checkbox" id="pitPreview"> 预排收回后的坑</label>
+</div>
+<div class="options draftOptions"><label><input type="checkbox" id="holdParty" checked> 保留冒险队</label><label id="planLock" hidden><input type="checkbox" id="holdPlan" checked> 保留升阶计划中的 <span id="lockCount"></span> 只</label><label><input type="checkbox" id="useLoans" checked> 纳入可借精灵</label><label><input type="checkbox" id="reserveMine"> 为普通坑留主力</label></div>
+<div class="options pitInputs" id="pitUnknown" hidden></div>
+<div id="pitBans"></div>
+<div id="draftLines" aria-live="polite"></div>
+<details class="pcMore"><summary>怎么算的 · 使用限制</summary>
+<p>按各坑的野怪和守卫挑互补组合，再一起选坑、分人。先尽量排满本轮，再按目标比较候选。每队至多借一只、带一只 Mega。点队员旁的「换」可临时排除这只并重排全部队伍。</p>
+<p>综合收益兼顾深度、碎片和齐收耗时。每小时收益按整轮碎片除以最慢一队的用时比较。冲高层看终层与高层通过率，碎片只估直接掉落，不折算晶洞和宝石。开启普通坑预留会优先保留满级Ⅳ阶及以上的超级班基拉斯、焰白酋雷姆和借来的巨金怪。</p>
+<p>本地抽样估算，会计算双属性、口味、禁招、穿层血量、露营和守卫。借宠缺口味、禁招和闪光图鉴数据，按无口味、全开招式、闪光加成 10% 估计。未完整模拟异常状态、特效、掉落和实际战斗耗时。仅供手动派队参考。</p></details>
+<div id="pitRecords"></div>
 </section>
 <section>
 <div class="line"><h2>好友借宠 <small id="friendCount"></small></h2>
@@ -107,19 +158,80 @@
 <div class="options"><input id="query" type="search" placeholder="搜索精灵或地图"><select id="method"><option value="">全部来源</option></select><select id="color"><option value="">全部颜色</option><option value="a">缺普通</option><option value="b">缺异色</option><option value="both">缺任意</option><option value="done">已集齐</option><option value="have">有库存</option></select></div></div>
 <p class="muted">记录含已用的石头。野外按指定精灵击败数计，地点按有效调查计，团战按对应颜色的胜场计。共享池的上限只对应池内下一次掉石，颜色和形态另算。旧版缺计数时按社区兼容规则估算。</p>
 <div class="scroll"><table><thead><tr><th>精灵</th><th>普通</th><th>异色</th><th>下次有效判定</th><th>获取地点和条件</th></tr></thead><tbody id="stones"></tbody></table></div></section></article>
-<article id="boss" hidden><section>
-<div class="line"><h2>还要打多久才有把握？</h2><span class="pill amber">按概率估算 · 无固定倒计时</span></div>
-<p class="muted">选择战斗类型，核对游戏显示的胜后单球捕获率。只计算获胜后能投球的战斗。破盾、精英首通和石头掉落另算。</p>
-<div class="options bossopts">
-<label>场景 <select id="bossType"><option value="world">阿尔宙斯捕获期 · 旧版参考</option><option value="tuesday">周二传说 Mega 普通捕获</option><option value="legend">普通传说 · 图鉴参考</option><option value="custom">按游戏面板填写</option></select></label>
-<label>胜后捕获率 % <input id="ratePct" type="number" min="0" max="100" step="any" value="1"></label>
-<label>未来胜场 <input id="wins" type="number" min="1" max="1000000" step="1" value="100"></label>
-<label>每小时胜场 <input id="perhour" type="number" min="0" step="any" placeholder="可不填"></label>
+<article id="casino" hidden>
+<section>
+<div class="line"><h2>游戏城 · 五线老虎机</h2><span class="pill neutral" id="slotAsOf">等待摘要</span></div>
+<div class="slot-controls">
+<label>总预算（万 ₽）<input id="slotBudget" type="number" inputmode="decimal" min="0" max="10000" step="0.25" value="1000"></label>
+<label>目标新增代币<input id="slotGoal" type="number" min="0" max="100000000" step="1" placeholder="留空则拿最多代币" inputmode="numeric"></label>
+<label>每万代币的神奇糖果<input id="slotYield" type="number" min="0" max="2000" step="any" value="32" inputmode="decimal"></label>
 </div>
+<div class="slot-preset"><button data-cap="500">500 万</button><button data-cap="1000">1000 万</button><button data-cap="2000">2000 万</button><button data-cap="5000">5000 万</button><button id="slotUseRate" hidden>用弹珠统计估算</button></div>
+<p class="muted" id="slotBasis"></p>
+<div id="slotVerify" role="status" hidden></div>
+<div id="slotAnswer" aria-live="polite"></div>
+</section>
+<section id="slotActions" hidden>
+<div class="line"><h2>分段旋转</h2><button class="link" id="slotCopy">复制计划</button></div>
+<p class="muted" id="slotOrigin"></p>
+<div id="slotSteps"></div>
+<details id="slotProgress" class="pcMore"><summary>已经转了几次？更新本页的试算</summary>
+<p>填写提取后各档新增的转数，包含没中奖的。按同一预算抵扣，实际结果不符就停下重读。重新提取或导入后自动清空。</p>
+<div id="slotOffsets" class="slot-offsets"></div><div class="line"><span id="slotDone"></span><button id="slotZero">清空已转</button></div>
+</details>
+</section>
+<section id="slotModes" hidden>
+<div class="line"><h2>只用一个倍率</h2><small>每一行都是独立方案，不能叠加</small></div>
+<div id="slotRows" class="slot-grid"></div>
+<div class="line slot-check"><h2>逐转核对</h2><div class="options"><label>倍率 <select id="slotPick"></select></label><label>从接下来第 <input id="slotFrom" type="number" min="1" step="1" value="1"> 转</label></div></div>
+<div id="slotTicks"></div>
+<div class="line"><button id="slotPrev">上 10 转</button><small id="slotRange"></small><button id="slotNext">下 10 转</button></div>
+</section>
+<section>
+<details><summary>怎么看结果与校验记录</summary>
+<p>客户端 0.6.354 的六档各自记录顺序。按 5 条线累计奖励，×1 每次 2,500 ₽。同一档必须按顺序经过所有空转。只比较本次新拿的代币，不扣除已有库存。各档独立计算。改变分段顺序或清零统计后，请按新增转数核对，表中的累计停手局数将不再适用。</p>
+<p>预算最多 1 亿 ₽，有金币余额时以余额为限。未设目标时优先代币最多，再选花费较少、转数较少的方案。设置目标后选达标最省金币的方案。最佳单价按所有可以从当前位置连续转到的得奖点比较，可能只能拿到少量代币。</p>
+<p>游戏留下的计数决定起点。先停自动，等 5 秒并确认保存，再提取。可同时导入同一账号前后两份 1.7 摘要，按六档实际新增转数复核消耗和代币收入。手机、网页同步或版本变化都可能令旧计划失效。此页不操作游戏。</p>
+<p>神奇糖果按 17,500 颗弹珠中获得 280 颗的样本估算，中间奖励不另加。可用弹珠台当前统计校准。按本次新增代币每 5 枚一球，未计已有代币、弹珠返款与副产物。实际落点会波动。</p>
+</details>
+</section>
+</article>
+
+<article id="boss" hidden>
+<section>
+<div class="line"><h2>神兽捕获</h2><span id="huntBadge" class="pill">未选择目标</span></div>
+<p id="huntSource" class="muted"></p>
+<div class="huntControls">
+<label>捕获阶段<select id="bossType"><option value="shiny">闪光神兽 · 1%</option><option value="normal">普通定点神兽</option><option value="mega">传说 Mega / 原始首次</option><option value="world">阿尔宙斯捕获期</option><option value="custom">自定义单球概率</option></select></label>
+<label id="huntTargetLabel">目标<select id="huntTarget"></select></label>
+<label>胜后单球概率 %<input id="ratePct" type="number" min="0" max="100" step="any" value="1" readonly></label>
+<label id="huntFailLabel">此前连续未中球数<input id="huntMiss" type="number" min="0" max="100000000" step="1" value="0"></label>
+<label>未来有效投球数<input id="wins" type="number" min="1" max="1000000" step="1" value="100"></label>
+</div>
+<div id="huntInfo"></div>
 <div id="bossOutput" aria-live="polite"></div>
 <p id="bossHint" class="muted"></p>
-<p class="muted">假设每次胜利有一次独立、固定概率的捕获判定。前面空了多少次不会从表中的胜场数扣除。若游戏有额外保底、捕获倍率变化或资格限制，结果不适用。摘要里没有你的实际首领胜场，请手动填写每小时打赢几次。</p>
-</section></article>
+</section>
+<!-- PRIVATE_REPLAY -->
+<section>
+<div class="line"><h2>离线挂多久</h2><span class="pill amber">概率估算 · 最多 8 小时</span></div>
+<div class="huntControls">
+<label>估速方法<select id="huntMethod"><option value="auto">对比两次读取</option><option value="manual">填写实测球数</option><option value="fight">用胜率和整场时间</option></select></label>
+<label id="huntRateLabel">每小时有效投球<input id="perhour" type="number" min="0" step="any" placeholder="例如 20"></label>
+<label id="huntWinLabel" hidden>胜率 %<input id="huntWin" type="number" min="0" max="100" step="any" placeholder="例如 90"></label>
+<label id="huntSecLabel" hidden>平均每场秒数<input id="huntSec" type="number" min="1" max="86400" step="any" placeholder="含战败和重开"></label>
+<label>计划离线小时数<input id="huntHours" type="number" min="0.01" max="168" step="any" value="8"></label>
+</div>
+<p id="huntSpeed"></p>
+<div id="huntTimeline" aria-live="polite"></div>
+<p class="muted">按有效投球的平均速度估算，战败和未投球的场次不累积捕获次数。昼夜以北京时间计算。超过 8 小时游戏仅补算最近 8 小时，若跨过关门时间请提前回游戏。月相、世界首领开放期和轮换资格请在游戏中核对。</p>
+<details class="pcMore"><summary>哪些操作会影响离线结果？</summary><p>离线补算使用账号和离线起点。合成存档实测中，起点仅差 1 毫秒，命中就从第 47 球变成第 74 球。战斗进度、换人、招式、状态、暴击和命中也可能改变后续过程。线上战斗不能用这个方法预测。仅凭累计球数不能推算哪一球会抓到。</p><p>矿坑在派队时独立模拟，等计时不会逐层占用主线随机数。派队时若改变队员或最后动作时间，仍会影响结果。离线培育屋在冒险补算后处理。闪光神兽单球固定 1%，捕获果不加成。</p></details>
+</section>
+<section><div class="line"><h2>已记录的投球</h2><label><input id="huntHistory" type="checkbox"> 显示已捕获</label></div>
+<div id="huntLog"></div>
+<p class="muted">副本总挑战次数包含战败，不作投球数。每日异色团战的独立保底可在「今日与精英」查看。未记录的历史会留空，不从持有时间倒推。</p></section>
+</article>
+
 <article id="clock" hidden><section><div class="line"><h2>48 小时挂图表</h2><div class="options"><input type="search" id="eventQuery" placeholder="搜索精灵、地区、天气"><select id="eventType"><option value="">全部时段</option><option>团战</option><option>天气</option></select><label><input type="checkbox" id="hideDone" checked> 隐藏已集齐</label></div></div>
 <p class="muted">含当前小时。覆盖章节团战及部分重点天气，游走引起的天气覆盖、任务解锁和临时活动以游戏为准。</p>
 <div class="scroll"><table><thead><tr><th>起始时间</th><th>目标</th><th>地图</th><th>类型</th><th>条件与兼刷</th><th>缺石</th></tr></thead><tbody id="schedule"></tbody></table></div></section></article>
@@ -127,6 +239,6 @@
 <section><div class="line"><h2>持有精灵 <small id="bcount"></small></h2><div class="options"><input type="search" id="mquery" placeholder="精灵名称或编号"><select id="pick"><option value="">全部精灵</option><option value="shiny">异色</option><option value="taste">已读口味</option><option value="ban">已禁用招式</option><option value="rank">已升阶</option><option value="team">队伍</option><option value="mega">Mega</option><option value="lv">满级</option></select></div></div><div id="roster" class="monlist"></div></section></article>
 <article id="dex" hidden><section><div class="line"><h2>未登记的全国编号 <small id="dcount"></small></h2><div class="options"><input id="dquery" type="search" placeholder="精灵名称或地点"><select id="district"><option value="">全部地区</option></select></div></div>
 <p class="muted">按全国编号合并已登记的形态，保留已经进化或离队的历史登记。统计口径可能与游戏任务不同。列出部分获取方式，同一编号的其他形态不重复列出。</p><div id="missing"></div></section></article>
-<footer>中文版 1.3.0 · 本地只读 · 不上传进度 · 资料版 v0.6.27 · 闪光预测尚未在此版本验证 · 与游戏官方无关</footer>
+<footer>中文版 1.7.0 · 本地只读 · 不上传进度 · 矿坑与战斗数据 v0.6.35 · 闪光为估算 · 与游戏官方无关</footer>
 </main><script src="app.js"></script>
 </body></html>

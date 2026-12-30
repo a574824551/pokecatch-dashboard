@@ -1,0 +1,36 @@
+<article id="taste" hidden>
+  <section>
+    <div class="line">
+      <h2>方块库存与兑换</h2>
+      <label>可用 BP <input id="tasteBP" type="number" min="0" step="1" placeholder="手填余额"></label>
+    </div>
+    <div id="tasteStock"></div>
+    <div id="tasteTotal" aria-live="polite"></div>
+    <p class="muted">合众解锁后可培养口味。对战塔单色每颗 20 BP，彩虹每颗 150 BP。先打方块首领，再按缺口兑换。这里只试算，不会喂食或购买。</p>
+  </section>
+  <section>
+    <div class="line"><h2>口味培养</h2><button class="link" id="tasteClear">清空计划</button></div>
+    <div class="options">
+      <input id="tasteQuery" type="search" aria-label="搜索精灵" placeholder="搜索名字或编号">
+      <select id="tasteFilter" aria-label="口味范围">
+        <option value="all">全部精灵</option><option id="tastePicked" value="picked">仅看已选</option>
+        <option id="tasteMines" value="mines">本轮矿队</option>
+        <option value="ready">已解锁</option><option value="fresh">未解锁</option><option value="party">队伍中</option>
+      </select>
+      <label><input id="tasteShiny" type="checkbox"> 只看异色</label>
+      <label><input id="tasteSingle" type="checkbox"> 只看单色可提升</label>
+      <label>建议方向 <select id="tasteMode">
+        <option value="general">通用输出</option><option value="kyogre">打盖欧卡</option>
+        <option value="white">打焰白酋雷姆</option><option value="hooh">打凤王</option>
+      </select></label>
+    </div>
+    <p id="tasteGuide" class="muted"></p>
+    <details class="pcMore"><summary>减速要洗吗？怎么省彩虹？</summary>
+      <p>物攻手优先减特攻，特攻手优先减物攻。慢速或耐久型可以保留减速，靠先手控制的精灵要慎重。双攻都用时，先看目标对手，再决定减哪项。</p>
+      <p>先定减项再喂单色。彩虹重抽会排除上一次的减项，但不能指定新减项，且会清除已喂的加成。只要减项能接受，就能用单色转向。最多同时提升两项，合计上限 20%，转向会冲淡原加成。已有两项时，改喂第三项会先挤掉较弱的一项。</p>
+      <p>刚好喜欢目标属性时，继续喂 6 颗约到 15%，16 颗满。改喂另一属性时从零算，15 颗约到 15%，25 颗满。分摊状态按已读点数估算，临近上限请看游戏预览。</p>
+    </details>
+    <div id="tasteRows"></div>
+    <button id="tasteMore" hidden>显示更多</button>
+  </section>
+</article>

@@ -7,7 +7,7 @@ function readNursery(s,out,roll){
   out.parents=parents.map(x=>[x.id,+flag(x.shiny)]);
   for(const egg of list(p.eggs)){
     if(!nat(egg?.id))continue;
-    const saved=egg.so===0||egg.so===1?!!egg.so:
+    const saved=egg.id===490?flag(egg.shiny):egg.so===0||egg.so===1?!!egg.so:
       [true,false,0,1].includes(egg.shiny)?!!egg.shiny:null;
     const chance=(Number(egg.sp)===2?1/16:egg.sp?1/10:1/512)*(egg.bx?2:1);
     const color=saved??(roll&&nat(egg.k)!=null?roll('egg',egg.k)<chance:null);
@@ -21,7 +21,7 @@ function readNursery(s,out,roll){
   const laid=p.laid==null?(nat(s.stats?.hatched)??0)+list(p.eggs).length:nat(p.laid);
   const plan=out.eggPlan={laid,waiting,queued,stock,reason:null,natural:null,boosted:null,rows:[]};
   out.eggNext=null;
-  if(!parents.some(x=>x.id===132)){plan.reason='ditto';return}
+  const ditto=parents.some(x=>x.id===132);
   const gifts=adv.gifts||{};
   const kalos=adv.unlocked>100||list(adv.badges).includes('Maître Kalos');
   function eligible({id,noEgg,shiny}){
@@ -37,19 +37,36 @@ function readNursery(s,out,roll){
     return true;
   }
   const pool=parents.map((mon,slot)=>({mon,slot})).filter(x=>eligible(x.mon));
-  if(!pool.length){plan.reason='parent';return}
-  if(!roll||laid==null||laid>Number.MAX_SAFE_INTEGER-waiting-6000||queued==null||queued>4){
-    plan.reason='counter';return;
+  // Form, parent and colour use separate lanes of the same laid-egg counter.
+  // Keep the next three opportunities even when there is no suitable parent yet.
+  const canCount=!!roll&&laid!=null&&laid<=Number.MAX_SAFE_INTEGER-waiting-6000;
+  const pika=m=>(m.id===25||m.id===26)&&PC_ROOTS[m.id]===172;
+  const active=ditto&&pool.some(x=>pika(x.mon));
+  const pick=k=>pool[Math.floor(pool.length*roll('egg',k,1))];
+  if(canCount){
+    const spiky=plan.spiky={active,windows:[],current:null};
+    for(let i=0;i<6000;i++){
+      const k=laid+waiting+i;
+      if(!(roll('egg',k,2)<.01))continue;
+      const chosen=ditto&&pool.length?pick(k):null;
+      const hit=[i+1,chosen?.slot??null];
+      if(spiky.windows.length<3)spiky.windows.push(hit);
+      if(active&&pika(chosen.mon))spiky.current??=hit;
+      if(spiky.windows.length===3&&(!active||spiky.current))break;
+    }
   }
+  if(!ditto){plan.reason='ditto';return}
+  if(!pool.length){plan.reason='parent';return}
+  if(!canCount||queued==null||queued>4){plan.reason='counter';return}
   // For each new parent egg, compare BOTH thresholds against the same draw.
   // 0 = no hit, 1 = needs a berry, 2 = natural. Slot indexes refer to out.parents.
   for(let i=0;i<6000&&(i<100||!plan.natural);i++){
-    const k=laid+waiting+i,{mon,slot}=pool[Math.floor(pool.length*roll('egg',k,1))];
+    const k=laid+waiting+i,{mon,slot}=pick(k);
     const v=roll('egg',k),rate=flag(mon.shiny)?1/16:1/512;
     const mode=v<rate?2:v<2*rate?1:0;
     if(i<100){
       let baby=PC_ROOTS[mon.id]??mon.id;
-      if((mon.id===25||mon.id===26)&&baby===172&&roll('egg',k,2)<.01)baby=17201;
+      if(pika(mon)&&roll('egg',k,2)<.01)baby=17201;
       plan.rows.push([slot,baby,mode]);
     }
     if(mode===2)plan.natural??=[i+1,mon.id];

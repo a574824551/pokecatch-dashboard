@@ -1,0 +1,38 @@
+<article id="casino" hidden>
+<section>
+<div class="line"><h2>游戏城 · 五线老虎机</h2><span class="pill neutral" id="slotAsOf">等待摘要</span></div>
+<div class="slot-controls">
+<label>总预算（万 ₽）<input id="slotBudget" type="number" inputmode="decimal" min="0" max="10000" step="0.25" value="1000"></label>
+<label>目标新增代币<input id="slotGoal" type="number" min="0" max="100000000" step="1" placeholder="留空则拿最多代币" inputmode="numeric"></label>
+<label>每万代币的神奇糖果<input id="slotYield" type="number" min="0" max="2000" step="any" value="32" inputmode="decimal"></label>
+</div>
+<div class="slot-preset"><button data-cap="500">500 万</button><button data-cap="1000">1000 万</button><button data-cap="2000">2000 万</button><button data-cap="5000">5000 万</button><button id="slotUseRate" hidden>用弹珠统计估算</button></div>
+<p class="muted" id="slotBasis"></p>
+<div id="slotVerify" role="status" hidden></div>
+<div id="slotAnswer" aria-live="polite"></div>
+</section>
+<section id="slotActions" hidden>
+<div class="line"><h2>分段旋转</h2><button class="link" id="slotCopy">复制计划</button></div>
+<p class="muted" id="slotOrigin"></p>
+<div id="slotSteps"></div>
+<details id="slotProgress" class="pcMore"><summary>已经转了几次？更新本页的试算</summary>
+<p>填写提取后各档新增的转数，包含没中奖的。按同一预算抵扣，实际结果不符就停下重读。重新提取或导入后自动清空。</p>
+<div id="slotOffsets" class="slot-offsets"></div><div class="line"><span id="slotDone"></span><button id="slotZero">清空已转</button></div>
+</details>
+</section>
+<section id="slotModes" hidden>
+<div class="line"><h2>只用一个倍率</h2><small>每一行都是独立方案，不能叠加</small></div>
+<div id="slotRows" class="slot-grid"></div>
+<div class="line slot-check"><h2>逐转核对</h2><div class="options"><label>倍率 <select id="slotPick"></select></label><label>从接下来第 <input id="slotFrom" type="number" min="1" step="1" value="1"> 转</label></div></div>
+<div id="slotTicks"></div>
+<div class="line"><button id="slotPrev">上 10 转</button><small id="slotRange"></small><button id="slotNext">下 10 转</button></div>
+</section>
+<section>
+<details><summary>怎么看结果与校验记录</summary>
+<p>客户端 0.6.354 的六档各自记录顺序。按 5 条线累计奖励，×1 每次 2,500 ₽。同一档必须按顺序经过所有空转。只比较本次新拿的代币，不扣除已有库存。各档独立计算。改变分段顺序或清零统计后，请按新增转数核对，表中的累计停手局数将不再适用。</p>
+<p>预算最多 1 亿 ₽，有金币余额时以余额为限。未设目标时优先代币最多，再选花费较少、转数较少的方案。设置目标后选达标最省金币的方案。最佳单价按所有可以从当前位置连续转到的得奖点比较，可能只能拿到少量代币。</p>
+<p>游戏留下的计数决定起点。先停自动，等 5 秒并确认保存，再提取。可同时导入同一账号前后两份 1.7 摘要，按六档实际新增转数复核消耗和代币收入。手机、网页同步或版本变化都可能令旧计划失效。此页不操作游戏。</p>
+<p>神奇糖果按 17,500 颗弹珠中获得 280 颗的样本估算，中间奖励不另加。可用弹珠台当前统计校准。按本次新增代币每 5 枚一球，未计已有代币、弹珠返款与副产物。实际落点会波动。</p>
+</details>
+</section>
+</article>

@@ -7,17 +7,17 @@ function schedule(nowMs = Date.now(), hours = 48) {
   const count = Math.floor(hours);
   if (!Number.isSafeInteger(first) || !Number.isSafeInteger(count) || count <= 0) return [];
 
-  // v0.6.27。团战掷骰按石种，和同一章的自然天气独立。
+  // v0.6.35。各石种独立判定，雨天和雪天团战还可由当地自然天气触发。
   const raids = [
-    ['pidgeotite',    '大比鸟',   '关都 01', '狂风 · 1 号道路'],
-    ['slowbronite',   '呆壳兽',   '关都 05', '下雨 · 12–13 号道路'],
+    ['pidgeotite',    '大比鸟',   '关都 01', '狂风 · 1、2 号道路'],
+    ['slowbronite',   '呆壳兽',   '关都 05', '下雨 · 12–13 号道路', 4, 'rain'],
     ['gyaradosite',   '暴鲤龙',   '城都 07', '雷暴 · 愤怒之湖'],
     ['manectite',     '雷电兽',   '丰缘 03', '雷暴 · 110 号道路'],
     ['altarianite',   '七夕青鸟', '丰缘 05', '狂风 · 114 号道路'],
     ['absolite',      '阿勃梭鲁', '丰缘 07', '雷暴 · 120 号道路'],
-    ['glalitite',     '冰鬼护',   '丰缘 08', '下雪 · 送神山山顶'],
-    ['sharpedonite',  '巨牙鲨',   '丰缘 09', '下雨 · 124 号道路'],
-    ['abomasite',     '暴雪王',   '神奥 08', '暴风雪 · 216 号道路'],
+    ['glalitite',     '冰鬼护',   '丰缘 08', '下雪 · 送神山山顶', 38, 'snow'],
+    ['sharpedonite',  '巨牙鲨',   '丰缘 09', '下雨 · 124 号道路', 39, 'rain'],
+    ['abomasite',     '暴雪王',   '神奥 08', '暴风雪 · 216、217 号道路'],
     ['lucarionite',   '路卡利欧', '卡洛斯 06', '精练之塔 · 缺异色石时出现，胜利必掉']
   ];
 
@@ -25,11 +25,13 @@ function schedule(nowMs = Date.now(), hours = 48) {
   const climates = {
     0:  { rain: 7, storm: 1.5 },
     1:  { rain: 7, snow: 1, storm: 2 },
+    4:  { rain: 8, storm: 2 },
     7:  { rain: 10, storm: 2.5 },
     31: { rain: 8, sun: 8, storm: 2 },
     34: { rain: 4, sun: 7, storm: 1.5, ash: 4 },
     36: { sand: 6, sun: 7, rain: 1, storm: 0.5 },
     38: { rain: 8, sun: 5, storm: 2, fog: 3, snow: 1 },
+    39: { rain: 6, sun: 5, storm: 1.5 },
     69: { sand: 9, sun: 2 }
   };
 
@@ -77,24 +79,35 @@ function schedule(nowMs = Date.now(), hours = 48) {
     const time = slot * hour;
     const localHour = new Date(time + 8 * hour).getUTCHours();
     const night = localHour < 8 || localHour >= 20;
-    for (const [key, name, route, condition] of raids) {
-      if (active('mraid:' + key, slot, 0.075, 16)) {
+    const activeRaids = new Set();
+    for (const [key, name, route, condition, chapter, weather] of raids) {
+      if (active('mraid:' + key, slot, 0.075, 16) ||
+          weather && sky(chapter, slot, night) === weather) {
+        activeRaids.add(key);
         events.push({ time, key, name, route, condition, type: '团战' });
       }
     }
 
     function watch(chapter, weather, key, name, route, condition) {
-      if (sky(chapter, slot, night) === weather) {
+      const climate = sky(chapter, slot, night);
+      // 金球大桥属于湖泊，关都 02 的山地降雪在这条路上转成降雨。
+      const local = chapter === 1 && climate === 'snow' ? 'rain' : climate;
+      if (local === weather) {
         events.push({ time, key, name, route, condition, type: '天气' });
       }
     }
     watch(34, 'sun', 'cameruptite', '喷火驼', '丰缘 04', '大晴天 · 带喷火驼到 112 号道路');
-    watch(38, 'fog', 'medichamite', '恰雷姆', '丰缘 08', '浓雾 · 带恰雷姆到送神山山顶');
+    // 团战在所在地点覆盖自然天气。
+    if (!activeRaids.has('glalitite')) {
+      watch(38, 'fog', 'medichamite', '恰雷姆', '丰缘 08', '浓雾 · 带恰雷姆到送神山山顶');
+    }
     watch(69, 'sun', '', '燃烧虫', '合众 04', '大晴天 · 荒野名胜区领蛋，完成后可遇本体');
     if (night) {
       watch(1, 'rain', 'blastoisinite', '水箭龟', '关都 02', '夜雨 · 金球大桥，兼刷喷火龙 X/Y');
     } else {
-      watch(0, 'rain', 'blastoisinite', '水箭龟', '关都 01', '白天下雨 · 1 号道路，兼刷妙蛙花和大针蜂');
+      if (!activeRaids.has('pidgeotite')) {
+        watch(0, 'rain', 'blastoisinite', '水箭龟', '关都 01', '白天下雨 · 1 号道路，兼刷妙蛙花和大针蜂');
+      }
       watch(7, 'rain', 'blastoisinite', '水箭龟', '关都 08', '白天下雨 · 1 号道路，兼刷妙蛙花和大针蜂');
     }
     watch(31, 'rain', 'swampertite', '巨沼怪', '丰缘 01',

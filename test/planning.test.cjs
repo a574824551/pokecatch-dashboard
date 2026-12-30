@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {JSDOM,VirtualConsole}=require('jsdom');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const project=new vm.Script(read('Chrome扩展/read.js')),model={};
-vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','planner','dispatch'].map(k=>read('src/'+k+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
+vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(k=>read('src/'+k+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
 const clean=x=>JSON.parse(JSON.stringify(x));
 function fixture(){
   const rows=[[282,4],[376,2],[445,1],[382,3],[64602,4],[72481,5],[286,5],[70801,5],[462,5],[589,5],[250,3],[609,3],[272,5],[279,5],[485,0],[483,2],[383,0],[379,0],[435,5],[464,5],[226,5],[3,2],[73801,2],[25,0],[4,0],[77,0]];

@@ -5,15 +5,17 @@ const extension='Chrome扩展/';
 const facts=JSON.parse(read('facts.js').replace(/^const PC_FACTS=/,'').replace(/;\s*$/,''));
 const moveKeys="const PC_MOVE_KEYS=new Set('"+Object.keys(facts.moves).join(' ')+ "'.split(' '));\n";
 const shared=['training.js','daily.js','elite.js'].map(read).join('\n');
-const app=moveKeys+shared+'\n'+['catalog.js','facts.js','sched.js','model.js','planner.js','dispatch.js','plan-ui.js','ui.js'].map(read).join('\n');
+const app=moveKeys+shared+'\n'+['slots.js','slots-ui.js','catalog.js','facts.js','sched.js','model.js','hunt.js','planner.js','pit-data.js','pit-sim.js','dispatch.js','plan-ui.js','taste.js','hunt-ui.js','ui.js'].map(read).join('\n');
 const catalog=JSON.parse(read('catalog.js').replace(/^const DB=/,'').replace(/;\s*$/,''));
 const labels=Object.fromEntries(Object.entries(catalog.mon).map(([id,meta])=>[id,meta[0]]));
-const capture=moveKeys+shared+'\nconst PC_LABELS='+JSON.stringify(labels)+';\n'+['mines.js','breeding.js','nursery.js','capture.js'].map(read).join('\n');
+const capture=moveKeys+shared+'\n'+read('slots.js').split('// Dashboard only.')[0]+'\nconst PC_LABELS='+JSON.stringify(labels)+';\n'+['mines.js','breeding.js','nursery.js','hunt-read.js','capture.js'].map(read).join('\n');
 const readTab='(()=>{'+capture+'\nreturn captureTab()})()';
 async function main(){
-  const head=read('index.html');
+  const head=read('index.html').replace('<!-- SLOT_PANEL -->',()=>read('slots-panel.html')).replace('<!-- HUNT_PANEL -->',()=>read('hunt-panel.html')).replace('<!-- TASTE_PANEL -->',()=>read('taste-panel.html'));
+  const style=read('ui.css')+'\n'+read('taste.css')+'\n'+read('hunt.css')+'\n'+read('slots.css');
   fs.mkdirSync(extension,{recursive:true});
-  for(const f of ['manifest.json','worker.js','ui.css'])write(extension+f,read(f));
+  for(const f of ['manifest.json','worker.js'])write(extension+f,read(f));
+  write(extension+'ui.css',style);
   write(extension+'read.js',readTab);
   write(extension+'app.js',app);
   write(extension+'index.html',head.replace('href="BOOKMARK"','href="#"'));
@@ -21,7 +23,7 @@ async function main(){
   const {code:short}=await require('terser').minify(body,{ecma:2021});
   if(!short)throw Error('书签脚本生成失败');
   const url='javascript:'+encodeURIComponent(short);
-  const local=head.replace('BOOKMARK',()=>url).replace('<link rel="stylesheet" href="ui.css">','<style>'+read('ui.css')+'</style>')
+  const local=head.replace('BOOKMARK',()=>url).replace('<link rel="stylesheet" href="ui.css">','<style>'+style+'</style>')
     .replace('<script src="app.js"></script>',()=>'<script>'+app.replace(/<\/script/gi,'<\\/script')+'</script>');
   write('挂机看板.html',local);
   console.log('看板已生成，书签长度为',url.length);

@@ -3,7 +3,7 @@ const {JSDOM,VirtualConsole}=require('jsdom');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const capture=new vm.Script(read('Chrome扩展/read.js'));
 const model={};
-vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','planner','dispatch'].map(f=>read('src/'+f+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
+vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(f=>read('src/'+f+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
 const plain=x=>JSON.parse(JSON.stringify(x));
 const family=(...ids)=>ids.map(id=>({mon:{id,shiny:id!==132}}));
 // Synthetic regression case. The first natural hit is at 75, with a berry hit at 74.
@@ -85,7 +85,7 @@ test('the bookmark, extension, old-summary upgrade and UI filters agree',async()
   const el=id=>w.document.getElementById(id);
   try{
     w.accept({...s,eggPlan:undefined});el('openNursery').click();
-    assert.equal(el('intro').hidden,false);assert.match(el('eggForecast').textContent,/1\.3/);assert.equal(el('eggDetail').hidden,true);
+    assert.equal(el('intro').hidden,false);assert.match(el('eggForecast').textContent,/1\.7/);assert.equal(el('eggDetail').hidden,true);
     w.accept(s);assert.equal(el('eggRows').children.length,5);
     assert.match(el('eggAction').textContent,/第 1、2、14、74 颗/);assert.match(el('eggRows').textContent,/第 75 颗.*自然闪不用喂/);
     el('eggFilter').value='feed';el('eggFilter').dispatchEvent(new w.Event('change'));
@@ -96,5 +96,88 @@ test('the bookmark, extension, old-summary upgrade and UI filters agree',async()
     assert.equal(el('eggRows').children.length,100);
     w.accept(get({bx:4}));assert.match(el('eggRows').textContent,/已覆盖，别补喂/);
     w.accept(get({mons:[]}));assert.equal(el('eggRows').children.length,0);assert.deepEqual(errors,[]);
+  }finally{w.close()}
+});
+
+test('Manaphy uses the explicit saved result, never the ordinary egg roll',()=>{
+  const s=get({eggs:[{id:490,so:1},{id:490,shiny:true,so:0}]},{tower:{best:{floor:36},top:160}});
+  assert.deepEqual(s.eggs,[[490,false,true],[490,true,true]]);
+  assert.equal(s.tower,160);
+});
+
+test('刺刺耳只看独立形态位，命中可以超过 100 颗，提前换目标槽不改变序号',()=>{
+  const scope={};vm.runInNewContext(read('src/breeding.js')+'\n'+read('src/nursery.js'),scope);
+  const run=(ids,delta={})=>{
+    const out={eggs:[]};
+    const roll=(_,k,lane)=>lane===2?(k===3102?.01:[3103,3203,3257,3299].includes(k)?.00999:.7):
+      lane===1?(k===3103?.05:.99):.9;
+    scope.readNursery(sample({mons:family(...ids),eggs:[],...delta}),out,roll);
+    return plain(out.eggPlan);
+  };
+  const off=run([132,445,6,74481]);
+  assert.deepEqual(off.spiky,{active:false,windows:[[2,1],[102,3],[156,3]],current:null});
+  const active=run([132,445,6,26]);
+  assert.deepEqual(active.spiky.current,[102,3]);
+  assert.ok(active.rows.every(row=>row[1]!==17201));
+  const on=run([132,25,6,74481],{bx:4});
+  assert.deepEqual(on.spiky.current,[2,1]);assert.deepEqual(on.rows[1],[1,17201,0]);
+  assert.deepEqual(run([132,26]).rows[1],[1,17201,0]);
+  assert.equal(run([132,172]).spiky.current,null);
+  assert.equal(run([132,25],{laid:3103}).spiky.current[0],1);
+  assert.equal(run([132,25],{wait:[{id:636}]}).spiky.current[0],1);
+  assert.equal(run([132,25],{eggs:[{id:447,so:1}]}).spiky.current[0],2);
+  assert.deepEqual(run([25]).spiky.windows[0],[2,null]);
+  assert.deepEqual(run([132]).spiky.windows[0],[2,null]);
+  assert.equal(run([132,25],{laid:3104}).spiky.current[0],100);
+  assert.equal(run([132,25],{laid:3300}).spiky.windows.length,0);
+});
+test('新版摘要只存刺刺耳预测结果，导回两次一致，混入无效位置不影响闪蛋',()=>{
+  const a=get({mons:family(132,445,6,74481),laid:217});
+  assert.equal(a.extractVersion,17);
+  const {windows}=a.eggPlan.spiky;
+  assert.ok(windows.length===3&&windows[0][0]>100);
+  const [n,slot]=windows[0],parents=family(132,445,6,74481);
+  parents[slot].mon.id=25; parents[slot].mon.shiny=false;
+  const b=get({mons:parents,laid:217});
+  assert.deepEqual(b.eggPlan.spiky.current,windows[0]);
+  const c=get({mons:parents,laid:217+n-1});
+  assert.deepEqual(c.eggPlan.spiky.current,[1,slot]);assert.equal(c.eggPlan.rows[0][1],17201);
+  assert.ok(model.spikyAdvice(c).title.includes('#'+(217+n)));
+  assert.match(model.report(c,null),/刺刺耳皮丘 · 最早第 1 颗/);
+  assert.doesNotMatch(JSON.stringify(c),/synthetic|trainer|seed|roll|\.shiny/);
+  for(const o of [a,b,c,get({mons:family(132)}),get({mons:family(25)})]){
+    assert.deepEqual(plain(model.validCopy(model.validCopy(o))).eggPlan,o.eggPlan);
+  }
+  for(const windows of [[[0,1]],[[6001,2]],[[5,0]],[[5,-1]],[[3,1],[3,1]],[[2,'<img>']],[[5,1,55]],null]){
+    const bad=structuredClone(a);bad.eggPlan.spiky.windows=windows;
+    const out=model.validCopy(bad);assert.equal(out.eggPlan.spiky,undefined);assert.equal(out.eggPlan.rows.length,100);
+  }
+  assert.equal(get({},{trainer:null}).eggPlan.spiky,undefined);
+  const old=structuredClone(c);delete old.eggPlan.spiky;
+  assert.match(model.spikyAdvice(model.validCopy(old)).title,/现阵容预计第 1 颗/);
+  assert.match(model.spikyAdvice(get({eggs:[{id:17201,so:0}]})).status,/孵化器里已有 1 颗/);
+});
+test('看板在没有电鼠亲本时也显示可换位置，缺记录时提示更新，逐蛋表不把形态当出闪',()=>{
+  const html=read('挂机看板.html');
+  const w=new JSDOM(html,{url:'file:///dashboard.html',runScripts:'dangerously'}).window;
+  const el=id=>w.document.getElementById(id);
+  try{
+    const a=get({mons:family(132,445,6,74481),laid:217});
+    const [n,slot]=a.eggPlan.spiky.windows[0];
+    w.accept(a);assert.match(el('eggs').textContent,/刺刺耳皮丘/);el('openNursery').click();
+    assert.match(el('spiky').textContent,/原阵容不会出/);
+    assert.ok(el('spiky').textContent.includes('先产 '+(n-1)+' 颗'));
+    assert.ok(el('spiky').textContent.includes('第 '+(slot+1)+' 位'));
+    w.accept(get({mons:family(132,445,6,74481),laid:217+n-1}));
+    el('eggFilter').value='spiky';el('eggFilter').dispatchEvent(new w.Event('change'));
+    assert.match(el('eggRows').textContent,/第 1 颗.*需换亲本/);
+    w.accept(get({mons:family(132,25),laid:217+n-1}));
+    assert.match(el('eggRows').textContent,/刺刺耳皮丘.*保持阵容/);
+    assert.match(el('spiky').textContent,/维持现阵容预计第 1 颗/);
+    w.accept(get({mons:family(132),laid:217+n-1}));
+    assert.equal(el('eggDetail').hidden,true);assert.match(el('spiky').textContent,/最早第 1 颗/);
+    delete a.eggPlan.spiky;a.extractVersion=14;w.accept(a);
+    assert.equal(el('intro').hidden,false);assert.match(el('spiky').textContent,/1\.7 版/);
+    assert.equal(el('spiky').querySelectorAll('.spikyList').length,0);
   }finally{w.close()}
 });

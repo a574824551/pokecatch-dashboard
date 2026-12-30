@@ -7,13 +7,16 @@ function extractPC(s, time=Date.now(), doc=null){
   if(!Array.isArray(m)||!s.dex||!s.adv)throw Error('没有识别到队伍、图鉴和冒险记录。请选择游戏进度文件。');
   const u=s.under||{},p=s.pension||{},adv=s.adv,mega=s.mega,group=a(s.team);
   const out={schema:'pc-view-1',at:time,chapter:count(adv.chapter),zone:count(adv.zone?.id??adv.zone),special:!!(adv.event||adv.zone||adv.tower||adv.league||adv.elite),money:count(s.money),shards:count(u.shards??s.shards??s.items?.['event-shard']),underBest:count(u.best??u.record),tower:count(s.tower?.best?.floor),battles:count(s.stats?.battles),fruit:count(s.items?.['starf-berry']),berryEnd:s.buffs?.shiny?.key==='starf-berry'&&!(s.buffs.shiny.side==='from'&&s.link?.side==='to')?count(s.buffs.shiny.until):null,mons:[],dex:[],spark:[],gems:null,mega:null,eggs:[],parents:[]};
-  const seen=new Set(),busy=new Set(a(s.candy?.run?.mons).map(x=>x?.src).filter(x=>x!=null));
+  out.extractVersion=17;
+  out.bp=count(s.tower?.bp);
+  if(count(s.tower?.top)!=null)out.tower=Math.max(s.tower.top,out.tower??0);
+  const rosterIndex=new Map(),busy=new Set(a(s.candy?.run?.mons).map(x=>x?.src).filter(x=>x!=null));
   out.training={};
   function mon(row,source){
     if(!row)return;
     const o=Array.isArray(row)?{uid:row[0],id:row[1],level:row[2],...row[7]}:row;
-    if(o.lent||String(o.uid).startsWith('f:')||!count(o.id)||o.uid!=null&&seen.has(o.uid))return;
-    if(o.uid!=null)seen.add(o.uid);
+    if(o.lent||String(o.uid).startsWith('f:')||!count(o.id)||o.uid!=null&&rosterIndex.has(String(o.uid)))return;
+    if(o.uid!=null)rosterIndex.set(String(o.uid),out.mons.length);
     const ix=o.uid==null?-1:group.indexOf(o.uid);
     out.mons.push([o.id,count(o.level),count(o.rank)||0,+is(o.shiny),ix<0?source:ix+1]);
     collectTraining(out,o,busy);
@@ -47,13 +50,14 @@ function extractPC(s, time=Date.now(), doc=null){
   const who=s.trainer, valid=v=>typeof v==='string'&&v.length>0&&v.length<150||Number.isFinite(v);
   const start=valid(who?.since)&&valid(who?.id)?String(who.since)+':'+who.id+'|':null;
   // Independent implementation of the public game's non-cryptographic counter draw.
+  const mul32=Math.imul;
   function roll(type,index,lane=0){
     const t=start+type+'|'+index+'|'+lane;
     let x=1779033703^(24348<<16|41597),y=3144134277^(15337<<16|49222);
     for(let i=0;i<t.length;i++){
-      const c=t.charCodeAt(i);x=Math.imul(x^c,0x9e3779b1);y=Math.imul(y^c,0x5f356495);
+      const c=t.charCodeAt(i);x=mul32(x^c,0x9e3779b1);y=mul32(y^c,0x5f356495);
     }
-    const mix=(l,r)=>Math.imul(l^l>>>16,0x85ebca6b)^Math.imul(r^r>>>13,0xc2b2ae35);
+    const mix=(l,r)=>mul32(l^l>>>16,0x85ebca6b)^mul32(r^r>>>13,0xc2b2ae35);
     x=mix(x,y);y=mix(y,x);
     return ((y&0x1fffff)+(x>>>0)/4294967296)/2097152;
   }
@@ -82,7 +86,9 @@ function extractPC(s, time=Date.now(), doc=null){
   readNursery(s,out,start?roll:null);
   out.daily=readDaily(s,time);
   out.elite=readElite(s);
-  out.mines=readMines(s,time,m,doc);
+  out.hunts=readHunts(s,time);
+  if(typeof readSlots==='function')out.slots=readSlots(s,start?roll:null);
+  out.mines=readMines(s,time,m,doc,rosterIndex);
   return out;
 }
 function captureTab(){

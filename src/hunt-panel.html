@@ -1,0 +1,34 @@
+<article id="boss" hidden>
+<section>
+<div class="line"><h2>神兽捕获</h2><span id="huntBadge" class="pill">未选择目标</span></div>
+<p id="huntSource" class="muted"></p>
+<div class="huntControls">
+<label>捕获阶段<select id="bossType"><option value="shiny">闪光神兽 · 1%</option><option value="normal">普通定点神兽</option><option value="mega">传说 Mega / 原始首次</option><option value="world">阿尔宙斯捕获期</option><option value="custom">自定义单球概率</option></select></label>
+<label id="huntTargetLabel">目标<select id="huntTarget"></select></label>
+<label>胜后单球概率 %<input id="ratePct" type="number" min="0" max="100" step="any" value="1" readonly></label>
+<label id="huntFailLabel">此前连续未中球数<input id="huntMiss" type="number" min="0" max="100000000" step="1" value="0"></label>
+<label>未来有效投球数<input id="wins" type="number" min="1" max="1000000" step="1" value="100"></label>
+</div>
+<div id="huntInfo"></div>
+<div id="bossOutput" aria-live="polite"></div>
+<p id="bossHint" class="muted"></p>
+</section>
+<!-- PRIVATE_REPLAY -->
+<section>
+<div class="line"><h2>离线挂多久</h2><span class="pill amber">概率估算 · 最多 8 小时</span></div>
+<div class="huntControls">
+<label>估速方法<select id="huntMethod"><option value="auto">对比两次读取</option><option value="manual">填写实测球数</option><option value="fight">用胜率和整场时间</option></select></label>
+<label id="huntRateLabel">每小时有效投球<input id="perhour" type="number" min="0" step="any" placeholder="例如 20"></label>
+<label id="huntWinLabel" hidden>胜率 %<input id="huntWin" type="number" min="0" max="100" step="any" placeholder="例如 90"></label>
+<label id="huntSecLabel" hidden>平均每场秒数<input id="huntSec" type="number" min="1" max="86400" step="any" placeholder="含战败和重开"></label>
+<label>计划离线小时数<input id="huntHours" type="number" min="0.01" max="168" step="any" value="8"></label>
+</div>
+<p id="huntSpeed"></p>
+<div id="huntTimeline" aria-live="polite"></div>
+<p class="muted">按有效投球的平均速度估算，战败和未投球的场次不累积捕获次数。昼夜以北京时间计算。超过 8 小时游戏仅补算最近 8 小时，若跨过关门时间请提前回游戏。月相、世界首领开放期和轮换资格请在游戏中核对。</p>
+<details class="pcMore"><summary>哪些操作会影响离线结果？</summary><p>离线补算使用账号和离线起点。合成存档实测中，起点仅差 1 毫秒，命中就从第 47 球变成第 74 球。战斗进度、换人、招式、状态、暴击和命中也可能改变后续过程。线上战斗不能用这个方法预测。仅凭累计球数不能推算哪一球会抓到。</p><p>矿坑在派队时独立模拟，等计时不会逐层占用主线随机数。派队时若改变队员或最后动作时间，仍会影响结果。离线培育屋在冒险补算后处理。闪光神兽单球固定 1%，捕获果不加成。</p></details>
+</section>
+<section><div class="line"><h2>已记录的投球</h2><label><input id="huntHistory" type="checkbox"> 显示已捕获</label></div>
+<div id="huntLog"></div>
+<p class="muted">副本总挑战次数包含战败，不作投球数。每日异色团战的独立保底可在「今日与精英」查看。未记录的历史会留空，不从持有时间倒推。</p></section>
+</article>

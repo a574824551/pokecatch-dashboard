@@ -1,0 +1,27 @@
+#boss .line{gap:10px;flex-wrap:wrap}
+.huntControls{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0;align-items:end}
+.huntControls label{flex:1 1 135px;min-width:0;color:#406358;font-size:13px}
+.huntControls label:first-child,#huntTargetLabel{flex-basis:193px}
+.huntControls input,.huntControls select{display:block;width:100%;margin:3px 0 0;padding:9px 10px;background:#fff;color:var(--ink);font-size:14px}
+.huntControls input[readonly]{background:#f0f5f2;color:#436357}
+#huntInfo,.huntCall{border-radius:11px;padding:12px 15px;background:#eff7f2;margin:12px 0;overflow-wrap:anywhere}
+#huntInfo:empty,#huntSpeed:empty,#huntTimeline:empty,#huntReplayResult:empty{display:none}
+.huntWarn{color:#8a540c;background:#fff4dc}
+#bossOutput .stat b{font-size:23px}#bossOutput .stat small{white-space:normal}
+.huntChart{display:grid;gap:10px;padding:4px 0}
+.huntBar{display:grid;grid-template-columns:128px 1fr 86px;gap:12px;align-items:center}
+.huntBar i{height:9px;overflow:hidden;border-radius:10px;background:#e6f0eb}
+.huntBar span{display:block;background:#279767;border-radius:10px;height:100%}
+.huntBar b{text-align:right}.huntBar small{display:block}
+.huntLogRow{display:grid;grid-template-columns:minmax(165px,1fr) minmax(95px,.55fr) minmax(160px,1.5fr) auto;align-items:center;padding:11px 0;border-bottom:1px solid #e6f0eb;gap:10px}
+.huntLogRow small{display:block}
+.huntLogRow button{color:var(--green);padding:6px 10px}
+#huntReplay{border:1px solid #9ecbb6}
+#huntReplayResult:empty{display:none}
+#huntReplayResult b,.huntCall strong{font-size:18px;color:#13513c}
+@media(max-width:650px){
+.huntControls label,.huntControls label:first-child,#huntTargetLabel{flex-basis:calc(50% - 6px)}
+.huntControls select,.huntControls input{padding:8px 5px}
+.huntLogRow{grid-template-columns:1fr auto}.huntBar{grid-template-columns:86px 1fr 68px;gap:7px}
+.huntBar b{font-size:13px}#bossOutput .stat b{font-size:20px}
+}

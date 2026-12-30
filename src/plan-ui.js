@@ -13,13 +13,13 @@ function renderQuick(){
   const stale=d&&d.resetAt<=Date.now();
   const direct=(dest,title,info)=>'<button data-jump="'+dest+'"><small>'+esc(title)+'</small><b>'+esc(info)+' <span>→</span></b></button>';
   put('quickPlan',direct('today',d?'每日机会 · 联盟待选 '+planNum(pending)+' 颗':'今日与精英',
-    !d?'用 1.3 版补全进度':stale?'已跨日，请重新提取':'方块'+showRuns(d.bloc)+' · 工厂'+showRuns(d.candy))+
+    !d?'用 1.7 版补全进度':stale?'已跨日，请重新提取':'方块'+showRuns(d.bloc)+' · 工厂'+showRuns(d.candy))+
     direct('budget','升阶预算 · '+(s.gems?'单只试算':'库存未知'),ready?cn(ready.id)+' 可升 '+PC_RANK[ready.goal]+(ready.stone&&ready.goal===5?' · 同色石':''):'查看目标与缺口')+
     direct('mines','地下通道 · '+mineTrips(m),collectTime(m,Date.now())||(tripWaves(m).length?'分批派出 '+tripWaves(m).join('＋'):'查看坑位和借宠')));
 }
 function renderToday(){
   const d=snap?.daily,now=Date.now(),stale=d&&d.resetAt<=now;
-  const update=empty('请用 1.3 版本的书签或扩展重新提取。旧摘要里没有这项记录。');
+  const update=empty('请用 1.7 版本的书签或扩展重新提取。旧摘要里没有这项记录。');
   $('todayReset').textContent=d?stamp(d.resetAt)+' 刷新 · 北京时间':'';
   $('todayReset').classList.toggle('star',!!stale);
   if(!d){
@@ -55,7 +55,7 @@ function renderToday(){
 function renderElite(){
   const e=snap?.elite,t=val('gemType');
   if(!e){
-    put('eliteSources',empty('用 1.3 版重新提取后，可核对待选宝石、联盟首通和首领奖励。'));
+    put('eliteSources',empty('用 1.7 版重新提取后，可核对待选宝石、联盟首通和首领奖励。'));
     put('leagueCards','');put('bossCards','');return;
   }
   const {pending,leagues,bosses}=eliteSources(e,t);
@@ -122,6 +122,8 @@ function rankConditions(p){
     p.stone?'Ⅴ阶可解锁同色 Mega 石':'',p.ready?'下一阶材料与等级满足':''].filter(Boolean).join(' · ')||'已满级';
 }
 function refreshPlan(before,after){
+  pitExcluded.clear();pcDraft=null;pitManual={};
+  $('pitPreview').checked=!!after?.mines?.slots?.length&&after.mines.slots.every(x=>x.status!=='idle');
   // No stable identifiers are exported. Never silently reassign a plan to another individual.
   if(!before||before.history||before.mons.length!==after.mons.length||pcQueue.some(({index})=>
     before.mons[index].join('/')!==after.mons[index]?.join('/')))pcQueue=[];
@@ -132,20 +134,63 @@ function refreshCollection(){
   $('collectAt').textContent=collectTime(m,Date.now());
   if(m&&pastReset(m)){$('draftLines').textContent='今日次数已刷新，请重新读取。';$('copyTeams').disabled=true}
 }
+const pitExcluded=new Map();
+let pitManual={};
+function renderPitRecords(m){
+  const records=Object.entries(m.records||{}).sort((a,b)=>b[1].best-a[1].best);
+  put('pitRecords',records.length?'<details class="pcMore"><summary>各坑历史最佳 · '+records.length+' 种</summary>'+
+    records.map(([t,r])=>'<div class="pitLog"><strong>'+mineName(t)+' · '+r.best+' 层</strong><small>'+r.from+' 层起 · 共 '+r.runs+' 趟</small>'+
+    '<span>'+r.team.map(([id,h,f])=>(f?'借 ':'')+(h?'★':'')+esc(cn(id))).join(' / ')+'</span></div>').join('')+'</details>':'');
+}
+function renderPitCard(p,i){
+  const pct=n=>Math.round(n*100)+'%',record=snap.mines.records?.[p.theme];
+  const line=p.team.slice().sort((a,b)=>!!a.loan-!!b.loan).map(x=>
+    '<div class="pitMember"><span class="'+(x.loan?'pcLoan':'')+'">'+esc(x.label)+
+    (x.loan?.bonus?' · +'+x.loan.bonus+'%':'')+'</span><button class="link" data-exclude="'+x.key+'" title="排除这只，重新为所有坑配队">换</button></div>').join('');
+  return '<div class="pcCard"><small>第 '+(i+1)+' 队 · '+p.index+' 号坑'+(p.manual?' · 手选':'')+'</small>'+
+    '<div class="line"><b>'+mineName(p.theme)+'</b><span class="pill">'+p.start+' 层起</span></div>'+
+    '<small>'+MINE_TYPES[p.theme].map(k=>TYPES[k]).join(' · ')+(record?'　最高 '+record.best+' 层':'')+'</small>'+
+    '<div class="pitCrew">'+line+'</div><div class="pitScore"><strong>平均 '+p.depth+' 层</strong>　约 '+p.minutes+' 分钟<br>'+
+    '约 '+Math.round(p.shards)+' 碎片 · '+Math.round(p.shards*60/p.minutes)+' / 小时</div>'+
+    '<small>过 200 / 250 / 300 层</small><small>'+[p.p200,p.p250,p.p300].map(pct).join('　/　')+'</small></div>';
+}
 function renderDraft(){
   const m=snap?.mines;
   $('batchSection').hidden=!m;
   refreshCollection();if(!m){pcDraft=null;return}
-  $('waveLabel').textContent=tripWaves(m).length?'剩余批次 '+tripWaves(m).join('＋'):'';
+  const preview=$('pitPreview').checked, waves=tripWaves(m,preview),start=+$('pitStart').value,starts=pitStarts(snap);
+  $('waveLabel').textContent=waves.length?'剩余批次 '+waves.join('＋'):'';
+  $('pitStart').innerHTML='<option value="0">自动推荐</option>'+starts.map(n=>'<option value="'+n+'">'+n+' 层</option>').join('');
+  $('pitStart').value=String(starts.includes(start)?start:0);
+  $('pitPreview').disabled=m.slots.every(x=>x.status==='idle');
+  if($('pitPreview').disabled)$('pitPreview').checked=false;
+  const gaps=m.slots.filter(x=>x.status==='idle'?!x.theme:preview&&!x.next&&['active','ready'].includes(x.status));
+  $('pitUnknown').hidden=!gaps.length||pastReset(m)||!m.remaining;
+  put('pitUnknown','<small>旧摘要缺坑型，可手动补选</small>'+gaps.map(slot=>
+    '<label>'+slot.index+' 号坑<select data-gap="'+slot.index+'"><option value="">跳过</option>'+
+    Object.entries(MINE_NAMES).map(([k,t])=>'<option value="'+k+'"'+(pitManual[slot.index]===k?' selected':'')+'>'+t+'</option>').join('')+
+    '</select></label>').join(''));
   $('planLock').hidden=!pcQueue.length;$('lockCount').textContent=pcQueue.length;
-  const protect=$('holdPlan').checked?pcQueue.map(p=>p.index):[];
-  const plan=pcDraft=proposeMines(snap,{protect,hold:$('holdParty').checked,borrow:$('useLoans').checked,reserve:$('reserveMine').checked});
+  const protect=$('holdPlan').checked?pcQueue.map(p=>p.index):[],borrow=$('useLoans').checked;
+  const plan=pcDraft=proposeMines(snap,{protect,hold:$('holdParty').checked,borrow,reserve:$('reserveMine').checked,
+    preview:$('pitPreview').checked,goal:$('pitGoal').value,start:+$('pitStart').value,manual:pitManual,exclude:pitExcluded.keys()});
+  setTasteDraft(snap,plan);
   $('copyTeams').disabled=!plan.picks.length;
-  put('draftLines',(plan.reason?empty(plan.reason):'')+
+  put('pitBans',pitExcluded.size?'<div class="pitBanRow">临时排除　'+Array.from(pitExcluded,([k,label])=>
+    '<button data-restore="'+k+'">'+esc(label)+' ×</button>').join('')+'<button class="link" id="clearPitBans">全部恢复</button></div>':'');
+  renderPitRecords(m);
+  const stale=pastReset(m);
+  const skipped=plan.skipped?.length?' · 本轮跳过 '+plan.skipped.map(b=>b.index+' 号'+mineName(b.theme)).join('、'):'';
+  const info=plan.picks.length?'<div class="pitTotal"><div><strong>'+(plan.preview?'收回后预排':'建议派 '+plan.picks.length+' 队')+
+    ' · 约 '+Math.round(plan.shards)+' 碎片</strong><br>从派出到齐收约 '+plan.minutes+' 分钟 · '+Math.round(60*plan.shards/plan.minutes)+' 碎片 / 小时'+skipped+
+    '</div><button id="pitTaste">看这批的口味</button></div>':'';
+  put('draftLines',(plan.reason?'<p class="pitNotice">'+esc(plan.reason)+'</p>':'')+
     (plan.reserved.length?'<p class="muted">预留给普通坑　'+esc(plan.reserved.map(x=>x.label).join('、'))+'</p>':'')+
-    (plan.picks.length?'<div class="draftGrid">'+plan.picks.map((g,i)=>'<div class="pcCard"><small>第 '+(i+1)+' 队 · '+g.index+' 号坑</small><b>'+mineName(g.theme)+'</b>'+
-    g.team.slice().sort((a,b)=>!!a.loan-!!b.loan).map(c=>'<span class="'+(c.loan?'pcLoan':'')+'">'+esc(c.label)+'</span>').join('')+'</div>').join('')+'</div>':'')+
-    (!m.friends&&$('useLoans').checked?'<p class="star">没有本次借宠名单，只排自有精灵。</p>':m.partial&&$('useLoans').checked?'<p class="star">借宠名单可能不全，候选队只用这次能看到的精灵。</p>':''));
+    (!stale&&m.remaining&&borrow?(!m.friends?'<p class="star">未读到好友借宠，当前只排自有精灵。展开「好友借出的」并清空筛选，再提取一次即可加入。</p>':
+      m.partial?'<p class="star">借宠名单可能不全，仅纳入本次可见的精灵。</p>':
+      m.friends.some(f=>f.left==null)?'<p class="muted">旧摘要未记录每位好友的剩余额度，已扣除可见借用。请用 1.7 版重读后确认。</p>':''):'')+
+    info+(plan.picks.length?'<div class="draftGrid">'+plan.picks.map(renderPitCard).join('')+'</div>'+
+    '<p class="muted">按预计耗时从长到短排列。每支入选队伍抽样 '+plan.picks[0].runs+' 次，层数、过关率和碎片为估算。换掉一只会重排整轮。</p>':''));
 }
 function setupPlan(){
   for(const [t,name] of Object.entries(TYPES))$('gemType').add(new Option(name,t));
@@ -154,7 +199,26 @@ function setupPlan(){
   for(const id of ['rankFilter','rankShiny','rankSearch'])$(id).oninput=()=>{pcLimit=24;renderBudget()};
   $('rankMore').onclick=()=>{pcLimit+=24;renderBudget()};
   $('clearPlan').onclick=()=>{pcQueue=[];renderBudget()};
-  for(const id of ['holdParty','holdPlan','useLoans','reserveMine'])$(id).onchange=renderDraft;
+  for(const id of ['holdParty','holdPlan','useLoans','reserveMine','pitPreview','pitGoal','pitStart'])$(id).onchange=renderDraft;
+  $('pitUnknown').onchange=e=>{
+    const k=e.target.dataset.gap;if(!k)return;
+    pitManual[k]=e.target.value;renderDraft();
+  };
+  $('batchSection').addEventListener('click',e=>{
+    const b=e.target.closest?.('button');if(!b)return;
+    if(b.id==='pitTaste'){
+      $('tasteQuery').value='';$('tasteFilter').value='mines';$('tasteShiny').checked=false;$('tasteSingle').checked=false;
+      show('taste');$('taste').scrollIntoView?.({block:'start'});return;
+    }
+    if(b.id==='clearPitBans')pitExcluded.clear();
+    else if(b.dataset.restore)pitExcluded.delete(b.dataset.restore);
+    else if(b.dataset.exclude){
+      const x=pcDraft?.picks.flatMap(p=>p.team).find(m=>m.key===b.dataset.exclude);
+      if(!x)return;
+      pitExcluded.set(x.key,x.label);
+    }else return;
+    renderDraft();
+  });
   $('copyTeams').onclick=async()=>{
     if(!pcDraft||!snap?.mines||pastReset(snap.mines))return;
     try{await navigator.clipboard.writeText(mineDraftLines(snap,pcDraft).join('\n'));note('已复制本轮候选队。')}

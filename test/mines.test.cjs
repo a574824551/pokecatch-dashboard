@@ -8,7 +8,7 @@ const bookmark=decodeURIComponent(html.match(/href="javascript:([^"]+)"/)[1]);
 const at=Date.parse('2026-12-23T02:10:00Z'), origin='https://pokecatch-online.app';
 const clean=value=>JSON.parse(JSON.stringify(value));
 const model={};
-vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','planner','dispatch'].map(f=>read('src/'+f+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
+vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(f=>read('src/'+f+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
 
 function save(){
   return {

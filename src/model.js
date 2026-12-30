@@ -7,31 +7,50 @@ const stamp=ms=>{const d=new Date(ms+28800000);return pad(d.getUTCMonth()+1)+'/'
 const region=i=>i==null||i<0||i>=102?-1:OFFSET.filter(n=>n<=i).length-1;
 const route=i=>region(i)<0?'未知章节':REG[region(i)]+' '+pad(i+1-OFFSET[region(i)]);
 const locationInfo=id=>(DB.where[id]||'暂无位置记录').replace(/Ch\.([0-9]+) /g,(_,n)=>route(Number(n)-1)+' ');
-const MINE_NAMES={galleries:'普通坑道',flooded:'水淹',volcanic:'火山',crystal:'水晶',dark:'幽暗',ancient:'远古'};
+const MINE_NAMES={galleries:'普通坑道',flooded:'水淹',volcanic:'火山',crystal:'水晶',dark:'幽暗',ancient:'远古',
+  lush:'繁茂',industrial:'工业',frozen:'冰封',ossuary:'骸骨',hideout:'巢穴',meteor:'陨石'};
 const mineName=k=>Object.hasOwn(MINE_NAMES,k)?MINE_NAMES[k]:'未知坑位';
-function validMines(m){
+function validMines(m,mons){
   if(!m||typeof m!=='object'||!Array.isArray(m.slots))return null;
   const safe=(n,max,min=0)=>Number.isSafeInteger(n)&&n>=min&&n<=max?n:null;
   const pit=v=>typeof v==='string'&&Object.hasOwn(MINE_NAMES,v)?v:null;
   const list=(a,n)=>Array.isArray(a)?a.slice(0,n):[];
   const sanitize=(v,n)=>list(v,n).filter(x=>Array.isArray(x)&&safe(x[0],999999,1))
     .map(x=>[x[0],safe(x[1],100,1),safe(x[2],5),+(x[3]===1||x[3]===true)]);
-  const slots=list(m.slots,4).filter(x=>safe(x?.index,4,1)).map(x=>({
+  const slots=list(m.slots,4).filter((x,i,all)=>safe(x?.index,4,1)&&all.findIndex(y=>y?.index===x.index)===i).map(x=>({
     index:x.index,theme:pit(x.theme),next:pit(x.next),status:['idle','active','ready'].includes(x.status)?x.status:null,
     end:safe(x.end,8500000000000000,1),team:sanitize(x.team,3)
   }));
   const friends=!Array.isArray(m.friends)?null:list(m.friends,2000).filter(x=>safe(x?.id,999999,1)).map(x=>({
-    no:safe(x.no,2000,1),id:x.id,level:safe(x.level,100,1),rank:safe(x.rank,5),shiny:+(x.shiny===1||x.shiny===true),
-    bonus:safe(x.bonus,100),state:['ready','used','busy','locked'].includes(x.state)?x.state:'unknown'
+    no:safe(x.no,2000,1),left:safe(x.left,3),id:x.id,level:safe(x.level,100,1),rank:safe(x.rank,5),shiny:+(x.shiny===1||x.shiny===true),
+    bonus:safe(x.bonus,100),state:x.left===0&&x.state==='ready'?'used':
+      ['ready','used','busy','locked'].includes(x.state)?x.state:'unknown'
   }));
-  const limit=safe(m.limit,100);
-  return {remaining:safe(m.remaining,limit??100),limit,resetAt:safe(m.resetAt,8500000000000000,1),slots,used:sanitize(m.used,60),friends,partial:m.partial===true};
+  const limit=safe(m.limit,100),used=sanitize(m.used,60);
+  // Fall back to the older counted member rows if an index no longer matches the roster.
+  const indices=m.usedIndices;
+  const usedIndices=Array.isArray(indices)&&indices.length===used.length&&Array.isArray(mons)&&
+    new Set(indices).size===indices.length&&indices.every((ix,i)=>safe(ix,mons.length-1)!=null&&
+      used[i].every((v,k)=>mons[ix]?.[k]===v))?indices.slice():null;
+  const records={};
+  for(const key of Object.keys(MINE_NAMES)){
+    const r=m.records?.[key];
+    if(!safe(r?.runs,Number.MAX_SAFE_INTEGER,1)||!safe(r.best,1000,1)||![1,25,50,75,100,150].includes(r.from))continue;
+    if(!Array.isArray(r.team)||r.team.length!==3||!r.team.every(row=>Array.isArray(row)&&
+      safe(row[0],999999,1)&&safe(row[1],1)!=null&&safe(row[2],1)!=null))continue;
+    records[key]={runs:r.runs,best:r.best,from:r.from,team:r.team.map(row=>row.slice(0,3))};
+  }
+  return {remaining:safe(m.remaining,limit??100),limit,resetAt:safe(m.resetAt,8500000000000000,1),
+    slots,used,usedIndices,friends,partial:m.partial===true,records,deepest:safe(m.deepest,1000),
+    progressDex:END.includes(m.progressDex)?m.progressDex:null};
 }
 function mineLines(m){
   if(!m)return ['矿坑和好友 · 旧摘要或未读取'];
   const status={idle:'空闲',active:'探险中',ready:'待领取'};
   const lines=['地下剩余 '+(m.remaining??'—')+'/'+(m.limit??'—')+' 趟'+(m.resetAt?' · '+stamp(m.resetAt)+' 刷新':'')];
   for(const slot of m.slots)lines.push(slot.index+'号 '+mineName(slot.theme)+' '+(status[slot.status]||'未知')+(slot.end?' '+stamp(slot.end):'')+(slot.next?' → '+mineName(slot.next):'')+(slot.team.length?' · '+slot.team.map(tagMon).join('、'):''));
+  const records=Object.entries(m.records||{});
+  if(records.length)lines.push('历史最佳层数 · '+records.map(([key,r])=>mineName(key)+' '+r.best).join('、'));
   if(m.used.length)lines.push('今日已派或在外 '+m.used.map(tagMon).join('、'));
   const f=m.friends;
   if(!f)return [...lines,'未读取借宠。打开地下通道选队的「好友借出的」再提取。'];
@@ -43,12 +62,76 @@ function eggPair(v){
   return Array.isArray(v)&&v.length===2&&Number.isSafeInteger(v[0])&&v[0]>0&&v[0]<=6000&&
     Number.isSafeInteger(v[1])&&v[1]>0&&v[1]<=999999?[v[0],v[1]]:null;
 }
+// All offsets are one-based NEW parent eggs. Never import game identifiers or raw draws.
+const pikaParent=id=>id===25||id===26;
+function validSpiky(sp,p,parents){
+  if(!sp||typeof sp.active!=='boolean'||!Array.isArray(sp.windows)||sp.windows.length>3||
+    p.laid==null||p.waiting==null||p.laid>Number.MAX_SAFE_INTEGER-p.waiting-6000)return null;
+  const enabled=parents.some(([id])=>id===132)&&!['ditto','parent'].includes(p.reason);
+  if(sp.active&&(!enabled||!parents.some(([id])=>pikaParent(id))))return null;
+  const pair=a=>{
+    if(!Array.isArray(a)||a.length!==2)return false;
+    const [n,slot]=a;
+    if(!Number.isSafeInteger(n)||n<1||n>6000)return false;
+    if(!enabled)return slot===null;
+    return Number.isSafeInteger(slot)&&slot>=0&&slot<parents.length&&parents[slot][0]!==132;
+  };
+  const windows=[];
+  for(const a of sp.windows){
+    if(!pair(a)||windows.length&&a[0]<=windows.at(-1)[0])return null;
+    windows.push(a.slice());
+  }
+  const hit=sp.current,match=windows.find(([,i])=>pikaParent(parents[i]?.[0]));
+  if(hit!==null&&(!sp.active||!pair(hit)||!pikaParent(parents[hit[1]][0])))return null;
+  if(match?hit?.[0]!==match[0]||hit?.[1]!==match[1]:hit&&(windows.length<3||hit[0]<=windows[2][0]))return null;
+  return {active:sp.active,windows,current:hit?.slice()??null};
+}
+function spikyAdvice(s){
+  if(!s||s.history)return null;
+  const p=s.eggPlan,sp=p?.spiky,parents=s.parents||[],eggs=s.eggs||[];
+  const incubating=eggs.filter(([id])=>id===17201).length;
+  const owned=s.mons?.some(([id])=>id===17201);
+  const status=[incubating?'孵化器里已有 '+incubating+' 颗刺刺耳皮丘蛋，等孵化即可。':'',
+    owned?'已持有刺刺耳皮丘，重复孵出同色个体可能转成家族经验。':''].filter(Boolean).join('');
+  const first=sp?.windows[0],active=sp?.current;
+  const known=p?.rows?.findIndex(([,baby])=>baby===17201)??-1;
+  const noParent=!parents.some(([id])=>pikaParent(id));
+  const current=active?'维持现阵容预计'+eggLabel(active[0])+'出，由'+cn(parents[active[1]][0])+'产蛋。':
+    known>=0?'现阵容前 100 颗中，预计'+eggLabel(known+1)+'出。':
+    p?.reason==='ditto'?'先放入百变怪才能产蛋。':
+    noParent||sp?.active===false?'目前没有可产蛋的皮卡丘或雷丘，原阵容不会出。':
+    sp?'现阵容未来 6,000 颗内未命中。':'旧摘要没有记录换亲本后的机会。';
+  let title,action='';
+  if(!sp){
+    title=known>=0?'现阵容预计'+eggLabel(known+1):'需要重新提取';
+    action=p?.reason==='counter'?'产蛋计数不完整，等游戏保存后再读取。':'用 1.7 版书签或扩展重新读取，不用提前换亲本。';
+  }else if(!first){
+    title='未来 6,000 颗未命中';
+  }else{
+    const [n,slot]=first;
+    title='最早'+eggLabel(n)+'新蛋 · 累计 #'+(p.laid+p.waiting+n);
+    const before=n===1?'下一颗产出前':'先产 '+(n-1)+' 颗新亲本蛋，再';
+    if(active?.[0]===n)action='维持亲本和顺序即可，目标蛋产出后可以换回练级队。';
+    else if(slot!=null)action=before+'把第 '+(slot+1)+' 位的'+cn(parents[slot][0])+'换成皮卡丘或雷丘，保留百变怪和其余顺序。';
+    else action='产出目标蛋前只保留百变怪和皮卡丘或雷丘作为有效亲本。';
+  }
+  if(incubating&&sp)action='这颗蛋的形态已经确定，无需为它换亲本。';
+  const later=sp?.windows.slice(1).map(([n])=>n).join('、');
+  const note=!incubating&&first&&active?.[0]!==first[0]?'换好后重读确认。想避免选错亲本，目标蛋产出前只留百变怪配皮卡丘或雷丘。':'';
+  return {title,status,current,action,note,later:later?'后续机会为第 '+later+' 颗。':''};
+}
+function spikyLines(s){
+  const x=spikyAdvice(s);
+  return x?['刺刺耳皮丘 · '+x.title,...[x.status,x.current,x.action,x.note,x.later].filter(Boolean)]:[];
+}
 function validEggPlan(p,parents){
   if(!p||!Array.isArray(p.rows))return null;
   const safe=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max?n:null;
   const queued=safe(p.queued,4),stock=safe(p.stock),waiting=safe(p.waiting,100000),laid=safe(p.laid);
   const reason=['ditto','parent','counter'].includes(p.reason)?p.reason:null;
   const plan={queued,stock,waiting,laid,reason,natural:null,boosted:null,rows:[]};
+  const spiky=validSpiky(p.spiky,plan,parents);
+  if(spiky)plan.spiky=spiky;
   if(reason)return plan;
   if([queued,waiting,laid].includes(null)||laid>Number.MAX_SAFE_INTEGER-waiting-6000||p.rows.length!==100)return null;
   for(const row of p.rows){
@@ -56,6 +139,14 @@ function validEggPlan(p,parents){
     const slot=safe(row[0],parents.length-1),baby=safe(row[1],999999),mode=safe(row[2],2);
     if(slot==null||!baby||mode==null||parents[slot][0]===132)return null;
     plan.rows.push([slot,baby,mode]);
+  }
+  // Ignore conflicting imported projections without discarding ordinary egg rows.
+  if(plan.spiky){
+    const sp=plan.spiky,first=plan.rows.findIndex(r=>r[1]===17201);
+    const projected=sp.current?.[0]??Infinity;
+    if(sp.windows.some(([n,slot])=>n<=100&&(plan.rows[n-1][0]!==slot||
+       (plan.rows[n-1][1]===17201)!==pikaParent(parents[slot]?.[0])))||
+       (first>=0?first+1!==projected:projected<=100))delete plan.spiky;
   }
   // Derive the in-window summaries from the rows, including after a saved re-import.
   for(const [key,min] of [['natural',2],['boosted',1]]){
@@ -88,7 +179,7 @@ function eggAdvice(s,limit=75){
 }
 function eggLines(s){
   const p=s.eggPlan,plan=eggAdvice(s,100);
-  if(!plan)return [p?eggReasons[p.reason]:'旧摘要没有逐蛋记录，请用 1.2 版书签或扩展重新提取。'];
+  if(!plan)return [p?eggReasons[p.reason]:'旧摘要没有逐蛋记录，请用 1.7 版书签或扩展重新提取。'];
   const point=x=>x?eggLabel(x[0])+'（'+cn(x[1])+'）':'6000 颗内未命中';
   const names=rows=>rows.map(x=>x.no+' '+x.parent+'→'+x.baby).join('、')||'无';
   return ['闪蛋估算 · 自然 '+point(p.natural)+' · 逐颗喂果最早 '+point(p.boosted),
@@ -103,13 +194,16 @@ function validCopy(raw){
   const list=x=>Array.isArray(x)?x:[], pos=x=>Number.isSafeInteger(x)&&x>=0?x:null, ids=x=>list(x).filter(n=>pos(n)>0);
   if(!pos(raw.at)||raw.at>8500000000000000||!Array.isArray(raw.mons)||!Array.isArray(raw.dex))throw Error('摘要缺少必填信息。');
   const out={schema:'pc-view-1',special:!!raw.special,mons:[],gems:null,mega:null,eggs:[],parents:[],hits:null,eggNext:null};
-  for(const k of ['at','chapter','zone','money','shards','underBest','tower','battles','fruit','berryEnd','wild'])out[k]=pos(raw[k]);
-  out.mines=validMines(raw.mines);
+  for(const k of ['at','chapter','zone','money','bp','shards','underBest','tower','battles','fruit','berryEnd','wild'])out[k]=pos(raw[k]);
+  if([14,15,16,17].includes(raw.extractVersion))out.extractVersion=raw.extractVersion;
   out.routeSeconds=Number.isFinite(raw.routeSeconds)&&raw.routeSeconds>0&&raw.routeSeconds<3600?raw.routeSeconds:null;
   out.dex=ids(raw.dex);out.spark=ids(raw.spark);
   for(const m of raw.mons)if(Array.isArray(m)&&pos(m[0]))out.mons.push([m[0],pos(m[1]),pos(m[2])||0,+!!m[3],Number.isInteger(m[4])&&m[4]>=-3&&m[4]<=6?m[4]:0]);
+  out.mines=validMines(raw.mines,out.mons.length===raw.mons.length?out.mons:null);
   out.daily=validDaily(raw.daily);
   out.elite=validElite(raw.elite);
+  out.hunts=validHunts(raw.hunts);
+  if(raw.extractVersion===17&&typeof validSlots==='function')out.slots=validSlots(raw.slots);
   out.training=out.mons.length===raw.mons.length?validTraining(raw.training,out.mons):null;
   out.extra=[pos(raw.extra?.[0]),pos(raw.extra?.[1])];
   if(list(raw.hits).length===3)out.hits=raw.hits.map(h=>ids(h).slice(0,5));
@@ -229,12 +323,13 @@ function report(s,previous,manual=0,choice='auto',now=Date.now()){
   const gems=Object.entries(s.gems||{}).filter(x=>x[1]).map(gemText);
   const owned=col=>ss.filter(x=>x[col]).map(x=>x.name).join('、')||(s.mega?'无':'未知');
   const list=['PokeCatch · 北京时间 '+stamp(s.at)+' 读取 · '+route(s.chapter)+(s.special?'（特殊场景）':''),
-   '已登记物种（同编号合并） '+(721-d.miss.length)+'/721 · 持有 '+d.owned.size+' 种 · 地下 '+nfmt(s.underBest)+' · 塔 '+nfmt(s.tower)+' · 金币 '+nfmt(s.money)+' · 碎片 '+nfmt(s.shards),
+   '已登记物种（同编号合并） '+(721-d.miss.length)+'/721 · 持有 '+d.owned.size+' 种 · 地下 '+nfmt(s.underBest)+' · 塔 '+nfmt(s.tower)+' · 金币 '+nfmt(s.money)+' · 碎片 '+nfmt(s.shards)+(s.bp==null?'':' · 对战点数 '+nfmt(s.bp)),
    '队伍 '+(team(s).map(tagMon).join(' / ')||'未读到'),
    '普通石 '+owned('A'),'异色石 '+owned('B'),
    '野生计数 '+nfmt(s.wild)+(f?' · 自然闪 '+show(f.nt)+' · 星桃果覆盖 '+show(f.bt)+' · '+f.how+'（社区模型，当前版本未核验）':' · 暂无法估算'),
    '培育屋 '+(s.parents.map(([id,sh])=>(sh?'★':'')+cn(id)).join('、')||'—')+' · '+(s.eggNext?'按模型第 '+s.eggNext[0]+' 颗新蛋可能异色':'暂无推算'),
-   ...eggLines(s),
+   ...spikyLines(s),...eggLines(s),...huntLines(s,previous),
+   ...(typeof slotLines==='function'?slotLines(s,previous):[]),
    '宝石 '+(gems.join('、')||'—'),
    '近期时段 '+schedule(now).filter(e=>{let x=ss.find(y=>y.k===e.key);return !x||!(x.A&&x.B)}).slice(0,6).map(e=>stamp(e.time)+' '+e.route+' '+e.name).join(' / ')];
   list.push(...dailyLines(s.daily),...eliteLines(s.elite),...rankNotes(s),...trainingLines(s),...mineLines(s.mines));

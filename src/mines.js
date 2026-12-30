@@ -1,9 +1,35 @@
 // Project the game's public expedition records and the visible loan picker.
 // Local identifiers are only used for joins and never copied to the output.
-function readMines(s,time,roster,doc){
+function readMines(s,time,roster,doc,rosterIndex){
   const u=s.under, list=x=>Array.isArray(x)?x:[], num=x=>Number.isSafeInteger(x)&&x>=0?x:null;
   if(!u||typeof u!=='object')return null;
-  const theme=x=>['flooded','volcanic','crystal','dark','ancient','galleries'].includes(x)?x:null;
+  const themes=['flooded','volcanic','crystal','dark','ancient','galleries',
+    'lush','industrial','frozen','ossuary','hideout','meteor'];
+  const theme=x=>themes.includes(x)?x:null;
+  // The current record and the depth that unlocks starting floors can differ.
+  const depths=[u.top,u.best??u.record].map(num).filter(n=>n!=null&&n<=1000);
+  const deepest=depths.length?Math.max(...depths):null;
+  const unlocked=num(s.adv?.unlocked),badges=s.adv?.badges;
+  let progressDex=unlocked!=null||Array.isArray(badges)?151:null;
+  for(const [key,end] of Object.entries({kanto:151,johto:251,hoenn:386,sinnoh:493,unova:649,kalos:721})){
+    const [chapter,badge]=PC_ELITE_LEAGUES[key];
+    if(unlocked>chapter||list(badges).includes(badge))progressDex=end;
+  }
+  // v0.6.35 stores up to four teams per theme. Drop timestamps and all raw identifiers.
+  const records={};
+  for(const key of themes){
+    const log=u.log?.[key],runs=num(log?.n);
+    if(!runs)continue;
+    for(const entry of list(log.t).slice(0,4)){
+      if(!Array.isArray(entry))continue;
+      const [best,from,,members]=entry;
+      if(!num(best)||best>1000||![1,25,50,75,100,150].includes(from)||best<=(records[key]?.best||0))continue;
+      if(!Array.isArray(members)||members.length!==3||
+        !members.every(m=>Array.isArray(m)&&num(m[1])&&m[1]<=999999&&[0,1].includes(m[2])))continue;
+      const team=members.map(([uid,id,shiny])=>[id,shiny,+String(uid).startsWith('f:')]);
+      records[key]={runs,best,from,team};
+    }
+  }
   const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
   const day=fmt.format(time);
   let lo=time,hi=time+26*3600000;
@@ -15,37 +41,52 @@ function readMines(s,time,roster,doc){
     ...Object.keys(u.next||{}).filter(k=>/^[0-3]$/.test(k)).map(k=>+k+1)));
   // One base bay, then three optional bays. Only the first two increase the daily cap.
   const limit=8+Math.min(2,bays-1),remaining=sent==null?null:Math.max(0,limit-sent);
-  const active=new Set(),spent=new Set(),used=[],slots=[],seen=new Set();
+  const active=new Set(),spent=new Set(),used=[],usedIndices=[],slots=[];
   const identity=r=>Array.isArray(r)?{uid:r[0],id:r[1],level:r[2],...r[7]}:r;
   const row=o=>[o.id,num(o.level),num(o.rank)??0,+(o.shiny===true||o.shiny===1)];
   const pool=[...roster,...list(s.pension?.mons).map(x=>x?.mon),...list(s.link?.stash?.mons)];
-  const byUid=new Map(pool.map(identity).filter(x=>x&&x.uid!=null).map(x=>[x.uid,x]));
+  const byUid=new Map(pool.map(identity).filter(x=>x&&x.uid!=null).map(x=>[String(x.uid),x]));
   if(!reset)for(const [uid,flag] of Object.entries(u.used||{}))if(flag)spent.add(uid);
   for(let i=0;i<bays;i++){
     const job=jobs.find((x,j)=>(num(x.bay)??j)===i),next=theme(u.next?.[i]);
-    const end=num(job?.end),team=[];
+    const recalled=num(job?.recalled),end=recalled??num(job?.end),team=[];
     if(job){
-      for(const id of list(job.team))active.add(id);
-      for(const raw of (list(job.mons).length?job.mons:list(job.team).map(uid=>byUid.get(uid))).slice(0,3)){
+      for(const id of list(job.team))active.add(String(id));
+      for(const raw of (list(job.mons).length?job.mons:list(job.team).map(uid=>byUid.get(String(uid)))).slice(0,3)){
         const o=identity(raw);if(!num(o?.id))continue;
-        if(o.uid!=null){active.add(o.uid);byUid.set(o.uid,o);}
+        if(o.uid!=null){
+          const uid=String(o.uid);
+          active.add(uid);
+          if(!byUid.has(uid))byUid.set(uid,o);
+        }
         team.push(row(o));
       }
     }
     slots.push({index:i+1,theme:job?theme(job.theme):next,next:job?next:null,
       status:!job?'idle':end!=null&&end<=time?'ready':'active',end,team});
   }
-  for(const o of byUid.values()){
-    if(o.lent||String(o.uid).startsWith('f:')||!num(o.id)||seen.has(o.uid))continue;
-    if(spent.has(String(o.uid))||active.has(o.uid)){used.push(row(o));seen.add(o.uid);}
+  for(const [uid,o] of byUid){
+    if(o.lent||uid.startsWith('f:')||!num(o.id)||!spent.has(uid)&&!active.has(uid))continue;
+    used.push(row(o));
+    if(rosterIndex?.has(uid))usedIndices.push(rosterIndex.get(uid));
   }
-  const result={remaining,limit,resetAt:hi,slots,used,friends:null,partial:false};
+  const result={remaining,limit,resetAt:hi,slots,used,friends:null,partial:false,records,deepest,progressDex,
+    usedIndices:usedIndices.length===used.length?usedIndices:null};
   const picker=doc?.querySelector?.('#evt-pick.open');
   const root=picker?.querySelector?.('#evt-lend');
   if(!root||root.hidden||!picker.querySelector('#evt-seg [data-tab="lend"].on'))return result;
   const normal=t=>String(t||'').normalize('NFKC').replace(/[\s·・•.。'’★☆﹣-]/g,'').toLowerCase();
   const names=new Map(Object.entries(PC_LABELS).map(([i,x])=>[normal(x),Number(i)]).filter(([k])=>k));
   const friends=[],numbers=new Map(),keys=new Set(),fl=different(s.fl?.day)?{}:s.fl?.used||{};
+  // Three daily uses per lender, including Pokémon no longer visible in the picker.
+  // A dispatched loan already counts in fl.used. Do not deduct the active team again.
+  const loanDay=s.fl?.day===day||different(s.fl?.day),loans=new Map();
+  const lender=uid=>uid.slice(2,uid.lastIndexOf(':'));
+  if(loanDay)for(const key of Object.keys(fl)){
+    if(!key.startsWith('f:'))continue;
+    const owner=lender(key);
+    loans.set(owner,(loans.get(owner)||0)+1);
+  }
   const selected=list(Object.values(s.eventTeams||{})).flat().filter(id=>typeof id==='string'&&id.startsWith('f:'));
   const cells=root.querySelectorAll('.evt-lend-grid .pc-cell[data-uid]');
   const total=Number(picker.querySelector('#evt-seg [data-tab="lend"] em')?.textContent??NaN);
@@ -69,10 +110,11 @@ function readMines(s,time,roster,doc){
     const rn=cell.querySelector('.rk-n')?.textContent.trim().normalize('NFKC')||'';
     const rank=['','I','II','III','IV','V'].indexOf(rn);
     const level=Number(label?.[2]||cell.querySelector('.lvl:not(.evt-cd)')?.textContent.match(/\d{1,3}/)?.[0]);
-    const state=active.has(uid)?'busy':spent.has(uid)||fl[uid]?'used':cell.classList.contains('evt-lock')?
+    const owner=lender(uid),left=loanDay?Math.max(0,3-(loans.get(owner)||0)):null;
+    const state=active.has(uid)?'busy':spent.has(uid)||fl[uid]||left===0?'used':cell.classList.contains('evt-lock')?
       (/今天已借|今日已借|已派出|emprunté|borrowed today/i.test(cell.title)?'used':'locked'):'ready';
     const shiny=!!cell.querySelector('.shiny-ico,.shiny-mk,.mon-sh,[data-shiny="1"]')||/shiny/i.test(img?.getAttribute('src')||'');
-    friends.push({no:group(uid.slice(2,uid.lastIndexOf(':'))),id,level:level>=1&&level<=100?level:null,
+    friends.push({no:group(owner),left,id,level:level>=1&&level<=100?level:null,
       rank:rank>=0?rank:/^[0-5]$/.test(rn)?+rn:null,shiny:+shiny,
       bonus:bonus?+bonus[1]:[0,3,6,10,15][hearts]??null,state});
   }

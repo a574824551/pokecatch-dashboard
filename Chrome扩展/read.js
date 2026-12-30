@@ -1,4 +1,4 @@
-(()=>{const PC_MOVE_KEYS=new Set('vine-whip growl pin-missile leech-seed rollout take-down bite wood-hammer seed-bomb pain-split mud-shot body-slam spiky-shield bulk-up giga-impact ember scratch tail-whip flame-charge howl fire-spin psyshock light-screen psychic flamethrower psybeam will-o-wisp fire-blast mystical-fire quick-attack sunny-day pound magic-room lick water-gun smokescreen water-pulse smack-down fling round bounce double-team substitute shadow-sneak water-shuriken spikes hydro-pump aerial-ace extrasensory laser-focus flail leer double-kick mud-slap tackle bulldoze swords-dance super-fang dig earthquake hammer-arm peck steel-wing tailwind fly agility brave-bird roost bug-bite stun-spore acrobatics string-shot protect draining-kiss quiver-dance hurricane gust supersonic bug-buzz safeguard noble-roar fire-fang work-up endeavor headbutt echoed-voice crunch fairy-wind razor-leaf overheat hyper-voice incinerate magical-leaf grassy-terrain petal-blizzard misty-terrain wish synthesis moonblast petal-dance worry-seed solar-beam growth leaf-blade horn-leech double-edge milk-drink circle-throw arm-thrust taunt parting-shot slash vital-throw odor-sleuth low-sweep entrainment night-slash sand-attack baby-doll-eyes retaliate charm sucker-punch fake-out disarming-voice cotton-guard reflect confusion fury-cutter role-play covet imprison helping-hand autotomize quick-guard metal-sound power-trick iron-head iron-defense sweet-kiss sweet-scent kings-shield attract aromatherapy skill-swap sacred-sword calm-mind play-nice cotton-spore fake-tears psych-up play-rough energy-ball pluck psycho-cut wrap switcheroo payback swagger topsy-turvy hypnosis foul-play sticky-web superpower withdraw razor-shell fury-swipes shell-smash rock-polish hone-claws ancient-power acid poison-tail dragon-pulse stone-edge toxic cross-chop aqua-tail aura-sphere sludge-bomb outrage vice-grip splash muddy-water crabhammer aqua-jet charge thunder-shock volt-switch electrify thunder-wave thunderbolt parabolic-charge dragon-tail thunder dragon-claw thrash stomp roar horn-drill head-smash powder-snow rock-slide icy-wind aurora-beam freeze-dry encore mist hail nature-power ice-beam swift last-resort blizzard wing-attack hyper-beam detect flying-press brick-break nuzzle feather-dance sky-attack high-jump-kick harden discharge snore power-gem rest guard-split stealth-rock absorb curse dragon-breath rain-dance acid-spray astonish power-whip torment recycle fairy-lock flash-cannon confuse-ray hex branch-poke forests-curse trick-or-treat shadow-claw scary-face destiny-bond ingrain bullet-seed phantom-force avalanche ice-fang trick recover rapid-spin shadow-ball icicle-crash air-cutter whirlwind screech air-slash boomburst heal-pulse geomancy megahorn close-combat gravity snarl disable dragon-rush oblivion-wing dark-pulse focus-blast thousand-arrows core-enforcer bind haze glare lands-wrath coil thousand-waves sandstorm diamond-storm power-split ally-switch steam-eruption trick-room wonder-room scald hyperspace-hole explosion weather-ball nasty-plot zen-headbutt struggle flare-blitz focus-energy inferno stored-power endure reversal final-gambit giga-drain slam mega-drain gastro-acid leaf-storm defense-curl smog heat-crash soak assurance bide v-create searing-shot after-you hyper-fang baton-pass yawn grass-knot natural-gift flame-burst amnesia water-sport moonlight magic-coat future-sight dream-eater mean-look shock-wave spark wild-charge rock-blast simple-beam brine crush-claw drill-run metal-claw fissure low-kick rock-throw dynamic-punch bubble-beam aqua-ring uproar life-dew drain-punch focus-punch wide-guard revenge storm-throw seismic-toss rock-smash counter fell-stinger poison-sting venoshock venom-drench poison-powder sleep-powder wave-crash sand-tomb struggle-bug belly-drum fire-punch x-scissor acupressure rock-wrecker beat-up cosmic-power facade night-shade crafty-shield power-trip u-turn poison-gas stockpile toxic-spikes swallow sludge belch gunk-shot night-daze knock-off sing tail-slap flatter tickle defog grudge acid-armor mirror-coat metal-burst clear-smog false-swipe rage-powder spore water-spout whirlpool healing-wish electro-ball electroweb self-destruct gyro-ball charge-beam gear-grind shift-gear lock-on zap-cannon teleport minimize icicle-spear breaking-swipe dragon-dance sheer-cold guillotine electric-terrain memento snowscape guard-swap ice-shard power-swap shadow-punch mega-punch fury-attack throat-chop horn-attack heavy-slam bone-rush fire-lash spit-up flame-wheel leech-life heat-wave wildbolt-storm blue-flare thunder-fang freeze-shock ice-burn fusion-bolt block frost-breath rock-tomb force-palm stomping-tantrum secret-sword glaciate teeter-dance head-charge magnet-rise fusion-flare bolt-strike earth-power sandsear-storm perish-song bleakwind-storm relic-song techno-blast headlong-rush mach-punch slack-off raging-fury feint drill-peck infestation lunge defend-order aromatic-mist attack-order leafage morning-sun liquidation double-hit comeuppance tearful-look mimic copycat dazzling-gleam chatter spite confide metronome vacuum-wave extreme-speed meteor-mash poison-fang cross-poison poison-jab leaf-tornado ice-punch thunder-punch lava-plume conversion conversion-2 tri-attack aurora-veil mystical-power iron-tail spacial-rend roar-of-time magma-storm body-press crush-grip lunar-blessing lunar-dance shadow-force dive take-heart tail-glow dark-void seed-flare judgment heart-swap twister follow-me pay-day rage-fist strength dual-chop surf sludge-wave smart-strike cut eerie-impulse bonemerang axe-kick blaze-kick mega-kick bullet-punch soft-boiled waterfall lovely-kiss submission raging-bull transform high-horsepower sleep-talk magnetic-flux reflect-type psystrike eruption toxic-thread psycho-shift twin-beam quash hyper-drill hidden-power octazooka present sketch triple-kick heal-bell aeroblast mind-reader sacred-fire mist-ball luster-purge origin-pulse thief precipice-blades dragon-ascent psycho-boost doom-desire alluring-voice assist barrage barrier bestow bone-club bubble burning-jealousy camouflage captivate chilling-water chip-away clamp comet-punch constrict dizzy-punch double-slap draco-meteor dragon-rage dual-wingbeat egg-bomb embargo expanding-force feint-attack fire-pledge flash flip-turn foresight frustration grass-pledge grass-whistle grassy-glide heal-block heal-order heart-stamp ice-spinner ion-deluge jump-kick kinesis lash-out lucky-chant magnet-bomb magnitude mat-block me-first meditate meteor-beam miracle-eye mirror-move mirror-shot mud-bomb mud-sport needle-arm nightmare ominous-wind poltergeist pounce power-up-punch psychic-fangs psychic-noise psywave punishment pursuit rage razor-wind refresh return rock-climb scale-shot scorching-sands secret-power sharpen signal-beam silver-wind skitter-smack skull-bash sky-drop sky-uppercut smelling-salts snatch solar-blade sonic-boom spider-web spike-cannon steamroller supercell-slam synchronoise telekinesis temper-flare tera-blast trailblaze triple-axel trump-card twineedle wake-up-slap wring-out darkest-lariat karate-chop powder judgment-fire judgment-water judgment-grass judgment-electric judgment-ice judgment-fighting judgment-poison judgment-ground judgment-flying judgment-psychic judgment-bug judgment-rock judgment-ghost judgment-dragon judgment-dark judgment-steel judgment-fairy techno-blast-water techno-blast-electric techno-blast-fire techno-blast-ice become-god'.split(' '));
+(()=>{const PC_MOVE_KEYS=new Set('vine-whip growl pin-missile leech-seed rollout take-down bite wood-hammer seed-bomb pain-split mud-shot body-slam spiky-shield bulk-up giga-impact ember scratch tail-whip flame-charge howl fire-spin psyshock light-screen psychic flamethrower psybeam will-o-wisp fire-blast mystical-fire quick-attack sunny-day pound magic-room lick water-gun smokescreen water-pulse smack-down fling round bounce double-team substitute shadow-sneak water-shuriken spikes hydro-pump aerial-ace extrasensory laser-focus flail leer double-kick mud-slap tackle bulldoze swords-dance super-fang dig earthquake hammer-arm peck steel-wing tailwind fly agility brave-bird roost bug-bite stun-spore acrobatics string-shot protect draining-kiss quiver-dance hurricane gust supersonic bug-buzz safeguard noble-roar fire-fang work-up endeavor headbutt echoed-voice crunch fairy-wind razor-leaf overheat hyper-voice incinerate magical-leaf grassy-terrain petal-blizzard misty-terrain wish synthesis moonblast petal-dance worry-seed solar-beam growth leaf-blade horn-leech double-edge milk-drink circle-throw arm-thrust taunt parting-shot slash vital-throw odor-sleuth low-sweep entrainment night-slash sand-attack baby-doll-eyes retaliate charm sucker-punch fake-out disarming-voice cotton-guard reflect confusion fury-cutter role-play covet imprison helping-hand autotomize quick-guard metal-sound power-trick iron-head iron-defense sweet-kiss sweet-scent kings-shield attract aromatherapy skill-swap sacred-sword calm-mind play-nice cotton-spore fake-tears psych-up play-rough energy-ball pluck psycho-cut wrap switcheroo payback swagger topsy-turvy hypnosis foul-play sticky-web superpower withdraw razor-shell fury-swipes shell-smash rock-polish hone-claws ancient-power acid poison-tail dragon-pulse stone-edge toxic cross-chop aqua-tail aura-sphere sludge-bomb outrage vice-grip splash muddy-water crabhammer aqua-jet charge thunder-shock volt-switch electrify thunder-wave thunderbolt parabolic-charge dragon-tail thunder dragon-claw thrash stomp roar horn-drill head-smash powder-snow rock-slide icy-wind aurora-beam freeze-dry encore mist hail nature-power ice-beam swift last-resort blizzard wing-attack hyper-beam detect flying-press brick-break nuzzle feather-dance sky-attack high-jump-kick harden discharge snore power-gem rest guard-split stealth-rock absorb curse dragon-breath rain-dance acid-spray astonish power-whip torment recycle fairy-lock flash-cannon confuse-ray hex branch-poke forests-curse trick-or-treat shadow-claw scary-face destiny-bond ingrain bullet-seed phantom-force avalanche ice-fang trick recover rapid-spin shadow-ball icicle-crash air-cutter whirlwind screech air-slash boomburst heal-pulse geomancy megahorn close-combat gravity snarl disable dragon-rush oblivion-wing dark-pulse focus-blast thousand-arrows core-enforcer bind haze glare lands-wrath coil thousand-waves sandstorm diamond-storm power-split ally-switch steam-eruption trick-room wonder-room scald hyperspace-hole explosion weather-ball nasty-plot zen-headbutt struggle flare-blitz focus-energy inferno stored-power endure reversal final-gambit giga-drain slam mega-drain gastro-acid leaf-storm defense-curl smog heat-crash soak assurance bide v-create searing-shot after-you hyper-fang baton-pass yawn grass-knot natural-gift flame-burst amnesia water-sport moonlight magic-coat future-sight dream-eater mean-look shock-wave spark wild-charge rock-blast simple-beam brine crush-claw drill-run metal-claw fissure low-kick rock-throw dynamic-punch bubble-beam aqua-ring uproar life-dew drain-punch focus-punch wide-guard revenge storm-throw seismic-toss rock-smash counter fell-stinger poison-sting venoshock venom-drench poison-powder sleep-powder wave-crash sand-tomb struggle-bug belly-drum fire-punch x-scissor acupressure rock-wrecker beat-up cosmic-power facade night-shade crafty-shield power-trip u-turn poison-gas stockpile toxic-spikes swallow sludge belch gunk-shot night-daze knock-off sing tail-slap flatter tickle defog grudge acid-armor mirror-coat metal-burst clear-smog false-swipe rage-powder spore water-spout whirlpool healing-wish electro-ball electroweb self-destruct gyro-ball charge-beam gear-grind shift-gear lock-on zap-cannon teleport minimize icicle-spear breaking-swipe dragon-dance sheer-cold guillotine electric-terrain memento snowscape guard-swap ice-shard power-swap shadow-punch mega-punch fury-attack throat-chop horn-attack heavy-slam bone-rush fire-lash spit-up flame-wheel leech-life heat-wave wildbolt-storm blue-flare thunder-fang freeze-shock ice-burn fusion-bolt block frost-breath rock-tomb force-palm stomping-tantrum secret-sword glaciate teeter-dance head-charge magnet-rise fusion-flare bolt-strike earth-power sandsear-storm perish-song bleakwind-storm relic-song techno-blast headlong-rush mach-punch slack-off raging-fury feint drill-peck infestation lunge defend-order aromatic-mist attack-order leafage morning-sun liquidation double-hit comeuppance tearful-look mimic copycat dazzling-gleam chatter spite confide metronome vacuum-wave extreme-speed meteor-mash poison-fang cross-poison poison-jab leaf-tornado ice-punch thunder-punch lava-plume conversion conversion-2 tri-attack aurora-veil mystical-power iron-tail spacial-rend roar-of-time magma-storm body-press crush-grip lunar-blessing lunar-dance shadow-force dive take-heart tail-glow dark-void seed-flare judgment heart-swap twister follow-me pay-day rage-fist strength dual-chop surf sludge-wave smart-strike cut eerie-impulse bonemerang axe-kick blaze-kick mega-kick bullet-punch soft-boiled waterfall lovely-kiss submission raging-bull transform high-horsepower sleep-talk magnetic-flux reflect-type psystrike eruption toxic-thread psycho-shift twin-beam quash hyper-drill hidden-power octazooka present sketch triple-kick heal-bell aeroblast mind-reader sacred-fire mist-ball luster-purge origin-pulse thief precipice-blades dragon-ascent psycho-boost doom-desire alluring-voice assist barrage barrier bestow bone-club bubble burning-jealousy camouflage captivate chilling-water chip-away clamp comet-punch constrict dizzy-punch double-slap draco-meteor dragon-rage dual-wingbeat egg-bomb embargo expanding-force feint-attack fire-pledge flash flip-turn foresight frustration grass-pledge grass-whistle grassy-glide heal-block heal-order heart-stamp ice-spinner ion-deluge jump-kick kinesis lash-out lucky-chant magnet-bomb magnitude mat-block me-first meditate meteor-beam miracle-eye mirror-move mirror-shot mud-bomb mud-sport needle-arm nightmare ominous-wind poltergeist pounce power-up-punch psychic-fangs psychic-noise psywave punishment pursuit rage razor-wind refresh return rock-climb scale-shot scorching-sands secret-power sharpen signal-beam silver-wind skitter-smack skull-bash sky-drop sky-uppercut smelling-salts snatch solar-blade sonic-boom spider-web spike-cannon steamroller supercell-slam synchronoise telekinesis temper-flare tera-blast trailblaze triple-axel trump-card twineedle wake-up-slap wring-out darkest-lariat karate-chop powder judgment-fire judgment-water judgment-grass judgment-electric judgment-ice judgment-fighting judgment-poison judgment-ground judgment-flying judgment-psychic judgment-bug judgment-rock judgment-ghost judgment-dragon judgment-dark judgment-steel judgment-fairy techno-blast-water techno-blast-electric techno-blast-fire techno-blast-ice become-god hyperspace-fury'.split(' '));
 // Index into the sanitized roster only. Never carry game UIDs, nicknames or arbitrary move strings.
 const PC_STATS=['atk','def','spa','spd','spe'];
 function cleanTraining(raw){
@@ -326,13 +326,75 @@ function eliteLines(e){
   return lines;
 }
 
-const PC_LABELS={"1":"妙蛙种子","2":"妙蛙草","3":"妙蛙花","4":"小火龙","5":"火恐龙","6":"喷火龙","7":"杰尼龟","8":"卡咪龟","9":"水箭龟","10":"绿毛虫","11":"铁甲蛹","12":"巴大蝶","13":"独角虫","14":"铁壳蛹","15":"大针蜂","16":"波波","17":"比比鸟","18":"大比鸟","19":"小拉达","20":"拉达","21":"烈雀","22":"大嘴雀","23":"阿柏蛇","24":"阿柏怪","25":"皮卡丘","26":"雷丘","27":"穿山鼠","28":"穿山王","29":"尼多兰","30":"尼多娜","31":"尼多后","32":"尼多朗","33":"尼多力诺","34":"尼多王","35":"皮皮","36":"皮可西","37":"六尾","38":"九尾","39":"胖丁","40":"胖可丁","41":"超音蝠","42":"大嘴蝠","43":"走路草","44":"臭臭花","45":"霸王花","46":"派拉斯","47":"派拉斯特","48":"毛球","49":"摩鲁蛾","50":"地鼠","51":"三地鼠","52":"喵喵","53":"猫老大","54":"可达鸭","55":"哥达鸭","56":"猴怪","57":"火暴猴","58":"卡蒂狗","59":"风速狗","60":"蚊香蝌蚪","61":"蚊香君","62":"蚊香泳士","63":"凯西","64":"勇基拉","65":"胡地","66":"腕力","67":"豪力","68":"怪力","69":"喇叭芽","70":"口呆花","71":"大食花","72":"玛瑙水母","73":"毒刺水母","74":"小拳石","75":"隆隆石","76":"隆隆岩","77":"小火马","78":"烈焰马","79":"呆呆兽","80":"呆壳兽","81":"小磁怪","82":"三合一磁怪","83":"大葱鸭","84":"嘟嘟","85":"嘟嘟利","86":"小海狮","87":"白海狮","88":"臭泥","89":"臭臭泥","90":"大舌贝","91":"刺甲贝","92":"鬼斯","93":"鬼斯通","94":"耿鬼","95":"大岩蛇","96":"催眠貘","97":"引梦貘人","98":"大钳蟹","99":"巨钳蟹","100":"霹雳电球","101":"顽皮雷弹","102":"蛋蛋","103":"椰蛋树","104":"卡拉卡拉","105":"嘎啦嘎啦","106":"飞腿郎","107":"快拳郎","108":"大舌头","109":"瓦斯弹","110":"双弹瓦斯","111":"独角犀牛","112":"钻角犀兽","113":"吉利蛋","114":"蔓藤怪","115":"袋兽","116":"墨海马","117":"海刺龙","118":"角金鱼","119":"金鱼王","120":"海星星","121":"宝石海星","122":"魔墙人偶","123":"飞天螳螂","124":"迷唇姐","125":"电击兽","126":"鸭嘴火兽","127":"凯罗斯","128":"肯泰罗","129":"鲤鱼王","130":"暴鲤龙","131":"拉普拉斯","132":"百变怪","133":"伊布","134":"水伊布","135":"雷伊布","136":"火伊布","137":"多边兽","138":"菊石兽","139":"多刺菊石兽","140":"化石盔","141":"镰刀盔","142":"化石翼龙","143":"卡比兽","144":"急冻鸟","145":"闪电鸟","146":"火焰鸟","147":"迷你龙","148":"哈克龙","149":"快龙","150":"超梦","151":"梦幻","152":"菊草叶","153":"月桂叶","154":"大竺葵","155":"火球鼠","156":"火岩鼠","157":"火暴兽","158":"小锯鳄","159":"蓝鳄","160":"大力鳄","161":"尾立","162":"大尾立","163":"咕咕","164":"猫头夜鹰","165":"芭瓢虫","166":"安瓢虫","167":"圆丝蛛","168":"阿利多斯","169":"叉字蝠","170":"灯笼鱼","171":"电灯怪","172":"皮丘","173":"皮宝宝","174":"宝宝丁","175":"波克比","176":"波克基古","177":"天然雀","178":"天然鸟","179":"咩利羊","180":"茸茸羊","181":"电龙","182":"美丽花","183":"玛力露","184":"玛力露丽","185":"树才怪","186":"蚊香蛙皇","187":"毽子草","188":"毽子花","189":"毽子棉","190":"长尾怪手","191":"向日种子","192":"向日花怪","193":"蜻蜻蜓","194":"乌波","195":"沼王","196":"太阳伊布","197":"月亮伊布","198":"黑暗鸦","199":"呆呆王","200":"梦妖","201":"未知图腾（A）","202":"果然翁","203":"麒麟奇","204":"榛果球","205":"佛烈托斯","206":"土龙弟弟","207":"天蝎","208":"大钢蛇","209":"布鲁","210":"布鲁皇","211":"千针鱼","212":"巨钳螳螂","213":"壶壶","214":"赫拉克罗斯","215":"狃拉","216":"熊宝宝","217":"圈圈熊","218":"熔岩虫","219":"熔岩蜗牛","220":"小山猪","221":"长毛猪","222":"太阳珊瑚","223":"铁炮鱼","224":"章鱼桶","225":"信使鸟","226":"巨翅飞鱼","227":"盔甲鸟","228":"戴鲁比","229":"黑鲁加","230":"刺龙王","231":"小小象","232":"顿甲","233":"多边兽２型","234":"惊角鹿","235":"图图犬","236":"无畏小子","237":"战舞郎","238":"迷唇娃","239":"电击怪","240":"鸭嘴宝宝","241":"大奶罐","242":"幸福蛋","243":"雷公","244":"炎帝","245":"水君","246":"幼基拉斯","247":"沙基拉斯","248":"班基拉斯","249":"洛奇亚","250":"凤王","251":"时拉比","252":"木守宫","253":"森林蜥蜴","254":"蜥蜴王","255":"火稚鸡","256":"力壮鸡","257":"火焰鸡","258":"水跃鱼","259":"沼跃鱼","260":"巨沼怪","261":"土狼犬","262":"大狼犬","263":"蛇纹熊","264":"直冲熊","265":"刺尾虫","266":"甲壳茧","267":"狩猎凤蝶","268":"盾甲茧","269":"毒粉蛾","270":"莲叶童子","271":"莲帽小童","272":"乐天河童","273":"橡实果","274":"长鼻叶","275":"狡猾天狗","276":"傲骨燕","277":"大王燕","278":"长翅鸥","279":"大嘴鸥","280":"拉鲁拉丝","281":"奇鲁莉安","282":"沙奈朵","283":"溜溜糖球","284":"雨翅蛾","285":"蘑蘑菇","286":"斗笠菇","287":"懒人獭","288":"过动猿","289":"请假王","290":"土居忍士","291":"铁面忍者","292":"脱壳忍者","293":"咕妞妞","294":"吼爆弹","295":"爆音怪","296":"幕下力士","297":"铁掌力士","298":"露力丽","299":"朝北鼻","300":"向尾喵","301":"优雅猫","302":"勾魂眼","303":"大嘴娃","304":"可可多拉","305":"可多拉","306":"波士可多拉","307":"玛沙那","308":"恰雷姆","309":"落雷兽","310":"雷电兽","311":"正电拍拍","312":"负电拍拍","313":"电萤虫","314":"甜甜萤","315":"毒蔷薇","316":"溶食兽","317":"吞食兽","318":"利牙鱼","319":"巨牙鲨","320":"吼吼鲸","321":"吼鲸王","322":"呆火驼","323":"喷火驼","324":"煤炭龟","325":"跳跳猪","326":"噗噗猪","327":"晃晃斑","328":"大颚蚁","329":"超音波幼虫","330":"沙漠蜻蜓","331":"刺球仙人掌","332":"梦歌仙人掌","333":"青绵鸟","334":"七夕青鸟","335":"猫鼬斩","336":"饭匙蛇","337":"月石","338":"太阳岩","339":"泥泥鳅","340":"鲶鱼王","341":"龙虾小兵","342":"铁螯龙虾","343":"天秤偶","344":"念力土偶","345":"触手百合","346":"摇篮百合","347":"太古羽虫","348":"太古盔甲","349":"丑丑鱼","350":"美纳斯","351":"飘浮泡泡","352":"变隐龙","353":"怨影娃娃","354":"诅咒娃娃","355":"夜巡灵","356":"彷徨夜灵","357":"热带龙","358":"风铃铃","359":"阿勃梭鲁","360":"小果然","361":"雪童子","362":"冰鬼护","363":"海豹球","364":"海魔狮","365":"帝牙海狮","366":"珍珠贝","367":"猎斑鱼","368":"樱花鱼","369":"古空棘鱼","370":"爱心鱼","371":"宝贝龙","372":"甲壳龙","373":"暴飞龙","374":"铁哑铃","375":"金属怪","376":"巨金怪","377":"雷吉洛克","378":"雷吉艾斯","379":"雷吉斯奇鲁","380":"拉帝亚斯","381":"拉帝欧斯","382":"盖欧卡","383":"固拉多","384":"烈空坐","385":"基拉祈","386":"代欧奇希斯","387":"草苗龟","388":"树林龟","389":"土台龟","390":"小火焰猴","391":"猛火猴","392":"烈焰猴","393":"波加曼","394":"波皇子","395":"帝王拿波","396":"姆克儿","397":"姆克鸟","398":"姆克鹰","399":"大牙狸","400":"大尾狸","401":"圆法师","402":"音箱蟀","403":"小猫怪","404":"勒克猫","405":"伦琴猫","406":"含羞苞","407":"罗丝雷朵","408":"头盖龙","409":"战槌龙","410":"盾甲龙","411":"护城龙","412":"结草儿","413":"结草贵妇","414":"绅士蛾","415":"三蜜蜂","416":"蜂女王","417":"帕奇利兹","418":"泳圈鼬","419":"浮潜鼬","420":"樱花宝","421":"樱花儿","422":"无壳海兔","423":"海兔兽","424":"双尾怪手","425":"飘飘球","426":"随风球","427":"卷卷耳","428":"长耳兔","429":"梦妖魔","430":"乌鸦头头","431":"魅力喵","432":"东施喵","433":"铃铛响","434":"臭鼬噗","435":"坦克臭鼬","436":"铜镜怪","437":"青铜钟","438":"盆才怪","439":"魔尼尼","440":"小福蛋","441":"聒噪鸟","442":"花岩怪","443":"圆陆鲨","444":"尖牙陆鲨","445":"烈咬陆鲨","446":"小卡比兽","447":"利欧路","448":"路卡利欧","449":"沙河马","450":"河马兽","451":"钳尾蝎","452":"龙王蝎","453":"不良蛙","454":"毒骷蛙","455":"尖牙笼","456":"荧光鱼","457":"霓虹鱼","458":"小球飞鱼","459":"雪笠怪","460":"暴雪王","461":"玛狃拉","462":"自爆磁怪","463":"大舌舔","464":"超甲狂犀","465":"巨蔓藤","466":"电击魔兽","467":"鸭嘴炎兽","468":"波克基斯","469":"远古巨蜓","470":"叶伊布","471":"冰伊布","472":"天蝎王","473":"象牙猪","474":"多边兽乙型","475":"艾路雷朵","476":"大朝北鼻","477":"黑夜魔灵","478":"雪妖女","479":"洛托姆","480":"由克希","481":"艾姆利多","482":"亚克诺姆","483":"帝牙卢卡","484":"帕路奇亚","485":"席多蓝恩","486":"雷吉奇卡斯","487":"骑拉帝纳","488":"克雷色利亚","489":"霏欧纳","490":"玛纳霏","491":"达克莱伊","492":"谢米","493":"阿尔宙斯","494":"比克提尼","495":"藤藤蛇","496":"青藤蛇","497":"君主蛇","498":"暖暖猪","499":"炒炒猪","500":"炎武王","501":"水水獭","502":"双刃丸","503":"大剑鬼","504":"探探鼠","505":"步哨鼠","506":"小约克","507":"哈约克","508":"长毛狗","509":"扒手猫","510":"酷豹","511":"花椰猴","512":"花椰猿","513":"爆香猴","514":"爆香猿","515":"冷水猴","516":"冷水猿","517":"食梦梦","518":"梦梦蚀","519":"豆豆鸽","520":"咕咕鸽","521":"高傲雉鸡","522":"斑斑马","523":"雷电斑马","524":"石丸子","525":"地幔岩","526":"庞岩怪","527":"滚滚蝙蝠","528":"心蝙蝠","529":"螺钉地鼠","530":"龙头地鼠","531":"差不多娃娃","532":"搬运小匠","533":"铁骨土人","534":"修建老匠","535":"圆蝌蚪","536":"蓝蟾蜍","537":"蟾蜍王","538":"投摔鬼","539":"打击鬼","540":"虫宝包","541":"宝包茧","542":"保姆虫","543":"百足蜈蚣","544":"车轮球","545":"蜈蚣王","546":"木棉球","547":"风妖精","548":"百合根娃娃","549":"裙儿小姐","550":"野蛮鲈鱼","551":"黑眼鳄","552":"混混鳄","553":"流氓鳄","554":"火红不倒翁","555":"达摩狒狒","556":"沙铃仙人掌","557":"石居蟹","558":"岩殿居蟹","559":"滑滑小子","560":"头巾混混","561":"象征鸟","562":"哭哭面具","563":"迭失棺","564":"原盖海龟","565":"肋骨海龟","566":"始祖小鸟","567":"始祖大鸟","568":"破破袋","569":"灰尘山","570":"索罗亚","571":"索罗亚克","572":"泡沫栗鼠","573":"奇诺栗鼠","574":"哥德宝宝","575":"哥德小童","576":"哥德小姐","577":"单卵细胞球","578":"双卵细胞球","579":"人造细胞卵","580":"鸭宝宝","581":"舞天鹅","582":"迷你冰","583":"多多冰","584":"双倍多多冰","585":"四季鹿","586":"萌芽鹿","587":"电飞鼠","588":"盖盖虫","589":"骑士蜗牛","590":"哎呀球菇","591":"败露球菇","592":"轻飘飘","593":"胖嘟嘟","594":"保姆曼波","595":"电电虫","596":"电蜘蛛","597":"种子铁球","598":"坚果哑铃","599":"齿轮儿","600":"齿轮组","601":"齿轮怪","602":"麻麻小鱼","603":"麻麻鳗","604":"麻麻鳗鱼王","605":"小灰怪","606":"大宇怪","607":"烛光灵","608":"灯火幽灵","609":"水晶灯火灵","610":"牙牙","611":"斧牙龙","612":"双斧战龙","613":"喷嚏熊","614":"冻原熊","615":"几何雪花","616":"小嘴蜗","617":"敏捷虫","618":"泥巴鱼","619":"功夫鼬","620":"师父鼬","621":"赤面龙","622":"泥偶小人","623":"泥偶巨人","624":"驹刀小兵","625":"劈斩司令","626":"爆炸头水牛","627":"毛头小鹰","628":"勇士雄鹰","629":"秃鹰丫头","630":"秃鹰娜","631":"熔蚁兽","632":"铁蚁","633":"单首龙","634":"双首暴龙","635":"三首恶龙","636":"燃烧虫","637":"火神蛾","638":"勾帕路翁","639":"代拉基翁","640":"毕力吉翁","641":"龙卷云","642":"雷电云","643":"莱希拉姆","644":"捷克罗姆","645":"土地云","646":"酋雷姆","647":"凯路迪欧","648":"美洛耶塔","649":"盖诺赛克特","650":"哈力栗","651":"胖胖哈力","652":"布里卡隆","653":"火狐狸","654":"长尾火狐","655":"妖火红狐","656":"呱呱泡蛙","657":"呱头蛙","658":"甲贺忍蛙","659":"掘掘兔","660":"掘地兔","661":"小箭雀","662":"火箭雀","663":"烈箭鹰","664":"粉蝶虫","665":"粉蝶蛹","666":"彩粉蝶","667":"小狮狮","668":"火炎狮","669":"花蓓蓓","670":"花叶蒂","671":"花洁夫人","672":"坐骑小羊","673":"坐骑山羊","674":"顽皮熊猫","675":"霸道熊猫","676":"多丽米亚","677":"妙喵","678":"超能妙喵","679":"独剑鞘","680":"双剑鞘","681":"坚盾剑怪","682":"粉香香","683":"芳香精","684":"绵绵泡芙","685":"胖甜妮","686":"好啦鱿","687":"乌贼王","688":"龟脚脚","689":"龟足巨铠","690":"垃垃藻","691":"毒藻龙","692":"铁臂枪虾","693":"钢炮臂虾","694":"伞电蜥","695":"光电伞蜥","696":"宝宝暴龙","697":"怪颚龙","698":"冰雪龙","699":"冰雪巨龙","700":"仙子伊布","701":"摔角鹰人","702":"咚咚鼠","703":"小碎钻","704":"黏黏宝","705":"黏美儿","706":"黏美龙","707":"钥圈儿","708":"小木灵","709":"朽木妖","710":"南瓜精","711":"南瓜怪人","712":"冰宝","713":"冰岩怪","714":"嗡蝠","715":"音波龙","716":"哲尔尼亚斯","717":"伊裴尔塔尔","718":"基格尔德","719":"蒂安希","720":"胡帕","721":"波尔凯尼恩","17201":"刺刺耳皮丘","20101":"未知图腾（B）","20102":"未知图腾（C）","20103":"未知图腾（D）","20104":"未知图腾（E）","20105":"未知图腾（F）","20106":"未知图腾（G）","20107":"未知图腾（H）","20108":"未知图腾（I）","20109":"未知图腾（J）","20110":"未知图腾（K）","20111":"未知图腾（L）","20112":"未知图腾（M）","20113":"未知图腾（N）","20114":"未知图腾（O）","20115":"未知图腾（P）","20116":"未知图腾（Q）","20117":"未知图腾（R）","20118":"未知图腾（S）","20119":"未知图腾（T）","20120":"未知图腾（U）","20121":"未知图腾（V）","20122":"未知图腾（W）","20123":"未知图腾（X）","20124":"未知图腾（Y）","20125":"未知图腾（Z）","20126":"未知图腾（!）","20127":"未知图腾（?）","35101":"飘浮泡泡（太阳的样子）","35102":"飘浮泡泡（雨水的样子）","35103":"飘浮泡泡（雪云的样子）","38601":"代欧奇希斯（攻击形态）","38602":"代欧奇希斯（防御形态）","38603":"代欧奇希斯（速度形态）","41201":"结草儿（砂土蓑衣）","41202":"结草儿（垃圾蓑衣）","41301":"结草贵妇（砂土蓑衣）","41302":"结草贵妇（垃圾蓑衣）","42101":"樱花儿（晴天形态）","42201":"无壳海兔（东海）","42301":"海兔兽（东海）","47901":"洛托姆（加热形态）","47902":"洛托姆（清洗形态）","47903":"洛托姆（结冰形态）","47904":"洛托姆（旋转形态）","47905":"洛托姆（切割形态）","48701":"骑拉帝纳（起源形态）","49201":"谢米（天空形态）","49301":"阿尔宙斯（火）","49302":"阿尔宙斯（水）","49303":"阿尔宙斯（草）","49304":"阿尔宙斯（电）","49305":"阿尔宙斯（冰）","49306":"阿尔宙斯（格斗）","49307":"阿尔宙斯（毒）","49308":"阿尔宙斯（地面）","49309":"阿尔宙斯（飞行）","49310":"阿尔宙斯（超能力）","49311":"阿尔宙斯（虫）","49312":"阿尔宙斯（岩石）","49313":"阿尔宙斯（幽灵）","49314":"阿尔宙斯（龙）","49315":"阿尔宙斯（恶）","49316":"阿尔宙斯（钢）","49317":"阿尔宙斯（妖精）","52101":"高傲雉鸡（雌性的样子）","55001":"野蛮鲈鱼（蓝条纹的样子）","55501":"达摩狒狒（达摩模式）","58501":"四季鹿（夏天的样子）","58502":"四季鹿（秋天的样子）","58503":"四季鹿（冬天的样子）","58601":"萌芽鹿（夏天的样子）","58602":"萌芽鹿（秋天的样子）","58603":"萌芽鹿（冬天的样子）","59201":"轻飘飘（雌性的样子）","59301":"胖嘟嘟（雌性的样子）","64101":"龙卷云（灵兽形态）","64201":"雷电云（灵兽形态）","64501":"土地云（灵兽形态）","64601":"暗黑酋雷姆","64602":"焰白酋雷姆","64801":"美洛耶塔（舞步形态）","64901":"盖诺赛克特（水流卡带）","64902":"盖诺赛克特（闪电卡带）","64903":"盖诺赛克特（火焰卡带）","64904":"盖诺赛克特（冰冻卡带）","66601":"彩粉蝶（群岛花纹）","66602":"彩粉蝶（大陆花纹）","66603":"彩粉蝶（高雅花纹）","66604":"彩粉蝶（幻彩花纹）","66605":"彩粉蝶（庭园花纹）","66606":"彩粉蝶（荒野花纹）","66607":"彩粉蝶（冰雪花纹）","66608":"彩粉蝶（热带雨林花纹）","66609":"彩粉蝶（大海花纹）","66610":"彩粉蝶（摩登花纹）","66611":"彩粉蝶（骤雨花纹）","66612":"彩粉蝶（大洋花纹）","66613":"彩粉蝶（球球花纹）","66614":"彩粉蝶（雪国花纹）","66615":"彩粉蝶（大河花纹）","66616":"彩粉蝶（沙尘花纹）","66617":"彩粉蝶（热带草原花纹）","66618":"彩粉蝶（太阳花纹）","66619":"彩粉蝶（雪原花纹）","66801":"火炎狮（雌性的样子）","66901":"花蓓蓓（黄花）","66902":"花蓓蓓（橙花）","66903":"花蓓蓓（蓝花）","66904":"花蓓蓓（白花）","67001":"花叶蒂（黄花）","67002":"花叶蒂（橙花）","67003":"花叶蒂（蓝花）","67004":"花叶蒂（白花）","67101":"花洁夫人（黄花）","67102":"花洁夫人（橙花）","67103":"花洁夫人（蓝花）","67104":"花洁夫人（白花）","67601":"多丽米亚（心形造型）","67602":"多丽米亚（星形造型）","67603":"多丽米亚（菱形造型）","67604":"多丽米亚（淑女造型）","67605":"多丽米亚（贵妇造型）","67606":"多丽米亚（绅士造型）","67607":"多丽米亚（女王造型）","67608":"多丽米亚（歌舞伎造型）","67609":"多丽米亚（国王造型）","67801":"超能妙喵（雌性的样子）","68101":"坚盾剑怪（刀剑形态）","70031":"超级妙蛙花","70061":"超级喷火龙 X","70062":"超级喷火龙 Y","70091":"超级水箭龟","70151":"超级大针蜂","70181":"超级大比鸟","70651":"超级胡地","70801":"超级呆壳兽","70941":"超级耿鬼","71001":"南瓜精（小尺寸）","71002":"南瓜精（大尺寸）","71003":"南瓜精（特大尺寸）","71101":"南瓜怪人（小尺寸）","71102":"南瓜怪人（大尺寸）","71103":"南瓜怪人（特大尺寸）","71151":"超级袋兽","71271":"超级凯罗斯","71301":"超级暴鲤龙","71421":"超级化石翼龙","71501":"超级超梦 X","71502":"超级超梦 Y","71811":"超级电龙","72001":"胡帕（解放胡帕）","72081":"超级大钢蛇","72121":"超级巨钳螳螂","72141":"超级赫拉克罗斯","72291":"超级黑鲁加","72481":"超级班基拉斯","72541":"超级蜥蜴王","72571":"超级火焰鸡","72601":"超级巨沼怪","72821":"超级沙奈朵","73021":"超级勾魂眼","73031":"超级大嘴娃","73061":"超级波士可多拉","73081":"超级恰雷姆","73101":"超级雷电兽","73191":"超级巨牙鲨","73231":"超级喷火驼","73341":"超级七夕青鸟","73541":"超级诅咒娃娃","73591":"超级阿勃梭鲁","73621":"超级冰鬼护","73731":"超级暴飞龙","73761":"超级巨金怪","73801":"超级拉帝亚斯","73811":"超级拉帝欧斯","73821":"原始盖欧卡","73831":"原始固拉多","73841":"超级烈空坐","74281":"超级长耳兔","74451":"超级烈咬陆鲨","74481":"超级路卡利欧","74601":"超级暴雪王","74751":"超级艾路雷朵","75311":"超级差不多娃娃","77191":"超级蒂安希","90025":"皮卡丘（特别个体）","90225":"插画家皮卡丘"};
+// Local projections for the five paylines in PokeCatch 0.6.354.
+// Export relative winning turns and awards only. No reel stops or random inputs.
+const PC_SLOT_MULT=[1,5,10,50,100,250], PC_SLOT_UNITS=40000, PC_SLOT_BET=2500;
+function readSlots(s,roll){
+  if(typeof roll!=='function'||!s)return null;
+  const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  const cash=n=>Number.isSafeInteger(n)&&n>=0?n:null;
+  const c=s.casino,n=c?.n,sq=n?.sq;
+  if([c,n,sq].some(x=>x!=null&&!record(x)))return null;
+  // The three twenty-stop strips. 0=7, 1=BAR, 2=Pika, 3=Magnet,
+  // 4=Psyduck, 5=Shellder, 6=berry. All five lines pay independently.
+  const strips=['06452136450236541236','14056325416302546325','50463215463425163425'];
+  const pays=[220,66,15,12,10,8,6];
+  const tri=(a,b,c)=>a!==b?0:b===c?pays[a]:a==='6'?2:a==='5'?1:0;
+  const [x,y,z]=strips.map(q=>q+q.slice(0,2));
+  const rows=[];
+  for(const m of PC_SLOT_MULT){
+    const key=m+'x3', start=sq&&Object.hasOwn(sq,key)?cash(sq[key]):0;
+    if(start==null||start>Number.MAX_SAFE_INTEGER-PC_SLOT_UNITS)return null;
+    const wins=[];
+    for(let j=0;j<PC_SLOT_UNITS/m;j++){
+      const pos=key+':'+(start+j);
+      const a=Math.min(19,Math.floor(roll('slot',pos,0)*20));
+      const b=Math.min(19,Math.floor(roll('slot',pos,1)*20));
+      const d=Math.min(19,Math.floor(roll('slot',pos,2)*20));
+      const pay=tri(x[a],y[b],z[d])+tri(x[a+1],y[b+1],z[d+1])+tri(x[a+2],y[b+2],z[d+2])
+        +tri(x[a],y[b+1],z[d+2])+tri(x[a+2],y[b+1],z[d]);
+      if(pay)wins.push(j+1,pay*m);
+    }
+    rows.push({m,start,wins});
+  }
+  const p=c?.sess?.pachi;
+  return {v:1,rows,visible:cash(c?.sess?.slots?.spins??0),coins:cash(s.items?.coin??0),spins:cash(n?.spins??0),spent:cash(n?.spent??0),won:cash(n?.won??0),
+    balls:cash(p?.balls??0),blue:cash(p?.items?.['rare-candy']??0),refund:cash(p?.money??0)};
+}
+
+const PC_LABELS={"1":"妙蛙种子","2":"妙蛙草","3":"妙蛙花","4":"小火龙","5":"火恐龙","6":"喷火龙","7":"杰尼龟","8":"卡咪龟","9":"水箭龟","10":"绿毛虫","11":"铁甲蛹","12":"巴大蝶","13":"独角虫","14":"铁壳蛹","15":"大针蜂","16":"波波","17":"比比鸟","18":"大比鸟","19":"小拉达","20":"拉达","21":"烈雀","22":"大嘴雀","23":"阿柏蛇","24":"阿柏怪","25":"皮卡丘","26":"雷丘","27":"穿山鼠","28":"穿山王","29":"尼多兰","30":"尼多娜","31":"尼多后","32":"尼多朗","33":"尼多力诺","34":"尼多王","35":"皮皮","36":"皮可西","37":"六尾","38":"九尾","39":"胖丁","40":"胖可丁","41":"超音蝠","42":"大嘴蝠","43":"走路草","44":"臭臭花","45":"霸王花","46":"派拉斯","47":"派拉斯特","48":"毛球","49":"摩鲁蛾","50":"地鼠","51":"三地鼠","52":"喵喵","53":"猫老大","54":"可达鸭","55":"哥达鸭","56":"猴怪","57":"火暴猴","58":"卡蒂狗","59":"风速狗","60":"蚊香蝌蚪","61":"蚊香君","62":"蚊香泳士","63":"凯西","64":"勇基拉","65":"胡地","66":"腕力","67":"豪力","68":"怪力","69":"喇叭芽","70":"口呆花","71":"大食花","72":"玛瑙水母","73":"毒刺水母","74":"小拳石","75":"隆隆石","76":"隆隆岩","77":"小火马","78":"烈焰马","79":"呆呆兽","80":"呆壳兽","81":"小磁怪","82":"三合一磁怪","83":"大葱鸭","84":"嘟嘟","85":"嘟嘟利","86":"小海狮","87":"白海狮","88":"臭泥","89":"臭臭泥","90":"大舌贝","91":"刺甲贝","92":"鬼斯","93":"鬼斯通","94":"耿鬼","95":"大岩蛇","96":"催眠貘","97":"引梦貘人","98":"大钳蟹","99":"巨钳蟹","100":"霹雳电球","101":"顽皮雷弹","102":"蛋蛋","103":"椰蛋树","104":"卡拉卡拉","105":"嘎啦嘎啦","106":"飞腿郎","107":"快拳郎","108":"大舌头","109":"瓦斯弹","110":"双弹瓦斯","111":"独角犀牛","112":"钻角犀兽","113":"吉利蛋","114":"蔓藤怪","115":"袋兽","116":"墨海马","117":"海刺龙","118":"角金鱼","119":"金鱼王","120":"海星星","121":"宝石海星","122":"魔墙人偶","123":"飞天螳螂","124":"迷唇姐","125":"电击兽","126":"鸭嘴火兽","127":"凯罗斯","128":"肯泰罗","129":"鲤鱼王","130":"暴鲤龙","131":"拉普拉斯","132":"百变怪","133":"伊布","134":"水伊布","135":"雷伊布","136":"火伊布","137":"多边兽","138":"菊石兽","139":"多刺菊石兽","140":"化石盔","141":"镰刀盔","142":"化石翼龙","143":"卡比兽","144":"急冻鸟","145":"闪电鸟","146":"火焰鸟","147":"迷你龙","148":"哈克龙","149":"快龙","150":"超梦","151":"梦幻","152":"菊草叶","153":"月桂叶","154":"大竺葵","155":"火球鼠","156":"火岩鼠","157":"火暴兽","158":"小锯鳄","159":"蓝鳄","160":"大力鳄","161":"尾立","162":"大尾立","163":"咕咕","164":"猫头夜鹰","165":"芭瓢虫","166":"安瓢虫","167":"圆丝蛛","168":"阿利多斯","169":"叉字蝠","170":"灯笼鱼","171":"电灯怪","172":"皮丘","173":"皮宝宝","174":"宝宝丁","175":"波克比","176":"波克基古","177":"天然雀","178":"天然鸟","179":"咩利羊","180":"茸茸羊","181":"电龙","182":"美丽花","183":"玛力露","184":"玛力露丽","185":"树才怪","186":"蚊香蛙皇","187":"毽子草","188":"毽子花","189":"毽子棉","190":"长尾怪手","191":"向日种子","192":"向日花怪","193":"蜻蜻蜓","194":"乌波","195":"沼王","196":"太阳伊布","197":"月亮伊布","198":"黑暗鸦","199":"呆呆王","200":"梦妖","201":"未知图腾（A）","202":"果然翁","203":"麒麟奇","204":"榛果球","205":"佛烈托斯","206":"土龙弟弟","207":"天蝎","208":"大钢蛇","209":"布鲁","210":"布鲁皇","211":"千针鱼","212":"巨钳螳螂","213":"壶壶","214":"赫拉克罗斯","215":"狃拉","216":"熊宝宝","217":"圈圈熊","218":"熔岩虫","219":"熔岩蜗牛","220":"小山猪","221":"长毛猪","222":"太阳珊瑚","223":"铁炮鱼","224":"章鱼桶","225":"信使鸟","226":"巨翅飞鱼","227":"盔甲鸟","228":"戴鲁比","229":"黑鲁加","230":"刺龙王","231":"小小象","232":"顿甲","233":"多边兽２型","234":"惊角鹿","235":"图图犬","236":"无畏小子","237":"战舞郎","238":"迷唇娃","239":"电击怪","240":"鸭嘴宝宝","241":"大奶罐","242":"幸福蛋","243":"雷公","244":"炎帝","245":"水君","246":"幼基拉斯","247":"沙基拉斯","248":"班基拉斯","249":"洛奇亚","250":"凤王","251":"时拉比","252":"木守宫","253":"森林蜥蜴","254":"蜥蜴王","255":"火稚鸡","256":"力壮鸡","257":"火焰鸡","258":"水跃鱼","259":"沼跃鱼","260":"巨沼怪","261":"土狼犬","262":"大狼犬","263":"蛇纹熊","264":"直冲熊","265":"刺尾虫","266":"甲壳茧","267":"狩猎凤蝶","268":"盾甲茧","269":"毒粉蛾","270":"莲叶童子","271":"莲帽小童","272":"乐天河童","273":"橡实果","274":"长鼻叶","275":"狡猾天狗","276":"傲骨燕","277":"大王燕","278":"长翅鸥","279":"大嘴鸥","280":"拉鲁拉丝","281":"奇鲁莉安","282":"沙奈朵","283":"溜溜糖球","284":"雨翅蛾","285":"蘑蘑菇","286":"斗笠菇","287":"懒人獭","288":"过动猿","289":"请假王","290":"土居忍士","291":"铁面忍者","292":"脱壳忍者","293":"咕妞妞","294":"吼爆弹","295":"爆音怪","296":"幕下力士","297":"铁掌力士","298":"露力丽","299":"朝北鼻","300":"向尾喵","301":"优雅猫","302":"勾魂眼","303":"大嘴娃","304":"可可多拉","305":"可多拉","306":"波士可多拉","307":"玛沙那","308":"恰雷姆","309":"落雷兽","310":"雷电兽","311":"正电拍拍","312":"负电拍拍","313":"电萤虫","314":"甜甜萤","315":"毒蔷薇","316":"溶食兽","317":"吞食兽","318":"利牙鱼","319":"巨牙鲨","320":"吼吼鲸","321":"吼鲸王","322":"呆火驼","323":"喷火驼","324":"煤炭龟","325":"跳跳猪","326":"噗噗猪","327":"晃晃斑","328":"大颚蚁","329":"超音波幼虫","330":"沙漠蜻蜓","331":"刺球仙人掌","332":"梦歌仙人掌","333":"青绵鸟","334":"七夕青鸟","335":"猫鼬斩","336":"饭匙蛇","337":"月石","338":"太阳岩","339":"泥泥鳅","340":"鲶鱼王","341":"龙虾小兵","342":"铁螯龙虾","343":"天秤偶","344":"念力土偶","345":"触手百合","346":"摇篮百合","347":"太古羽虫","348":"太古盔甲","349":"丑丑鱼","350":"美纳斯","351":"飘浮泡泡","352":"变隐龙","353":"怨影娃娃","354":"诅咒娃娃","355":"夜巡灵","356":"彷徨夜灵","357":"热带龙","358":"风铃铃","359":"阿勃梭鲁","360":"小果然","361":"雪童子","362":"冰鬼护","363":"海豹球","364":"海魔狮","365":"帝牙海狮","366":"珍珠贝","367":"猎斑鱼","368":"樱花鱼","369":"古空棘鱼","370":"爱心鱼","371":"宝贝龙","372":"甲壳龙","373":"暴飞龙","374":"铁哑铃","375":"金属怪","376":"巨金怪","377":"雷吉洛克","378":"雷吉艾斯","379":"雷吉斯奇鲁","380":"拉帝亚斯","381":"拉帝欧斯","382":"盖欧卡","383":"固拉多","384":"烈空坐","385":"基拉祈","386":"代欧奇希斯","387":"草苗龟","388":"树林龟","389":"土台龟","390":"小火焰猴","391":"猛火猴","392":"烈焰猴","393":"波加曼","394":"波皇子","395":"帝王拿波","396":"姆克儿","397":"姆克鸟","398":"姆克鹰","399":"大牙狸","400":"大尾狸","401":"圆法师","402":"音箱蟀","403":"小猫怪","404":"勒克猫","405":"伦琴猫","406":"含羞苞","407":"罗丝雷朵","408":"头盖龙","409":"战槌龙","410":"盾甲龙","411":"护城龙","412":"结草儿","413":"结草贵妇","414":"绅士蛾","415":"三蜜蜂","416":"蜂女王","417":"帕奇利兹","418":"泳圈鼬","419":"浮潜鼬","420":"樱花宝","421":"樱花儿","422":"无壳海兔","423":"海兔兽","424":"双尾怪手","425":"飘飘球","426":"随风球","427":"卷卷耳","428":"长耳兔","429":"梦妖魔","430":"乌鸦头头","431":"魅力喵","432":"东施喵","433":"铃铛响","434":"臭鼬噗","435":"坦克臭鼬","436":"铜镜怪","437":"青铜钟","438":"盆才怪","439":"魔尼尼","440":"小福蛋","441":"聒噪鸟","442":"花岩怪","443":"圆陆鲨","444":"尖牙陆鲨","445":"烈咬陆鲨","446":"小卡比兽","447":"利欧路","448":"路卡利欧","449":"沙河马","450":"河马兽","451":"钳尾蝎","452":"龙王蝎","453":"不良蛙","454":"毒骷蛙","455":"尖牙笼","456":"荧光鱼","457":"霓虹鱼","458":"小球飞鱼","459":"雪笠怪","460":"暴雪王","461":"玛狃拉","462":"自爆磁怪","463":"大舌舔","464":"超甲狂犀","465":"巨蔓藤","466":"电击魔兽","467":"鸭嘴炎兽","468":"波克基斯","469":"远古巨蜓","470":"叶伊布","471":"冰伊布","472":"天蝎王","473":"象牙猪","474":"多边兽乙型","475":"艾路雷朵","476":"大朝北鼻","477":"黑夜魔灵","478":"雪妖女","479":"洛托姆","480":"由克希","481":"艾姆利多","482":"亚克诺姆","483":"帝牙卢卡","484":"帕路奇亚","485":"席多蓝恩","486":"雷吉奇卡斯","487":"骑拉帝纳","488":"克雷色利亚","489":"霏欧纳","490":"玛纳霏","491":"达克莱伊","492":"谢米","493":"阿尔宙斯","494":"比克提尼","495":"藤藤蛇","496":"青藤蛇","497":"君主蛇","498":"暖暖猪","499":"炒炒猪","500":"炎武王","501":"水水獭","502":"双刃丸","503":"大剑鬼","504":"探探鼠","505":"步哨鼠","506":"小约克","507":"哈约克","508":"长毛狗","509":"扒手猫","510":"酷豹","511":"花椰猴","512":"花椰猿","513":"爆香猴","514":"爆香猿","515":"冷水猴","516":"冷水猿","517":"食梦梦","518":"梦梦蚀","519":"豆豆鸽","520":"咕咕鸽","521":"高傲雉鸡","522":"斑斑马","523":"雷电斑马","524":"石丸子","525":"地幔岩","526":"庞岩怪","527":"滚滚蝙蝠","528":"心蝙蝠","529":"螺钉地鼠","530":"龙头地鼠","531":"差不多娃娃","532":"搬运小匠","533":"铁骨土人","534":"修建老匠","535":"圆蝌蚪","536":"蓝蟾蜍","537":"蟾蜍王","538":"投摔鬼","539":"打击鬼","540":"虫宝包","541":"宝包茧","542":"保姆虫","543":"百足蜈蚣","544":"车轮球","545":"蜈蚣王","546":"木棉球","547":"风妖精","548":"百合根娃娃","549":"裙儿小姐","550":"野蛮鲈鱼","551":"黑眼鳄","552":"混混鳄","553":"流氓鳄","554":"火红不倒翁","555":"达摩狒狒","556":"沙铃仙人掌","557":"石居蟹","558":"岩殿居蟹","559":"滑滑小子","560":"头巾混混","561":"象征鸟","562":"哭哭面具","563":"迭失棺","564":"原盖海龟","565":"肋骨海龟","566":"始祖小鸟","567":"始祖大鸟","568":"破破袋","569":"灰尘山","570":"索罗亚","571":"索罗亚克","572":"泡沫栗鼠","573":"奇诺栗鼠","574":"哥德宝宝","575":"哥德小童","576":"哥德小姐","577":"单卵细胞球","578":"双卵细胞球","579":"人造细胞卵","580":"鸭宝宝","581":"舞天鹅","582":"迷你冰","583":"多多冰","584":"双倍多多冰","585":"四季鹿","586":"萌芽鹿","587":"电飞鼠","588":"盖盖虫","589":"骑士蜗牛","590":"哎呀球菇","591":"败露球菇","592":"轻飘飘","593":"胖嘟嘟","594":"保姆曼波","595":"电电虫","596":"电蜘蛛","597":"种子铁球","598":"坚果哑铃","599":"齿轮儿","600":"齿轮组","601":"齿轮怪","602":"麻麻小鱼","603":"麻麻鳗","604":"麻麻鳗鱼王","605":"小灰怪","606":"大宇怪","607":"烛光灵","608":"灯火幽灵","609":"水晶灯火灵","610":"牙牙","611":"斧牙龙","612":"双斧战龙","613":"喷嚏熊","614":"冻原熊","615":"几何雪花","616":"小嘴蜗","617":"敏捷虫","618":"泥巴鱼","619":"功夫鼬","620":"师父鼬","621":"赤面龙","622":"泥偶小人","623":"泥偶巨人","624":"驹刀小兵","625":"劈斩司令","626":"爆炸头水牛","627":"毛头小鹰","628":"勇士雄鹰","629":"秃鹰丫头","630":"秃鹰娜","631":"熔蚁兽","632":"铁蚁","633":"单首龙","634":"双首暴龙","635":"三首恶龙","636":"燃烧虫","637":"火神蛾","638":"勾帕路翁","639":"代拉基翁","640":"毕力吉翁","641":"龙卷云","642":"雷电云","643":"莱希拉姆","644":"捷克罗姆","645":"土地云","646":"酋雷姆","647":"凯路迪欧","648":"美洛耶塔","649":"盖诺赛克特","650":"哈力栗","651":"胖胖哈力","652":"布里卡隆","653":"火狐狸","654":"长尾火狐","655":"妖火红狐","656":"呱呱泡蛙","657":"呱头蛙","658":"甲贺忍蛙","659":"掘掘兔","660":"掘地兔","661":"小箭雀","662":"火箭雀","663":"烈箭鹰","664":"粉蝶虫","665":"粉蝶蛹","666":"彩粉蝶","667":"小狮狮","668":"火炎狮","669":"花蓓蓓","670":"花叶蒂","671":"花洁夫人","672":"坐骑小羊","673":"坐骑山羊","674":"顽皮熊猫","675":"霸道熊猫","676":"多丽米亚","677":"妙喵","678":"超能妙喵","679":"独剑鞘","680":"双剑鞘","681":"坚盾剑怪","682":"粉香香","683":"芳香精","684":"绵绵泡芙","685":"胖甜妮","686":"好啦鱿","687":"乌贼王","688":"龟脚脚","689":"龟足巨铠","690":"垃垃藻","691":"毒藻龙","692":"铁臂枪虾","693":"钢炮臂虾","694":"伞电蜥","695":"光电伞蜥","696":"宝宝暴龙","697":"怪颚龙","698":"冰雪龙","699":"冰雪巨龙","700":"仙子伊布","701":"摔角鹰人","702":"咚咚鼠","703":"小碎钻","704":"黏黏宝","705":"黏美儿","706":"黏美龙","707":"钥圈儿","708":"小木灵","709":"朽木妖","710":"南瓜精","711":"南瓜怪人","712":"冰宝","713":"冰岩怪","714":"嗡蝠","715":"音波龙","716":"哲尔尼亚斯","717":"伊裴尔塔尔","718":"基格尔德","719":"蒂安希","720":"胡帕","721":"波尔凯尼恩","17201":"刺刺耳皮丘","20101":"未知图腾（B）","20102":"未知图腾（C）","20103":"未知图腾（D）","20104":"未知图腾（E）","20105":"未知图腾（F）","20106":"未知图腾（G）","20107":"未知图腾（H）","20108":"未知图腾（I）","20109":"未知图腾（J）","20110":"未知图腾（K）","20111":"未知图腾（L）","20112":"未知图腾（M）","20113":"未知图腾（N）","20114":"未知图腾（O）","20115":"未知图腾（P）","20116":"未知图腾（Q）","20117":"未知图腾（R）","20118":"未知图腾（S）","20119":"未知图腾（T）","20120":"未知图腾（U）","20121":"未知图腾（V）","20122":"未知图腾（W）","20123":"未知图腾（X）","20124":"未知图腾（Y）","20125":"未知图腾（Z）","20126":"未知图腾（!）","20127":"未知图腾（?）","35101":"飘浮泡泡（太阳的样子）","35102":"飘浮泡泡（雨水的样子）","35103":"飘浮泡泡（雪云的样子）","38601":"代欧奇希斯（攻击形态）","38602":"代欧奇希斯（防御形态）","38603":"代欧奇希斯（速度形态）","41201":"结草儿（砂土蓑衣）","41202":"结草儿（垃圾蓑衣）","41301":"结草贵妇（砂土蓑衣）","41302":"结草贵妇（垃圾蓑衣）","42101":"樱花儿（晴天形态）","42201":"无壳海兔（东海）","42301":"海兔兽（东海）","47901":"洛托姆（加热形态）","47902":"洛托姆（清洗形态）","47903":"洛托姆（结冰形态）","47904":"洛托姆（旋转形态）","47905":"洛托姆（切割形态）","48701":"骑拉帝纳（起源形态）","49201":"谢米（天空形态）","49301":"阿尔宙斯（火）","49302":"阿尔宙斯（水）","49303":"阿尔宙斯（草）","49304":"阿尔宙斯（电）","49305":"阿尔宙斯（冰）","49306":"阿尔宙斯（格斗）","49307":"阿尔宙斯（毒）","49308":"阿尔宙斯（地面）","49309":"阿尔宙斯（飞行）","49310":"阿尔宙斯（超能力）","49311":"阿尔宙斯（虫）","49312":"阿尔宙斯（岩石）","49313":"阿尔宙斯（幽灵）","49314":"阿尔宙斯（龙）","49315":"阿尔宙斯（恶）","49316":"阿尔宙斯（钢）","49317":"阿尔宙斯（妖精）","52101":"高傲雉鸡（雌性的样子）","55001":"野蛮鲈鱼（蓝条纹的样子）","55501":"达摩狒狒（达摩模式）","58501":"四季鹿（夏天的样子）","58502":"四季鹿（秋天的样子）","58503":"四季鹿（冬天的样子）","58601":"萌芽鹿（夏天的样子）","58602":"萌芽鹿（秋天的样子）","58603":"萌芽鹿（冬天的样子）","59201":"轻飘飘（雌性的样子）","59301":"胖嘟嘟（雌性的样子）","64101":"龙卷云（灵兽形态）","64201":"雷电云（灵兽形态）","64501":"土地云（灵兽形态）","64601":"暗黑酋雷姆","64602":"焰白酋雷姆","64801":"美洛耶塔（舞步形态）","64901":"盖诺赛克特（水流卡带）","64902":"盖诺赛克特（闪电卡带）","64903":"盖诺赛克特（火焰卡带）","64904":"盖诺赛克特（冰冻卡带）","66601":"彩粉蝶（群岛花纹）","66602":"彩粉蝶（大陆花纹）","66603":"彩粉蝶（高雅花纹）","66604":"彩粉蝶（幻彩花纹）","66605":"彩粉蝶（庭园花纹）","66606":"彩粉蝶（荒野花纹）","66607":"彩粉蝶（冰雪花纹）","66608":"彩粉蝶（热带雨林花纹）","66609":"彩粉蝶（大海花纹）","66610":"彩粉蝶（摩登花纹）","66611":"彩粉蝶（骤雨花纹）","66612":"彩粉蝶（大洋花纹）","66613":"彩粉蝶（球球花纹）","66614":"彩粉蝶（雪国花纹）","66615":"彩粉蝶（大河花纹）","66616":"彩粉蝶（沙尘花纹）","66617":"彩粉蝶（热带草原花纹）","66618":"彩粉蝶（太阳花纹）","66619":"彩粉蝶（雪原花纹）","66801":"火炎狮（雌性的样子）","66901":"花蓓蓓（黄花）","66902":"花蓓蓓（橙花）","66903":"花蓓蓓（蓝花）","66904":"花蓓蓓（白花）","67001":"花叶蒂（黄花）","67002":"花叶蒂（橙花）","67003":"花叶蒂（蓝花）","67004":"花叶蒂（白花）","67101":"花洁夫人（黄花）","67102":"花洁夫人（橙花）","67103":"花洁夫人（蓝花）","67104":"花洁夫人（白花）","67601":"多丽米亚（心形造型）","67602":"多丽米亚（星形造型）","67603":"多丽米亚（菱形造型）","67604":"多丽米亚（淑女造型）","67605":"多丽米亚（贵妇造型）","67606":"多丽米亚（绅士造型）","67607":"多丽米亚（女王造型）","67608":"多丽米亚（歌舞伎造型）","67609":"多丽米亚（国王造型）","67801":"超能妙喵（雌性的样子）","68101":"坚盾剑怪（刀剑形态）","70031":"超级妙蛙花","70061":"超级喷火龙 X","70062":"超级喷火龙 Y","70091":"超级水箭龟","70151":"超级大针蜂","70181":"超级大比鸟","70651":"超级胡地","70801":"超级呆壳兽","70941":"超级耿鬼","71001":"南瓜精（小尺寸）","71002":"南瓜精（大尺寸）","71003":"南瓜精（特大尺寸）","71101":"南瓜怪人（小尺寸）","71102":"南瓜怪人（大尺寸）","71103":"南瓜怪人（特大尺寸）","71151":"超级袋兽","71271":"超级凯罗斯","71301":"超级暴鲤龙","71421":"超级化石翼龙","71501":"超级超梦 X","71502":"超级超梦 Y","71811":"超级电龙","72001":"胡帕（解放胡帕）","72081":"超级大钢蛇","72121":"超级巨钳螳螂","72141":"超级赫拉克罗斯","72291":"超级黑鲁加","72481":"超级班基拉斯","72541":"超级蜥蜴王","72571":"超级火焰鸡","72601":"超级巨沼怪","72821":"超级沙奈朵","73021":"超级勾魂眼","73031":"超级大嘴娃","73061":"超级波士可多拉","73081":"超级恰雷姆","73101":"超级雷电兽","73191":"超级巨牙鲨","73231":"超级喷火驼","73341":"超级七夕青鸟","73541":"超级诅咒娃娃","73591":"超级阿勃梭鲁","73621":"超级冰鬼护","73731":"超级暴飞龙","73761":"超级巨金怪","73801":"超级拉帝亚斯","73811":"超级拉帝欧斯","73821":"原始盖欧卡","73831":"原始固拉多","73841":"超级烈空坐","74281":"超级长耳兔","74451":"超级烈咬陆鲨","74481":"超级路卡利欧","74601":"超级暴雪王","74751":"超级艾路雷朵","75311":"超级差不多娃娃","77191":"超级蒂安希","90025":"皮卡丘（特别个体）","90125":"圣诞皮卡丘","90225":"插画家皮卡丘"};
 // Project the game's public expedition records and the visible loan picker.
 // Local identifiers are only used for joins and never copied to the output.
-function readMines(s,time,roster,doc){
+function readMines(s,time,roster,doc,rosterIndex){
   const u=s.under, list=x=>Array.isArray(x)?x:[], num=x=>Number.isSafeInteger(x)&&x>=0?x:null;
   if(!u||typeof u!=='object')return null;
-  const theme=x=>['flooded','volcanic','crystal','dark','ancient','galleries'].includes(x)?x:null;
+  const themes=['flooded','volcanic','crystal','dark','ancient','galleries',
+    'lush','industrial','frozen','ossuary','hideout','meteor'];
+  const theme=x=>themes.includes(x)?x:null;
+  // The current record and the depth that unlocks starting floors can differ.
+  const depths=[u.top,u.best??u.record].map(num).filter(n=>n!=null&&n<=1000);
+  const deepest=depths.length?Math.max(...depths):null;
+  const unlocked=num(s.adv?.unlocked),badges=s.adv?.badges;
+  let progressDex=unlocked!=null||Array.isArray(badges)?151:null;
+  for(const [key,end] of Object.entries({kanto:151,johto:251,hoenn:386,sinnoh:493,unova:649,kalos:721})){
+    const [chapter,badge]=PC_ELITE_LEAGUES[key];
+    if(unlocked>chapter||list(badges).includes(badge))progressDex=end;
+  }
+  // v0.6.35 stores up to four teams per theme. Drop timestamps and all raw identifiers.
+  const records={};
+  for(const key of themes){
+    const log=u.log?.[key],runs=num(log?.n);
+    if(!runs)continue;
+    for(const entry of list(log.t).slice(0,4)){
+      if(!Array.isArray(entry))continue;
+      const [best,from,,members]=entry;
+      if(!num(best)||best>1000||![1,25,50,75,100,150].includes(from)||best<=(records[key]?.best||0))continue;
+      if(!Array.isArray(members)||members.length!==3||
+        !members.every(m=>Array.isArray(m)&&num(m[1])&&m[1]<=999999&&[0,1].includes(m[2])))continue;
+      const team=members.map(([uid,id,shiny])=>[id,shiny,+String(uid).startsWith('f:')]);
+      records[key]={runs,best,from,team};
+    }
+  }
   const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
   const day=fmt.format(time);
   let lo=time,hi=time+26*3600000;
@@ -344,37 +406,52 @@ function readMines(s,time,roster,doc){
     ...Object.keys(u.next||{}).filter(k=>/^[0-3]$/.test(k)).map(k=>+k+1)));
   // One base bay, then three optional bays. Only the first two increase the daily cap.
   const limit=8+Math.min(2,bays-1),remaining=sent==null?null:Math.max(0,limit-sent);
-  const active=new Set(),spent=new Set(),used=[],slots=[],seen=new Set();
+  const active=new Set(),spent=new Set(),used=[],usedIndices=[],slots=[];
   const identity=r=>Array.isArray(r)?{uid:r[0],id:r[1],level:r[2],...r[7]}:r;
   const row=o=>[o.id,num(o.level),num(o.rank)??0,+(o.shiny===true||o.shiny===1)];
   const pool=[...roster,...list(s.pension?.mons).map(x=>x?.mon),...list(s.link?.stash?.mons)];
-  const byUid=new Map(pool.map(identity).filter(x=>x&&x.uid!=null).map(x=>[x.uid,x]));
+  const byUid=new Map(pool.map(identity).filter(x=>x&&x.uid!=null).map(x=>[String(x.uid),x]));
   if(!reset)for(const [uid,flag] of Object.entries(u.used||{}))if(flag)spent.add(uid);
   for(let i=0;i<bays;i++){
     const job=jobs.find((x,j)=>(num(x.bay)??j)===i),next=theme(u.next?.[i]);
-    const end=num(job?.end),team=[];
+    const recalled=num(job?.recalled),end=recalled??num(job?.end),team=[];
     if(job){
-      for(const id of list(job.team))active.add(id);
-      for(const raw of (list(job.mons).length?job.mons:list(job.team).map(uid=>byUid.get(uid))).slice(0,3)){
+      for(const id of list(job.team))active.add(String(id));
+      for(const raw of (list(job.mons).length?job.mons:list(job.team).map(uid=>byUid.get(String(uid)))).slice(0,3)){
         const o=identity(raw);if(!num(o?.id))continue;
-        if(o.uid!=null){active.add(o.uid);byUid.set(o.uid,o);}
+        if(o.uid!=null){
+          const uid=String(o.uid);
+          active.add(uid);
+          if(!byUid.has(uid))byUid.set(uid,o);
+        }
         team.push(row(o));
       }
     }
     slots.push({index:i+1,theme:job?theme(job.theme):next,next:job?next:null,
       status:!job?'idle':end!=null&&end<=time?'ready':'active',end,team});
   }
-  for(const o of byUid.values()){
-    if(o.lent||String(o.uid).startsWith('f:')||!num(o.id)||seen.has(o.uid))continue;
-    if(spent.has(String(o.uid))||active.has(o.uid)){used.push(row(o));seen.add(o.uid);}
+  for(const [uid,o] of byUid){
+    if(o.lent||uid.startsWith('f:')||!num(o.id)||!spent.has(uid)&&!active.has(uid))continue;
+    used.push(row(o));
+    if(rosterIndex?.has(uid))usedIndices.push(rosterIndex.get(uid));
   }
-  const result={remaining,limit,resetAt:hi,slots,used,friends:null,partial:false};
+  const result={remaining,limit,resetAt:hi,slots,used,friends:null,partial:false,records,deepest,progressDex,
+    usedIndices:usedIndices.length===used.length?usedIndices:null};
   const picker=doc?.querySelector?.('#evt-pick.open');
   const root=picker?.querySelector?.('#evt-lend');
   if(!root||root.hidden||!picker.querySelector('#evt-seg [data-tab="lend"].on'))return result;
   const normal=t=>String(t||'').normalize('NFKC').replace(/[\s·・•.。'’★☆﹣-]/g,'').toLowerCase();
   const names=new Map(Object.entries(PC_LABELS).map(([i,x])=>[normal(x),Number(i)]).filter(([k])=>k));
   const friends=[],numbers=new Map(),keys=new Set(),fl=different(s.fl?.day)?{}:s.fl?.used||{};
+  // Three daily uses per lender, including Pokémon no longer visible in the picker.
+  // A dispatched loan already counts in fl.used. Do not deduct the active team again.
+  const loanDay=s.fl?.day===day||different(s.fl?.day),loans=new Map();
+  const lender=uid=>uid.slice(2,uid.lastIndexOf(':'));
+  if(loanDay)for(const key of Object.keys(fl)){
+    if(!key.startsWith('f:'))continue;
+    const owner=lender(key);
+    loans.set(owner,(loans.get(owner)||0)+1);
+  }
   const selected=list(Object.values(s.eventTeams||{})).flat().filter(id=>typeof id==='string'&&id.startsWith('f:'));
   const cells=root.querySelectorAll('.evt-lend-grid .pc-cell[data-uid]');
   const total=Number(picker.querySelector('#evt-seg [data-tab="lend"] em')?.textContent??NaN);
@@ -398,10 +475,11 @@ function readMines(s,time,roster,doc){
     const rn=cell.querySelector('.rk-n')?.textContent.trim().normalize('NFKC')||'';
     const rank=['','I','II','III','IV','V'].indexOf(rn);
     const level=Number(label?.[2]||cell.querySelector('.lvl:not(.evt-cd)')?.textContent.match(/\d{1,3}/)?.[0]);
-    const state=active.has(uid)?'busy':spent.has(uid)||fl[uid]?'used':cell.classList.contains('evt-lock')?
+    const owner=lender(uid),left=loanDay?Math.max(0,3-(loans.get(owner)||0)):null;
+    const state=active.has(uid)?'busy':spent.has(uid)||fl[uid]||left===0?'used':cell.classList.contains('evt-lock')?
       (/今天已借|今日已借|已派出|emprunté|borrowed today/i.test(cell.title)?'used':'locked'):'ready';
     const shiny=!!cell.querySelector('.shiny-ico,.shiny-mk,.mon-sh,[data-shiny="1"]')||/shiny/i.test(img?.getAttribute('src')||'');
-    friends.push({no:group(uid.slice(2,uid.lastIndexOf(':'))),id,level:level>=1&&level<=100?level:null,
+    friends.push({no:group(owner),left,id,level:level>=1&&level<=100?level:null,
       rank:rank>=0?rank:/^[0-5]$/.test(rn)?+rn:null,shiny:+shiny,
       bonus:bonus?+bonus[1]:[0,3,6,10,15][hearts]??null,state});
   }
@@ -479,7 +557,7 @@ function readNursery(s,out,roll){
   out.parents=parents.map(x=>[x.id,+flag(x.shiny)]);
   for(const egg of list(p.eggs)){
     if(!nat(egg?.id))continue;
-    const saved=egg.so===0||egg.so===1?!!egg.so:
+    const saved=egg.id===490?flag(egg.shiny):egg.so===0||egg.so===1?!!egg.so:
       [true,false,0,1].includes(egg.shiny)?!!egg.shiny:null;
     const chance=(Number(egg.sp)===2?1/16:egg.sp?1/10:1/512)*(egg.bx?2:1);
     const color=saved??(roll&&nat(egg.k)!=null?roll('egg',egg.k)<chance:null);
@@ -493,7 +571,7 @@ function readNursery(s,out,roll){
   const laid=p.laid==null?(nat(s.stats?.hatched)??0)+list(p.eggs).length:nat(p.laid);
   const plan=out.eggPlan={laid,waiting,queued,stock,reason:null,natural:null,boosted:null,rows:[]};
   out.eggNext=null;
-  if(!parents.some(x=>x.id===132)){plan.reason='ditto';return}
+  const ditto=parents.some(x=>x.id===132);
   const gifts=adv.gifts||{};
   const kalos=adv.unlocked>100||list(adv.badges).includes('Maître Kalos');
   function eligible({id,noEgg,shiny}){
@@ -509,25 +587,128 @@ function readNursery(s,out,roll){
     return true;
   }
   const pool=parents.map((mon,slot)=>({mon,slot})).filter(x=>eligible(x.mon));
-  if(!pool.length){plan.reason='parent';return}
-  if(!roll||laid==null||laid>Number.MAX_SAFE_INTEGER-waiting-6000||queued==null||queued>4){
-    plan.reason='counter';return;
+  // Form, parent and colour use separate lanes of the same laid-egg counter.
+  // Keep the next three opportunities even when there is no suitable parent yet.
+  const canCount=!!roll&&laid!=null&&laid<=Number.MAX_SAFE_INTEGER-waiting-6000;
+  const pika=m=>(m.id===25||m.id===26)&&PC_ROOTS[m.id]===172;
+  const active=ditto&&pool.some(x=>pika(x.mon));
+  const pick=k=>pool[Math.floor(pool.length*roll('egg',k,1))];
+  if(canCount){
+    const spiky=plan.spiky={active,windows:[],current:null};
+    for(let i=0;i<6000;i++){
+      const k=laid+waiting+i;
+      if(!(roll('egg',k,2)<.01))continue;
+      const chosen=ditto&&pool.length?pick(k):null;
+      const hit=[i+1,chosen?.slot??null];
+      if(spiky.windows.length<3)spiky.windows.push(hit);
+      if(active&&pika(chosen.mon))spiky.current??=hit;
+      if(spiky.windows.length===3&&(!active||spiky.current))break;
+    }
   }
+  if(!ditto){plan.reason='ditto';return}
+  if(!pool.length){plan.reason='parent';return}
+  if(!canCount||queued==null||queued>4){plan.reason='counter';return}
   // For each new parent egg, compare BOTH thresholds against the same draw.
   // 0 = no hit, 1 = needs a berry, 2 = natural. Slot indexes refer to out.parents.
   for(let i=0;i<6000&&(i<100||!plan.natural);i++){
-    const k=laid+waiting+i,{mon,slot}=pool[Math.floor(pool.length*roll('egg',k,1))];
+    const k=laid+waiting+i,{mon,slot}=pick(k);
     const v=roll('egg',k),rate=flag(mon.shiny)?1/16:1/512;
     const mode=v<rate?2:v<2*rate?1:0;
     if(i<100){
       let baby=PC_ROOTS[mon.id]??mon.id;
-      if((mon.id===25||mon.id===26)&&baby===172&&roll('egg',k,2)<.01)baby=17201;
+      if(pika(mon)&&roll('egg',k,2)<.01)baby=17201;
       plan.rows.push([slot,baby,mode]);
     }
     if(mode===2)plan.natural??=[i+1,mon.id];
     if(mode)plan.boosted??=[i+1,mon.id];
     if(mode===2||mode===1&&i<queued)out.eggNext??=[i+1,mon.id];
   }
+}
+
+// Read only the game's recorded throws. Zone loop numbers include defeats and
+// cannot substitute for throws. The game keeps its own separate counter per form.
+function readHunts(s,time=Date.now()){
+  if(!s?.adv)return null;
+  const adv=s.adv, stats=s.stats, list=v=>Array.isArray(v)?v:[];
+  const count=v=>Number.isSafeInteger(v)&&v>=0?v:null;
+  const stamp=v=>count(v)>0&&v<=8500000000000000?v:null;
+  const flag=v=>v===true||v===1;
+  const forms=[386,38601,38602,38603],roam=[243,244,245,380,381,481,641,642];
+  const mega=Object.keys(PC_ELITE_MEGA).map(Number);
+  const ids=new Set([...Object.keys(PC_ELITE_TYPES).map(Number),...mega,...forms,64901,64902,64903,64904,493]);
+  const primary=id=>mega.includes(id)?'mega':roam.includes(id)?'roam':id===493?'world':'normal';
+  const roster=new Map(),owned=new Map();
+  function mon(m,inBox=false){
+    if(!m)return;
+    const [uid,id,level,info]=Array.isArray(m)?[m[0],m[1],m[2],m[7]]:[m.uid,m.id,m.level,m];
+    if(!count(id)||id>999999||info?.lent||String(uid).startsWith('f:'))return;
+    const shiny=flag(info?.shiny),rank=info?.rank??0;
+    // Only the species, level, rank and colour leave this function. Never
+    // substitute the adventure party when a challenge has a different lineup.
+    if(inBox&&uid!=null&&count(level)>0&&level<=100&&count(rank)!=null&&rank<=5)
+      roster.set(uid,[id,level,rank,+shiny]);
+    if(!ids.has(id))return;
+    const key=(shiny?'shiny':primary(id))+':'+id;
+    // After a successful ordinary capture the game moves legTries to the
+    // caught individual. An older save may lack that historical count.
+    const tries=count(info?.tries);
+    if(!owned.has(key)||tries>0)owned.set(key,tries||null);
+  }
+  for(const m of list(s.fmt===2?s.mz?.m:s.mons))mon(m,true);
+  for(const x of list(s.pension?.mons))mon(x?.mon);
+  for(const pos of list(s.under?.slots))for(const m of list(pos?.mons))mon(m);
+  for(const m of list(s.link?.stash?.mons))mon(m);
+  const lineup=()=>{
+    const road=list(s.road);
+    return road.length>0&&road.length<=6&&new Set(road).size===road.length&&road.every(uid=>roster.has(uid))
+      ?road.map(uid=>roster.get(uid)):null;
+  };
+  let active=null;
+  const z=adv.zone,zoneId=typeof z==='object'?z?.id:z;
+  if(ids.has(zoneId)&&!z?.mch){
+    const foe=z.foe??zoneId;
+    if(foe===zoneId||zoneId===386&&forms.includes(foe)){
+      const tier=count(z.elite)>0&&z.elite<=5?z.elite:0;
+      const kind=z.riddle?'riddle':z.chroma===1||z.chroma===2||z.chroma===true?'shiny':
+        flag(z.mcap)&&mega.includes(foe)?'mega':tier?'elite':primary(foe);
+      active={id:foe,kind,tier,paused:flag(adv.paused),won:flag(z.won),team:lineup()};
+    }
+  }else if(!z&&adv.battle?.roam&&roam.includes(adv.battle.enemies?.[0]?.id)){
+    active={id:adv.battle.enemies[0].id,kind:'roam',tier:0,paused:flag(adv.paused),won:false,team:lineup()};
+  }
+  const rows=[];
+  function add(id,kind,tries,caught,recorded){
+    const here=active?.id===id&&active.kind===kind;
+    const key=kind+':'+id,has=owned.has(key);
+    if(!here&&!recorded&&!has&&!caught)return;
+    const done=!!(caught||here&&active.won||has&&!here&&!recorded);
+    const total=count(tries)??(done?owned.get(key)??null:null);
+    rows.push({id,kind,tries:total,caught:done});
+  }
+  for(const id of ids){
+    const kind=primary(id),rec=s.elite?.[forms.includes(id)?386:id];
+    if(kind==='mega'){
+      const mc=rec?.mc;
+      add(id,kind,mc?.tries,!!stamp(mc?.caught)||mc?.caught===true||rec?.got?.[1]==='capture',!!mc);
+    }else{
+      const tries=s.legTries?.[id];
+      // Arceus can reset per event. Do not present an old event's attempts
+      // as current if the edition no longer matches the stored battle.
+      const stale=id===493&&s.wb?.fight?.n!=null&&s.wb.tryEd!==s.wb.fight.n;
+      add(id,kind,stale?null:tries,false,!stale&&count(tries)!=null);
+    }
+    if(id===493)continue;
+    // SaveWire stores Deoxys by form under 386.cxf. A pre-migration cx
+    // without a matching caught individual cannot be assigned to a form.
+    const cx=forms.includes(id)?rec?.cxf?.[id]:rec?.cx;
+    add(id,'shiny',cx?.tries,!!stamp(cx?.caught)||cx?.caught===true,!!cx);
+  }
+  const berry=s.buffs?.capture;
+  const mult=berry?.key==='razz-berry'?1.25:berry?.key==='golden-razz-berry'?1.5:1;
+  const enabled=mult>1&&stamp(berry?.until)>time&&!(berry.side==='from'&&s.link?.side==='to');
+  return {rows,active,speed:adv.speed===1?1:[2,4].includes(adv.speed)?4:null,
+    playMs:count(stats?.playMs),awayMs:count(stats?.awayMs),lastTick:stamp(s.lastTick),
+    boost:enabled?mult:1,boostUntil:enabled?berry.until:null};
 }
 
 // Pure projection of community SaveWire v2 and its earlier plain-JSON layout.
@@ -539,13 +720,16 @@ function extractPC(s, time=Date.now(), doc=null){
   if(!Array.isArray(m)||!s.dex||!s.adv)throw Error('没有识别到队伍、图鉴和冒险记录。请选择游戏进度文件。');
   const u=s.under||{},p=s.pension||{},adv=s.adv,mega=s.mega,group=a(s.team);
   const out={schema:'pc-view-1',at:time,chapter:count(adv.chapter),zone:count(adv.zone?.id??adv.zone),special:!!(adv.event||adv.zone||adv.tower||adv.league||adv.elite),money:count(s.money),shards:count(u.shards??s.shards??s.items?.['event-shard']),underBest:count(u.best??u.record),tower:count(s.tower?.best?.floor),battles:count(s.stats?.battles),fruit:count(s.items?.['starf-berry']),berryEnd:s.buffs?.shiny?.key==='starf-berry'&&!(s.buffs.shiny.side==='from'&&s.link?.side==='to')?count(s.buffs.shiny.until):null,mons:[],dex:[],spark:[],gems:null,mega:null,eggs:[],parents:[]};
-  const seen=new Set(),busy=new Set(a(s.candy?.run?.mons).map(x=>x?.src).filter(x=>x!=null));
+  out.extractVersion=17;
+  out.bp=count(s.tower?.bp);
+  if(count(s.tower?.top)!=null)out.tower=Math.max(s.tower.top,out.tower??0);
+  const rosterIndex=new Map(),busy=new Set(a(s.candy?.run?.mons).map(x=>x?.src).filter(x=>x!=null));
   out.training={};
   function mon(row,source){
     if(!row)return;
     const o=Array.isArray(row)?{uid:row[0],id:row[1],level:row[2],...row[7]}:row;
-    if(o.lent||String(o.uid).startsWith('f:')||!count(o.id)||o.uid!=null&&seen.has(o.uid))return;
-    if(o.uid!=null)seen.add(o.uid);
+    if(o.lent||String(o.uid).startsWith('f:')||!count(o.id)||o.uid!=null&&rosterIndex.has(String(o.uid)))return;
+    if(o.uid!=null)rosterIndex.set(String(o.uid),out.mons.length);
     const ix=o.uid==null?-1:group.indexOf(o.uid);
     out.mons.push([o.id,count(o.level),count(o.rank)||0,+is(o.shiny),ix<0?source:ix+1]);
     collectTraining(out,o,busy);
@@ -579,13 +763,14 @@ function extractPC(s, time=Date.now(), doc=null){
   const who=s.trainer, valid=v=>typeof v==='string'&&v.length>0&&v.length<150||Number.isFinite(v);
   const start=valid(who?.since)&&valid(who?.id)?String(who.since)+':'+who.id+'|':null;
   // Independent implementation of the public game's non-cryptographic counter draw.
+  const mul32=Math.imul;
   function roll(type,index,lane=0){
     const t=start+type+'|'+index+'|'+lane;
     let x=1779033703^(24348<<16|41597),y=3144134277^(15337<<16|49222);
     for(let i=0;i<t.length;i++){
-      const c=t.charCodeAt(i);x=Math.imul(x^c,0x9e3779b1);y=Math.imul(y^c,0x5f356495);
+      const c=t.charCodeAt(i);x=mul32(x^c,0x9e3779b1);y=mul32(y^c,0x5f356495);
     }
-    const mix=(l,r)=>Math.imul(l^l>>>16,0x85ebca6b)^Math.imul(r^r>>>13,0xc2b2ae35);
+    const mix=(l,r)=>mul32(l^l>>>16,0x85ebca6b)^mul32(r^r>>>13,0xc2b2ae35);
     x=mix(x,y);y=mix(y,x);
     return ((y&0x1fffff)+(x>>>0)/4294967296)/2097152;
   }
@@ -614,7 +799,9 @@ function extractPC(s, time=Date.now(), doc=null){
   readNursery(s,out,start?roll:null);
   out.daily=readDaily(s,time);
   out.elite=readElite(s);
-  out.mines=readMines(s,time,m,doc);
+  out.hunts=readHunts(s,time);
+  if(typeof readSlots==='function')out.slots=readSlots(s,start?roll:null);
+  out.mines=readMines(s,time,m,doc,rosterIndex);
   return out;
 }
 function captureTab(){
