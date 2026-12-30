@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PokeCatch · 挂机看板 1.7</title>
+<title>PokeCatch · 挂机看板 1.8.2</title>
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
@@ -15,12 +15,12 @@
 <div id="note" role="status" hidden></div>
 <section id="intro" hidden>
 <div><h2>一键导出游戏进度</h2><p>把绿色按钮拖到 Chrome 书签栏。在已登录的游戏页点这个书签，再把下载的 JSON 文件拖回这里。</p>
-<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.7 书签。查看游戏城前请停下自动旋转，等 5 秒让游戏保存。查看神兽投球数或刺刺耳倒计时，无需切换队伍。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
-<a id="bookmark" href="#" draggable="true">↓　抓取 PokeCatch 摘要 1.7</a></section>
+<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.8 书签。旧摘要可预估交换，重新提取能识别收藏并校正个体评分。查看游戏城前请停下自动旋转，等 5 秒让游戏保存。查看神兽投球数或刺刺耳倒计时，无需切换队伍。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
+<a id="bookmark" href="#" draggable="true">↓　抓取 PokeCatch 摘要 1.8</a></section>
 <div id="toolbar" class="line" hidden><span>读取当前游戏标签页的本地进度</span><label><input type="checkbox" id="auto"> 看板可见时每 30 秒刷新</label></div>
 <div class="stats" id="stats"></div>
 <div id="diff" hidden></div>
-<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="casino">游戏城</button><button data-page="budget">升阶预算</button><button data-page="taste">口味培养</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">神兽捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
+<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="exchange">交换与孵蛋</button><button data-page="scores">评分总览</button><button data-page="casino">游戏城</button><button data-page="budget">升阶预算</button><button data-page="taste">口味培养</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">神兽捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
 <article id="home">
 <div id="quickPlan" hidden></div>
 <section id="slotStrip" class="line" hidden><span id="slotIntro"></span><button class="link" data-jump="casino">查看游戏城 →</button></section>
@@ -70,6 +70,7 @@
 <div id="spiky" aria-live="polite" hidden></div>
 <div id="eggForecast"></div>
 </section>
+<section id="exNursery" hidden></section>
 <section id="eggDetail" hidden>
 <div class="line"><h2>新产亲本蛋 <small id="eggCount"></small></h2>
 <div class="options">
@@ -158,6 +159,124 @@
 <div class="options"><input id="query" type="search" placeholder="搜索精灵或地图"><select id="method"><option value="">全部来源</option></select><select id="color"><option value="">全部颜色</option><option value="a">缺普通</option><option value="b">缺异色</option><option value="both">缺任意</option><option value="done">已集齐</option><option value="have">有库存</option></select></div></div>
 <p class="muted">记录含已用的石头。野外按指定精灵击败数计，地点按有效调查计，团战按对应颜色的胜场计。共享池的上限只对应池内下一次掉石，颜色和形态另算。旧版缺计数时按社区兼容规则估算。</p>
 <div class="scroll"><table><thead><tr><th>精灵</th><th>普通</th><th>异色</th><th>下次有效判定</th><th>获取地点和条件</th></tr></thead><tbody id="stones"></tbody></table></div></section></article>
+<article id="exchange" hidden>
+<div class="epSwitch">
+  <div class="exToggle" role="group" aria-label="交换与孵蛋">
+    <button id="epDirect" aria-pressed="true">指定交换</button>
+    <button id="epDiscover" aria-pressed="false">补闪光亲本</button>
+  </div>
+  <button class="link" id="xrShortcut">看全部评分 →</button>
+  <small id="epHint">挑一只没养过的闪光亲本，看看它的子代能换到哪些新图鉴。</small>
+</div>
+<div id="epPage" hidden>
+  <section id="epEmpty" hidden>导入游戏摘要后，可按你当前缺少的闪光家族，比较换入条件和子代交换价值。1.7 版摘要也能用。</section>
+  <section id="epData">
+    <div class="line">
+      <h2>优先换哪些闪光亲本？</h2>
+      <div class="exToggle" id="epTime" role="group" aria-label="预估子代交换时间">
+        <button data-ep-time="0" aria-pressed="true">今天</button>
+        <button data-ep-time="1" aria-pressed="false">18 天后</button>
+        <button data-ep-time="2" aria-pressed="false">36 天后</button>
+        <button data-ep-time="3" aria-pressed="false">长期</button>
+      </div>
+    </div>
+    <p class="muted" id="epHeat"></p>
+    <div id="epOverview" class="epOverview"></div>
+    <div class="epFilters">
+      <input type="search" id="epSearch" placeholder="搜亲本、子代或编号" aria-label="搜亲本、子代或编号">
+      <select id="epTier" aria-label="子代稀有度"><option value="">全部子代</option><option value="2">稀有子代</option><option value="1">少见子代</option><option value="0">常见子代</option></select>
+      <select id="epSort" aria-label="亲本排序"><option value="gain">优先新增覆盖</option><option value="high">优先高需求总数</option></select>
+      <select id="epCountMode" aria-label="闪光图鉴统计口径"><option value="shapes">按指定形态</option><option value="dex">按图鉴编号</option></select>
+      <label><input id="epReady" type="checkbox"> 手里有可换的</label>
+    </div>
+    <p class="muted" id="epCount" aria-live="polite"></p>
+    <div id="epRank"></div>
+    <details class="exDetails"><summary>高需求数量、额外覆盖和热度怎么算？</summary>
+      <p>只排你没有的异色家族。持有普通色或曾登记后换走的异色仍可推荐。每家选一个亲本，优先能换、有需求且能给幼体留位置的进化形；条件接近时，优先保留稀有档的每日次数。展开一行可对比同家族其他报价。</p>
+      <p>高需求按孵出的异色初始形态直接送出计算。子代评分达到目标的 2.5 倍，且同稀有度、图鉴编号不同，才算一个「需求高」目标。额外覆盖只算已有亲本直接孵出的异色幼体都无法达标的目标，假定你保留现有亲本。每个家族独立比较，不能累加。默认先排有交换途径的家族，再按额外覆盖占该档缺口的比例排序。比例相同时，优先考虑后续能多换到新图鉴的家族。</p>
+      <p>分母固定为本次摘要未登记、能指定的同档异色，任务资格不明的目标不计入。按编号统计时，登记过任一形态即视为已开，每档同编号只算一次。按形态统计时，交换进化的精灵按指定时的形态计数。数字表示能选择的目标数量，每只子代只能换一次，实际登记以收货为准。</p>
+      <p>卡洛斯额外热度自 2026 年 12 月 7 日 UTC 起每 18 个整天减半。切换时间会重算子代、已有亲本的子代和目标，长期按无加成估算。拿什么换亲本始终按今天计算。每行是独立方案，同一只精灵不能重复送出。请在游戏中核对可产蛋标记、家族容量、联通范围和实际需求。</p>
+    </details>
+  </section>
+</div>
+<div id="epOriginal">
+<section class="exFinder">
+  <div class="line">
+    <h2>想换哪只精灵？</h2>
+    <div class="exToggle" role="group" aria-label="交换颜色"><button id="exStar" aria-pressed="true">★ 异色</button><button id="exPlain" aria-pressed="false">普通色</button></div>
+  </div>
+  <div class="exFilters">
+    <input type="search" id="exQuery" placeholder="搜中文名或图鉴编号，如 369" aria-label="搜索交换目标" autocomplete="off">
+    <select id="exTier" aria-label="目标稀有度"><option value="">全部稀有度</option><option value="0">常见</option><option value="1">少见</option><option value="2">稀有</option></select>
+    <select id="exTarget" aria-label="想换的精灵"></select>
+    <label><input type="checkbox" id="exMissing"> 只看未登记</label>
+  </div>
+  <div id="exQuick" class="exShort"></div>
+  <div id="exSummary" aria-live="polite"></div>
+  <div id="exFamily" class="exShort"></div>
+  <p id="exNotice" class="muted"></p>
+</section>
+<section id="exList">
+  <div class="line"><h2>拿哪只换 <small id="exCount"></small></h2>
+    <div class="options">
+      <input id="exFindOwn" type="search" placeholder="找手里的精灵" aria-label="筛选送出精灵">
+      <select id="exRoute" aria-label="交换路线"><option value="all">所有路线</option><option value="direct">只看直接换</option><option value="evolve">只看进化后换</option><option value="spare">只看重复个体</option></select>
+      <select id="exSort" aria-label="推荐排序"><option value="value">优先省资源</option><option value="score">优先高评分</option></select>
+    </div>
+  </div>
+  <div id="exBest"></div>
+  <div id="exOffers"></div>
+  <details id="exProtected" class="exDetails"><summary id="exGuardLabel"></summary><div id="exLocked"></div></details>
+  <details id="exWeak" class="exDetails"><summary id="exWeakLabel"></summary><div id="exZero"></div></details>
+</section>
+<section id="exHatch">
+  <div class="line"><h2>为这个目标孵蛋</h2><button class="link" data-jump="nursery">查看培育屋与投喂 →</button></div>
+  <div id="exOpportunity"></div><div id="exHatches"></div>
+</section>
+<section id="exLeaders"></section>
+<section><details id="exMethod"><summary>怎么看评分和推荐顺序</summary>
+  <p>本地按游戏 0.6.354 的指定交换规则估算。交换双方要同色、同稀有度。分数用于比较送出方和目标的相对价值，受物种、形态和个体值影响。异色用独立热度，卡洛斯加成随时间衰减。普通色另算，双方按同等级估值，单纯练级或升阶不会提高需求。</p>
+  <p>「优先省资源」先选有需求的方案，再看有没有重复个体、同系存量、等级和进化条件。同一只精灵的多条路线可以展开比较。「优先高评分」按送出分排序。进化成本只用于排序，缺少道具、时间或任务等条件时要先满足游戏要求。</p>
+  <p>已升阶、已调口味或招式、在队或被占用、收藏的精灵单列保护。升阶后不能再普通进化，交换也不会保留阶数。仅有一只的个体会标明。旧摘要缺少的个体值按中性估算，可能无法识别收藏、任务和寄存限制。</p>
+  <p>「需求高」等标签是游戏判定的档位。看板不读取实时订单，不保证成交，不代挂单。实际手续费、剩余次数、任务资格、交换进化和重复转经验请以交易预览为准。</p>
+</details></section>
+</div>
+</article>
+
+<article id="scores" hidden>
+<section id="xrSection">
+  <div class="line">
+    <div class="options">
+      <h2>交换评分总览</h2>
+      <div class="exToggle" role="group" aria-label="评分颜色">
+        <button id="xrStar" aria-pressed="true">★ 异色</button><button id="xrPlain" aria-pressed="false">普通色</button>
+      </div>
+    </div>
+    <div class="options"><button id="xrParents" class="link">补闪光亲本 →</button><button id="xrExport">导出筛选结果 CSV</button></div>
+  </div>
+  <div id="xrLeaders"></div>
+  <div class="xrFilters">
+    <input id="xrQ" type="search" aria-label="搜名称或编号" placeholder="对比多只，用空格隔开">
+    <select id="xrTier" aria-label="评分稀有度"><option value="">全部稀有度</option><option value="2">稀有</option><option value="1">少见</option><option value="0">常见</option></select>
+    <select id="xrScope" aria-label="评分范围"><option value="">全部形态</option><option value="own">手里有的</option><option value="missing">未开图鉴</option><option value="hatch">现有亲本能孵</option><option value="family">缺少的家族</option><option value="gain">进化后涨分</option><option value="tier">进化能升档</option></select>
+    <select id="xrRegion" aria-label="地区筛选"><option value="">全部地区</option></select>
+    <select id="xrSort" aria-label="评分排序"><option value="0">今天评分</option><option value="1">18 天后</option><option value="2">36 天后</option><option value="3">长期评分</option><option value="high">高需求数量</option><option value="iv">我的个体评分</option><option value="baby">子代评分</option><option value="evo">进化后评分</option><option value="gain">进化涨幅</option><option value="number">图鉴编号</option></select>
+    <button id="xrReset">重置</button>
+  </div>
+  <div class="line xrLine"><small id="xrCount" aria-live="polite"></small><label><input type="checkbox" id="xrFamily"> 搜索时显示同家族</label></div>
+  <div class="xrScroll" id="xrScroll" tabindex="0" aria-label="评分表，可以横向滚动">
+    <table id="xrTable"><thead id="xrHead"></thead><tbody id="xrBody"></tbody></table>
+    <div id="xrEmpty" hidden class="empty">没有匹配的形态。试试其他名称，或点重置。</div>
+  </div>
+  <p class="muted" id="xrNote"></p>
+  <details class="exDetails"><summary>每列怎么算？</summary>
+    <p>表中列出可指定形态。评分用中性个体值，越高越适合送出。点表头可排序，点名字查指定交换。任务、占用、收藏和能否产蛋，请在交换页或游戏内确认。</p>
+    <p>「我的分」显示摘要里读到的个体值对应的今日评分范围，含已保护的个体。高需求按中性分直接送出，统计未登记、同色同档、不同编号且任务资格已知的可指定目标数量。每次只能换一只。普通色的需求档位按等待时间估算。</p>
+    <p>「进化后最高」比较所有后续形态，跨稀有度时会标明新档位，不代表当前个体能立刻进化。「子代」按该形态可孵的初始形态计算。长期按卡洛斯额外热度降为零估算。普通色不计入这项加成。</p>
+  </details>
+</section>
+</article>
+
 <article id="casino" hidden>
 <section>
 <div class="line"><h2>游戏城 · 五线老虎机</h2><span class="pill neutral" id="slotAsOf">等待摘要</span></div>
@@ -191,7 +310,7 @@
 <details><summary>怎么看结果与校验记录</summary>
 <p>客户端 0.6.354 的六档各自记录顺序。按 5 条线累计奖励，×1 每次 2,500 ₽。同一档必须按顺序经过所有空转。只比较本次新拿的代币，不扣除已有库存。各档独立计算。改变分段顺序或清零统计后，请按新增转数核对，表中的累计停手局数将不再适用。</p>
 <p>预算最多 1 亿 ₽，有金币余额时以余额为限。未设目标时优先代币最多，再选花费较少、转数较少的方案。设置目标后选达标最省金币的方案。最佳单价按所有可以从当前位置连续转到的得奖点比较，可能只能拿到少量代币。</p>
-<p>游戏留下的计数决定起点。先停自动，等 5 秒并确认保存，再提取。可同时导入同一账号前后两份 1.7 摘要，按六档实际新增转数复核消耗和代币收入。手机、网页同步或版本变化都可能令旧计划失效。此页不操作游戏。</p>
+<p>游戏留下的计数决定起点。先停自动，等 5 秒并确认保存，再提取。可同时导入同一账号前后两份 1.8 摘要，按六档实际新增转数复核消耗和代币收入。手机、网页同步或版本变化都可能令旧计划失效。此页不操作游戏。</p>
 <p>神奇糖果按 17,500 颗弹珠中获得 280 颗的样本估算，中间奖励不另加。可用弹珠台当前统计校准。按本次新增代币每 5 枚一球，未计已有代币、弹珠返款与副产物。实际落点会波动。</p>
 </details>
 </section>
@@ -239,6 +358,6 @@
 <section><div class="line"><h2>持有精灵 <small id="bcount"></small></h2><div class="options"><input type="search" id="mquery" placeholder="精灵名称或编号"><select id="pick"><option value="">全部精灵</option><option value="shiny">异色</option><option value="taste">已读口味</option><option value="ban">已禁用招式</option><option value="rank">已升阶</option><option value="team">队伍</option><option value="mega">Mega</option><option value="lv">满级</option></select></div></div><div id="roster" class="monlist"></div></section></article>
 <article id="dex" hidden><section><div class="line"><h2>未登记的全国编号 <small id="dcount"></small></h2><div class="options"><input id="dquery" type="search" placeholder="精灵名称或地点"><select id="district"><option value="">全部地区</option></select></div></div>
 <p class="muted">按全国编号合并已登记的形态，保留已经进化或离队的历史登记。统计口径可能与游戏任务不同。列出部分获取方式，同一编号的其他形态不重复列出。</p><div id="missing"></div></section></article>
-<footer>中文版 1.7.0 · 本地只读 · 不上传进度 · 矿坑与战斗数据 v0.6.35 · 闪光为估算 · 与游戏官方无关</footer>
+<footer>中文版 1.8.2 · 本地只读 · 不上传进度 · 矿坑与战斗数据 v0.6.35 · 闪光为估算 · 与游戏官方无关</footer>
 </main><script src="app.js"></script>
 </body></html>

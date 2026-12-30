@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PokeCatch · 挂机看板 1.7</title>
+<title>PokeCatch · 挂机看板 1.8.2</title>
 <link rel="stylesheet" href="ui.css">
 </head>
 <body>
@@ -15,12 +15,12 @@
 <div id="note" role="status" hidden></div>
 <section id="intro" hidden>
 <div><h2>一键导出游戏进度</h2><p>把绿色按钮拖到 Chrome 书签栏。在已登录的游戏页点这个书签，再把下载的 JSON 文件拖回这里。</p>
-<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.7 书签。查看游戏城前请停下自动旋转，等 5 秒让游戏保存。查看神兽投球数或刺刺耳倒计时，无需切换队伍。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
-<a id="bookmark" href="BOOKMARK" draggable="true">↓　抓取 PokeCatch 摘要 1.7</a></section>
+<p class="muted">按 Ctrl + Shift + B（Mac 用 ⌘ + Shift + B）显示书签栏。从旧版升级请重新拖入 1.8 书签。旧摘要可预估交换，重新提取能识别收藏并校正个体评分。查看游戏城前请停下自动旋转，等 5 秒让游戏保存。查看神兽投球数或刺刺耳倒计时，无需切换队伍。要导出好友借宠，请保持「地下通道 → 选队 → 好友借出的」展开并清空筛选，再点新版书签。摘要不含训练家标识、好友昵称或原始存档。</p></div>
+<a id="bookmark" href="BOOKMARK" draggable="true">↓　抓取 PokeCatch 摘要 1.8</a></section>
 <div id="toolbar" class="line" hidden><span>读取当前游戏标签页的本地进度</span><label><input type="checkbox" id="auto"> 看板可见时每 30 秒刷新</label></div>
 <div class="stats" id="stats"></div>
 <div id="diff" hidden></div>
-<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="casino">游戏城</button><button data-page="budget">升阶预算</button><button data-page="taste">口味培养</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">神兽捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
+<nav aria-label="切换视图"><button data-page="home" class="active">概览</button><button data-page="today">今日与精英</button><button data-page="exchange">交换与孵蛋</button><button data-page="scores">评分总览</button><button data-page="casino">游戏城</button><button data-page="budget">升阶预算</button><button data-page="taste">口味培养</button><button data-page="mines">矿坑与好友</button><button data-page="nursery">培育屋</button><button data-page="meg">Mega 石</button><button data-page="boss">神兽捕获</button><button data-page="clock">未来 48 小时</button><button data-page="box">精灵和宝石</button><button data-page="dex">缺少的图鉴</button></nav>
 <article id="home">
 <div id="quickPlan" hidden></div>
 <section id="slotStrip" class="line" hidden><span id="slotIntro"></span><button class="link" data-jump="casino">查看游戏城 →</button></section>
@@ -70,6 +70,7 @@
 <div id="spiky" aria-live="polite" hidden></div>
 <div id="eggForecast"></div>
 </section>
+<section id="exNursery" hidden></section>
 <section id="eggDetail" hidden>
 <div class="line"><h2>新产亲本蛋 <small id="eggCount"></small></h2>
 <div class="options">
@@ -122,6 +123,8 @@
 <div class="options"><input id="query" type="search" placeholder="搜索精灵或地图"><select id="method"><option value="">全部来源</option></select><select id="color"><option value="">全部颜色</option><option value="a">缺普通</option><option value="b">缺异色</option><option value="both">缺任意</option><option value="done">已集齐</option><option value="have">有库存</option></select></div></div>
 <p class="muted">记录含已用的石头。野外按指定精灵击败数计，地点按有效调查计，团战按对应颜色的胜场计。共享池的上限只对应池内下一次掉石，颜色和形态另算。旧版缺计数时按社区兼容规则估算。</p>
 <div class="scroll"><table><thead><tr><th>精灵</th><th>普通</th><th>异色</th><th>下次有效判定</th><th>获取地点和条件</th></tr></thead><tbody id="stones"></tbody></table></div></section></article>
+<!-- EXCHANGE_PANEL -->
+<!-- SCORES_PANEL -->
 <!-- SLOT_PANEL -->
 <!-- HUNT_PANEL -->
 <article id="clock" hidden><section><div class="line"><h2>48 小时挂图表</h2><div class="options"><input type="search" id="eventQuery" placeholder="搜索精灵、地区、天气"><select id="eventType"><option value="">全部时段</option><option>团战</option><option>天气</option></select><label><input type="checkbox" id="hideDone" checked> 隐藏已集齐</label></div></div>
@@ -131,6 +134,6 @@
 <section><div class="line"><h2>持有精灵 <small id="bcount"></small></h2><div class="options"><input type="search" id="mquery" placeholder="精灵名称或编号"><select id="pick"><option value="">全部精灵</option><option value="shiny">异色</option><option value="taste">已读口味</option><option value="ban">已禁用招式</option><option value="rank">已升阶</option><option value="team">队伍</option><option value="mega">Mega</option><option value="lv">满级</option></select></div></div><div id="roster" class="monlist"></div></section></article>
 <article id="dex" hidden><section><div class="line"><h2>未登记的全国编号 <small id="dcount"></small></h2><div class="options"><input id="dquery" type="search" placeholder="精灵名称或地点"><select id="district"><option value="">全部地区</option></select></div></div>
 <p class="muted">按全国编号合并已登记的形态，保留已经进化或离队的历史登记。统计口径可能与游戏任务不同。列出部分获取方式，同一编号的其他形态不重复列出。</p><div id="missing"></div></section></article>
-<footer>中文版 1.7.0 · 本地只读 · 不上传进度 · 矿坑与战斗数据 v0.6.35 · 闪光为估算 · 与游戏官方无关</footer>
+<footer>中文版 1.8.2 · 本地只读 · 不上传进度 · 矿坑与战斗数据 v0.6.35 · 闪光为估算 · 与游戏官方无关</footer>
 </main><script src="app.js"></script>
 </body></html>

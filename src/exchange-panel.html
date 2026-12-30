@@ -1,0 +1,83 @@
+<article id="exchange" hidden>
+<div class="epSwitch">
+  <div class="exToggle" role="group" aria-label="交换与孵蛋">
+    <button id="epDirect" aria-pressed="true">指定交换</button>
+    <button id="epDiscover" aria-pressed="false">补闪光亲本</button>
+  </div>
+  <button class="link" id="xrShortcut">看全部评分 →</button>
+  <small id="epHint">挑一只没养过的闪光亲本，看看它的子代能换到哪些新图鉴。</small>
+</div>
+<div id="epPage" hidden>
+  <section id="epEmpty" hidden>导入游戏摘要后，可按你当前缺少的闪光家族，比较换入条件和子代交换价值。1.7 版摘要也能用。</section>
+  <section id="epData">
+    <div class="line">
+      <h2>优先换哪些闪光亲本？</h2>
+      <div class="exToggle" id="epTime" role="group" aria-label="预估子代交换时间">
+        <button data-ep-time="0" aria-pressed="true">今天</button>
+        <button data-ep-time="1" aria-pressed="false">18 天后</button>
+        <button data-ep-time="2" aria-pressed="false">36 天后</button>
+        <button data-ep-time="3" aria-pressed="false">长期</button>
+      </div>
+    </div>
+    <p class="muted" id="epHeat"></p>
+    <div id="epOverview" class="epOverview"></div>
+    <div class="epFilters">
+      <input type="search" id="epSearch" placeholder="搜亲本、子代或编号" aria-label="搜亲本、子代或编号">
+      <select id="epTier" aria-label="子代稀有度"><option value="">全部子代</option><option value="2">稀有子代</option><option value="1">少见子代</option><option value="0">常见子代</option></select>
+      <select id="epSort" aria-label="亲本排序"><option value="gain">优先新增覆盖</option><option value="high">优先高需求总数</option></select>
+      <select id="epCountMode" aria-label="闪光图鉴统计口径"><option value="shapes">按指定形态</option><option value="dex">按图鉴编号</option></select>
+      <label><input id="epReady" type="checkbox"> 手里有可换的</label>
+    </div>
+    <p class="muted" id="epCount" aria-live="polite"></p>
+    <div id="epRank"></div>
+    <details class="exDetails"><summary>高需求数量、额外覆盖和热度怎么算？</summary>
+      <p>只排你没有的异色家族。持有普通色或曾登记后换走的异色仍可推荐。每家选一个亲本，优先能换、有需求且能给幼体留位置的进化形；条件接近时，优先保留稀有档的每日次数。展开一行可对比同家族其他报价。</p>
+      <p>高需求按孵出的异色初始形态直接送出计算。子代评分达到目标的 2.5 倍，且同稀有度、图鉴编号不同，才算一个「需求高」目标。额外覆盖只算已有亲本直接孵出的异色幼体都无法达标的目标，假定你保留现有亲本。每个家族独立比较，不能累加。默认先排有交换途径的家族，再按额外覆盖占该档缺口的比例排序。比例相同时，优先考虑后续能多换到新图鉴的家族。</p>
+      <p>分母固定为本次摘要未登记、能指定的同档异色，任务资格不明的目标不计入。按编号统计时，登记过任一形态即视为已开，每档同编号只算一次。按形态统计时，交换进化的精灵按指定时的形态计数。数字表示能选择的目标数量，每只子代只能换一次，实际登记以收货为准。</p>
+      <p>卡洛斯额外热度自 2026 年 12 月 7 日 UTC 起每 18 个整天减半。切换时间会重算子代、已有亲本的子代和目标，长期按无加成估算。拿什么换亲本始终按今天计算。每行是独立方案，同一只精灵不能重复送出。请在游戏中核对可产蛋标记、家族容量、联通范围和实际需求。</p>
+    </details>
+  </section>
+</div>
+<div id="epOriginal">
+<section class="exFinder">
+  <div class="line">
+    <h2>想换哪只精灵？</h2>
+    <div class="exToggle" role="group" aria-label="交换颜色"><button id="exStar" aria-pressed="true">★ 异色</button><button id="exPlain" aria-pressed="false">普通色</button></div>
+  </div>
+  <div class="exFilters">
+    <input type="search" id="exQuery" placeholder="搜中文名或图鉴编号，如 369" aria-label="搜索交换目标" autocomplete="off">
+    <select id="exTier" aria-label="目标稀有度"><option value="">全部稀有度</option><option value="0">常见</option><option value="1">少见</option><option value="2">稀有</option></select>
+    <select id="exTarget" aria-label="想换的精灵"></select>
+    <label><input type="checkbox" id="exMissing"> 只看未登记</label>
+  </div>
+  <div id="exQuick" class="exShort"></div>
+  <div id="exSummary" aria-live="polite"></div>
+  <div id="exFamily" class="exShort"></div>
+  <p id="exNotice" class="muted"></p>
+</section>
+<section id="exList">
+  <div class="line"><h2>拿哪只换 <small id="exCount"></small></h2>
+    <div class="options">
+      <input id="exFindOwn" type="search" placeholder="找手里的精灵" aria-label="筛选送出精灵">
+      <select id="exRoute" aria-label="交换路线"><option value="all">所有路线</option><option value="direct">只看直接换</option><option value="evolve">只看进化后换</option><option value="spare">只看重复个体</option></select>
+      <select id="exSort" aria-label="推荐排序"><option value="value">优先省资源</option><option value="score">优先高评分</option></select>
+    </div>
+  </div>
+  <div id="exBest"></div>
+  <div id="exOffers"></div>
+  <details id="exProtected" class="exDetails"><summary id="exGuardLabel"></summary><div id="exLocked"></div></details>
+  <details id="exWeak" class="exDetails"><summary id="exWeakLabel"></summary><div id="exZero"></div></details>
+</section>
+<section id="exHatch">
+  <div class="line"><h2>为这个目标孵蛋</h2><button class="link" data-jump="nursery">查看培育屋与投喂 →</button></div>
+  <div id="exOpportunity"></div><div id="exHatches"></div>
+</section>
+<section id="exLeaders"></section>
+<section><details id="exMethod"><summary>怎么看评分和推荐顺序</summary>
+  <p>本地按游戏 0.6.354 的指定交换规则估算。交换双方要同色、同稀有度。分数用于比较送出方和目标的相对价值，受物种、形态和个体值影响。异色用独立热度，卡洛斯加成随时间衰减。普通色另算，双方按同等级估值，单纯练级或升阶不会提高需求。</p>
+  <p>「优先省资源」先选有需求的方案，再看有没有重复个体、同系存量、等级和进化条件。同一只精灵的多条路线可以展开比较。「优先高评分」按送出分排序。进化成本只用于排序，缺少道具、时间或任务等条件时要先满足游戏要求。</p>
+  <p>已升阶、已调口味或招式、在队或被占用、收藏的精灵单列保护。升阶后不能再普通进化，交换也不会保留阶数。仅有一只的个体会标明。旧摘要缺少的个体值按中性估算，可能无法识别收藏、任务和寄存限制。</p>
+  <p>「需求高」等标签是游戏判定的档位。看板不读取实时订单，不保证成交，不代挂单。实际手续费、剩余次数、任务资格、交换进化和重复转经验请以交易预览为准。</p>
+</details></section>
+</div>
+</article>

@@ -8,14 +8,14 @@ function show(p){
   page=p;
   for(const a of document.querySelectorAll('article'))a.hidden=a.id!==p;
   for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.page===p);
-  ({casino:renderSlots,home:home,today:renderToday,budget:renderBudget,taste:renderTaste,nursery:renderNursery,mines:renderMines,meg:renderStones,boss:()=>{renderBoss();huntLog()},clock:calendar,box:box,dex:missing})[p]();
+  ({scores:renderExScores,exchange:renderExchange,casino:renderSlots,home:home,today:renderToday,budget:renderBudget,taste:renderTaste,nursery:renderNursery,mines:renderMines,meg:renderStones,boss:()=>{renderBoss();huntLog()},clock:calendar,box:box,dex:missing})[p]();
 }
 const meter=(title,value,desc)=>'<div class="stat"><span>'+title+'</span><b>'+value+'</b><small>'+desc+'</small></div>';
 function render(){
   table=stones(snap);dx=snap?getDex(snap):null;
   const ok=!!snap;
   $('save').disabled=$('copy').disabled=!ok;
-  $('intro').hidden=ext||!!(ok&&snap.daily&&snap.elite&&snap.training&&snap.eggPlan&&snap.hunts&&snap.extractVersion===17);
+  $('intro').hidden=ext||!!(ok&&snap.daily&&snap.elite&&snap.training&&snap.eggPlan&&snap.hunts&&snap.extractVersion===18);
   $('toolbar').hidden=!ext;
   $('diff').textContent=changes(firstRead,snap);$('diff').hidden=!$('diff').textContent;
   $('source').textContent=!snap?'等待游戏摘要 · 可先查看挂图表':'读取时间 '+stamp(snap.at)+' · '+route(snap.chapter)+(snap.special?' · 特殊场景':'');
@@ -48,7 +48,7 @@ function monHTML(row){
   return '<div class="mon"><b class="'+(sh?'star':'')+'">'+(sh?'★ ':'')+esc(cn(id))+'</b><small>Lv.'+(lv??'?')+' · '+r+' 阶 · '+place+'</small>'+(detail||pos>0&&snap?.training?'<small class="pcTaste">'+esc(trainingText(snap,ix))+'</small>':'')+'</div>';
 }
 function eggFamily(){
-  if(!snap||!dx)return empty('请用 1.7 版书签或扩展提取游戏摘要。');
+  if(!snap||!dx)return empty('请用 1.8 版书签或扩展提取游戏摘要。');
   const family=snap.parents.map(([id,sh])=>(sh?'★':'')+esc(cn(id))).join('、');
   const current=snap.eggs.map(([id,sh,known])=>esc(cn(id))+
     '（'+(sh==null?'颜色未知':(known?'已记录':'预计')+(sh?'★ 异色':'普通'))+'）');
@@ -58,7 +58,7 @@ function noEggPlan(){
   if(!snap||!dx)return '';
   if(snap.eggPlan)return empty(eggReasons[snap.eggPlan.reason]);
   const old=snap.eggNext?'旧版预计'+eggLabel(snap.eggNext[0])+'新蛋出闪，亲本为 '+esc(cn(snap.eggNext[1]))+'。':'';
-  return '<p>'+old+'</p><p class="muted">缺少逐蛋记录，请用 1.7 版'+(ext?'扩展重新读取。':'绿色书签重新提取。旧书签不会自动升级。')+'</p>';
+  return '<p>'+old+'</p><p class="muted">缺少逐蛋记录，请用 1.8 版'+(ext?'扩展重新读取。':'绿色书签重新提取。旧书签不会自动升级。')+'</p>';
 }
 function spikyCard(short=false){
   const info=spikyAdvice(snap);
@@ -87,6 +87,7 @@ function eggSummary(){
     (a.shortage?' 库存还差 '+a.shortage+' 颗。':'')+'</p>';
 }
 function renderNursery(){
+  renderEggPicks();
   put('eggFamily',eggFamily());
   const spiky=spikyCard();
   $('spiky').hidden=!spiky;put('spiky',spiky);
@@ -292,7 +293,7 @@ for(const v of REG)$('district').add(new Option(v,v));
 for(const [fn,ids] of [[renderFlash,['speed','full']],[renderStones,['query','color','method']],[calendar,['eventQuery','eventType','hideDone']],[box,['mquery','pick']],[missing,['dquery','district']]])for(const id of ids)$(id).oninput=fn;
 $('sync').onclick=sync;$('sync').hidden=!ext;
 if(!ext)$('bookmark').onclick=e=>{e.preventDefault();note('请把这个绿色按钮拖到书签栏，然后在游戏页点击保存好的书签。')};
-setupSlots();setupPlan();setupHunt();render();if(ext)sync();
+setupExchange();setupExScores();setupSlots();setupPlan();setupHunt();if(location.hash==="#scores")page="scores";render();if(ext)sync();
 setInterval(()=>{if(document.hidden)return;if(ext&&$('auto').checked)sync();updateEvents();if(page==='home'){renderNext();renderQuick()}if(page==='mines')refreshCollection();if(page==='today')renderToday();if(page==='boss')renderBoss();if(page==='clock')calendar()},30000);
 if(ext)chrome.runtime.onMessage.addListener(msg=>{
   if(msg.refresh===Number(new URLSearchParams(location.search).get('tab')))sync();

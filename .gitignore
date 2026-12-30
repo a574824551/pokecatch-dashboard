@@ -14,3 +14,5 @@ coverage/
 !Chrome扩展/manifest.json
 src/baseline.js
 !downloads/PokeCatch-*-zh-CN.zip
+*.csv
+*.jsonl

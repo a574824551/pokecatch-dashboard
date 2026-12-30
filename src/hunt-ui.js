@@ -78,7 +78,7 @@ function huntLog(){
     return '<div class="huntLogRow"><div><b>'+esc(cn(r.id))+'</b><small>'+HUNT_LABEL[r.kind]+'</small></div><b>'+r.tries+
       ' 球'+(r.caught?' · 已抓':'')+'</b><span>'+extra+pct+'</span>'+(r.kind==='roam'||r.caught?'<span></span>':
       '<button data-hunt="'+r.kind+'" data-mon="'+r.id+'">试算</button>')+'</div>';
-  }).join('')||empty(snap?.hunts?'暂无符合条件的投球记录。':'请用 1.7 版书签或扩展重新提取。'));
+  }).join('')||empty(snap?.hunts?'暂无符合条件的投球记录。':'请用 1.8 版书签或扩展重新提取。'));
 }
 function renderBoss(){
   const kind=val('bossType'),id=huntId,a=snap?.hunts?.active,h=snap?.hunts;
@@ -88,7 +88,7 @@ function renderBoss(){
   $('huntRateLabel').hidden=byFight;$('huntWinLabel').hidden=$('huntSecLabel').hidden=!byFight;
   $('huntFailLabel').hidden=!normal;
   $('huntBadge').textContent=r?.caught?'已捕获 · 重新试算':here?'当前挑战':'手动试算';
-  $('huntSource').textContent=!h?'未读取 1.7 版投球记录，仍可手动试算。':!a?'读取时未在神兽捕获战。选择下方目标，或从投球记录点「试算」。':
+  $('huntSource').textContent=!h?'未读取 1.8 版投球记录，仍可手动试算。':!a?'读取时未在神兽捕获战。选择下方目标，或从投球记录点「试算」。':
     '读取时为 '+huntDesc(a)+(a.kind==='elite'?' · 精英Ⅰ至Ⅴ需前台通关，不会投球。':a.kind==='roam'?' · 游走捕获另计。':a.kind==='riddle'?' · 尚未进入捕获。':a.won?' · 已结束。':a.paused?' · 暂停中。':'。')+
     (a.team?'出战 '+a.team.map(([x,,,sh])=>(sh?'★':'')+cn(x)).join('、'):'');
   const sm=here?huntSample:null;

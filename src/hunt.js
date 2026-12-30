@@ -120,7 +120,7 @@ function huntWindow(kind,id,now,requestedHours){
 }
 function huntLines(s,previous){
   const h=s?.hunts;
-  if(!h)return ['神兽捕获 · 旧摘要无投球记录，请用 1.7 版重新提取'];
+  if(!h)return ['神兽捕获 · 旧摘要无投球记录，请用 1.8 版重新提取'];
   const a=h.active,rows=h.rows.filter(x=>!x.caught&&x.tries!=null&&x.kind!=='roam');
   const lines=['神兽捕获 · '+(a?cn(a.id)+' '+HUNT_LABEL[a.kind]+(a.paused?'（暂停）':''):'未在捕获战')];
   if(a?.team)lines.push('首领队伍 '+a.team.map(([id,lv,r,sh])=>(sh?'★':'')+cn(id)+' '+lv+'级 '+r+'阶').join('、'));

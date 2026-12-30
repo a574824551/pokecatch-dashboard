@@ -85,7 +85,7 @@ test('the bookmark, extension, old-summary upgrade and UI filters agree',async()
   const el=id=>w.document.getElementById(id);
   try{
     w.accept({...s,eggPlan:undefined});el('openNursery').click();
-    assert.equal(el('intro').hidden,false);assert.match(el('eggForecast').textContent,/1\.7/);assert.equal(el('eggDetail').hidden,true);
+    assert.equal(el('intro').hidden,false);assert.match(el('eggForecast').textContent,/1\.8/);assert.equal(el('eggDetail').hidden,true);
     w.accept(s);assert.equal(el('eggRows').children.length,5);
     assert.match(el('eggAction').textContent,/第 1、2、14、74 颗/);assert.match(el('eggRows').textContent,/第 75 颗.*自然闪不用喂/);
     el('eggFilter').value='feed';el('eggFilter').dispatchEvent(new w.Event('change'));
@@ -133,7 +133,7 @@ test('刺刺耳只看独立形态位，命中可以超过 100 颗，提前换目
 });
 test('新版摘要只存刺刺耳预测结果，导回两次一致，混入无效位置不影响闪蛋',()=>{
   const a=get({mons:family(132,445,6,74481),laid:217});
-  assert.equal(a.extractVersion,17);
+  assert.equal(a.extractVersion,18);
   const {windows}=a.eggPlan.spiky;
   assert.ok(windows.length===3&&windows[0][0]>100);
   const [n,slot]=windows[0],parents=family(132,445,6,74481);
@@ -177,7 +177,7 @@ test('看板在没有电鼠亲本时也显示可换位置，缺记录时提示�
     w.accept(get({mons:family(132),laid:217+n-1}));
     assert.equal(el('eggDetail').hidden,true);assert.match(el('spiky').textContent,/最早第 1 颗/);
     delete a.eggPlan.spiky;a.extractVersion=14;w.accept(a);
-    assert.equal(el('intro').hidden,false);assert.match(el('spiky').textContent,/1\.7 版/);
+    assert.equal(el('intro').hidden,false);assert.match(el('spiky').textContent,/1\.8 版/);
     assert.equal(el('spiky').querySelectorAll('.spikyList').length,0);
   }finally{w.close()}
 });

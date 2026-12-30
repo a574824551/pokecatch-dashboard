@@ -1,0 +1,33 @@
+<article id="scores" hidden>
+<section id="xrSection">
+  <div class="line">
+    <div class="options">
+      <h2>交换评分总览</h2>
+      <div class="exToggle" role="group" aria-label="评分颜色">
+        <button id="xrStar" aria-pressed="true">★ 异色</button><button id="xrPlain" aria-pressed="false">普通色</button>
+      </div>
+    </div>
+    <div class="options"><button id="xrParents" class="link">补闪光亲本 →</button><button id="xrExport">导出筛选结果 CSV</button></div>
+  </div>
+  <div id="xrLeaders"></div>
+  <div class="xrFilters">
+    <input id="xrQ" type="search" aria-label="搜名称或编号" placeholder="对比多只，用空格隔开">
+    <select id="xrTier" aria-label="评分稀有度"><option value="">全部稀有度</option><option value="2">稀有</option><option value="1">少见</option><option value="0">常见</option></select>
+    <select id="xrScope" aria-label="评分范围"><option value="">全部形态</option><option value="own">手里有的</option><option value="missing">未开图鉴</option><option value="hatch">现有亲本能孵</option><option value="family">缺少的家族</option><option value="gain">进化后涨分</option><option value="tier">进化能升档</option></select>
+    <select id="xrRegion" aria-label="地区筛选"><option value="">全部地区</option></select>
+    <select id="xrSort" aria-label="评分排序"><option value="0">今天评分</option><option value="1">18 天后</option><option value="2">36 天后</option><option value="3">长期评分</option><option value="high">高需求数量</option><option value="iv">我的个体评分</option><option value="baby">子代评分</option><option value="evo">进化后评分</option><option value="gain">进化涨幅</option><option value="number">图鉴编号</option></select>
+    <button id="xrReset">重置</button>
+  </div>
+  <div class="line xrLine"><small id="xrCount" aria-live="polite"></small><label><input type="checkbox" id="xrFamily"> 搜索时显示同家族</label></div>
+  <div class="xrScroll" id="xrScroll" tabindex="0" aria-label="评分表，可以横向滚动">
+    <table id="xrTable"><thead id="xrHead"></thead><tbody id="xrBody"></tbody></table>
+    <div id="xrEmpty" hidden class="empty">没有匹配的形态。试试其他名称，或点重置。</div>
+  </div>
+  <p class="muted" id="xrNote"></p>
+  <details class="exDetails"><summary>每列怎么算？</summary>
+    <p>表中列出可指定形态。评分用中性个体值，越高越适合送出。点表头可排序，点名字查指定交换。任务、占用、收藏和能否产蛋，请在交换页或游戏内确认。</p>
+    <p>「我的分」显示摘要里读到的个体值对应的今日评分范围，含已保护的个体。高需求按中性分直接送出，统计未登记、同色同档、不同编号且任务资格已知的可指定目标数量。每次只能换一只。普通色的需求档位按等待时间估算。</p>
+    <p>「进化后最高」比较所有后续形态，跨稀有度时会标明新档位，不代表当前个体能立刻进化。「子代」按该形态可孵的初始形态计算。长期按卡洛斯额外热度降为零估算。普通色不计入这项加成。</p>
+  </details>
+</section>
+</article>

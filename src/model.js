@@ -104,7 +104,7 @@ function spikyAdvice(s){
   let title,action='';
   if(!sp){
     title=known>=0?'现阵容预计'+eggLabel(known+1):'需要重新提取';
-    action=p?.reason==='counter'?'产蛋计数不完整，等游戏保存后再读取。':'用 1.7 版书签或扩展重新读取，不用提前换亲本。';
+    action=p?.reason==='counter'?'产蛋计数不完整，等游戏保存后再读取。':'用 1.8 版书签或扩展重新读取，不用提前换亲本。';
   }else if(!first){
     title='未来 6,000 颗未命中';
   }else{
@@ -179,7 +179,7 @@ function eggAdvice(s,limit=75){
 }
 function eggLines(s){
   const p=s.eggPlan,plan=eggAdvice(s,100);
-  if(!plan)return [p?eggReasons[p.reason]:'旧摘要没有逐蛋记录，请用 1.7 版书签或扩展重新提取。'];
+  if(!plan)return [p?eggReasons[p.reason]:'旧摘要没有逐蛋记录，请用 1.8 版书签或扩展重新提取。'];
   const point=x=>x?eggLabel(x[0])+'（'+cn(x[1])+'）':'6000 颗内未命中';
   const names=rows=>rows.map(x=>x.no+' '+x.parent+'→'+x.baby).join('、')||'无';
   return ['闪蛋估算 · 自然 '+point(p.natural)+' · 逐颗喂果最早 '+point(p.boosted),
@@ -195,7 +195,7 @@ function validCopy(raw){
   if(!pos(raw.at)||raw.at>8500000000000000||!Array.isArray(raw.mons)||!Array.isArray(raw.dex))throw Error('摘要缺少必填信息。');
   const out={schema:'pc-view-1',special:!!raw.special,mons:[],gems:null,mega:null,eggs:[],parents:[],hits:null,eggNext:null};
   for(const k of ['at','chapter','zone','money','bp','shards','underBest','tower','battles','fruit','berryEnd','wild'])out[k]=pos(raw[k]);
-  if([14,15,16,17].includes(raw.extractVersion))out.extractVersion=raw.extractVersion;
+  if([14,15,16,17,18].includes(raw.extractVersion))out.extractVersion=raw.extractVersion;
   out.routeSeconds=Number.isFinite(raw.routeSeconds)&&raw.routeSeconds>0&&raw.routeSeconds<3600?raw.routeSeconds:null;
   out.dex=ids(raw.dex);out.spark=ids(raw.spark);
   for(const m of raw.mons)if(Array.isArray(m)&&pos(m[0]))out.mons.push([m[0],pos(m[1]),pos(m[2])||0,+!!m[3],Number.isInteger(m[4])&&m[4]>=-3&&m[4]<=6?m[4]:0]);
@@ -203,7 +203,8 @@ function validCopy(raw){
   out.daily=validDaily(raw.daily);
   out.elite=validElite(raw.elite);
   out.hunts=validHunts(raw.hunts);
-  if(raw.extractVersion===17&&typeof validSlots==='function')out.slots=validSlots(raw.slots);
+  if(raw.extractVersion===18&&out.mons.length===raw.mons.length&&typeof validExchange==='function')out.trade=validExchange(raw.trade,out.mons);
+  if([17,18].includes(raw.extractVersion)&&typeof validSlots==='function')out.slots=validSlots(raw.slots);
   out.training=out.mons.length===raw.mons.length?validTraining(raw.training,out.mons):null;
   out.extra=[pos(raw.extra?.[0]),pos(raw.extra?.[1])];
   if(list(raw.hits).length===3)out.hits=raw.hits.map(h=>ids(h).slice(0,5));

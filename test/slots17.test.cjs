@@ -169,7 +169,7 @@ test('构建后的只读扩展根据倍率单独前移，导入摘要去除识�
       location:{origin:'https://pokecatch-online.app'},
       localStorage:{getItem(key){assert.equal(key,'gachamon-save-v1');return JSON.stringify(raw)}}
     }).result;
-    assert.equal(snapshot.extractVersion,17);
+    assert.equal(snapshot.extractVersion,18);
     assert.doesNotMatch(JSON.stringify(snapshot),/PRIVATE|SYNTHETIC|trainer|session|seed|secret/i);
     return clean(snapshot.slots);
   }
@@ -216,6 +216,6 @@ test('游戏统计给出每段停手局数，手填转数抵扣预算，旧摘�
     assert.match(el('slotSteps').textContent,/第 22 局停/);
     w.accept({...s,at:s.at+10,extractVersion:16,slots:undefined});
     assert.equal(el('slotActions').hidden,true);assert.equal(el('slotModes').hidden,true);
-    assert.match(el('slotAnswer').textContent,/1\.7/);
+    assert.match(el('slotAnswer').textContent,/1\.8/);
   }finally{w.close()}
 });

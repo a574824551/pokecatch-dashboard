@@ -13,13 +13,13 @@ function renderQuick(){
   const stale=d&&d.resetAt<=Date.now();
   const direct=(dest,title,info)=>'<button data-jump="'+dest+'"><small>'+esc(title)+'</small><b>'+esc(info)+' <span>→</span></b></button>';
   put('quickPlan',direct('today',d?'每日机会 · 联盟待选 '+planNum(pending)+' 颗':'今日与精英',
-    !d?'用 1.7 版补全进度':stale?'已跨日，请重新提取':'方块'+showRuns(d.bloc)+' · 工厂'+showRuns(d.candy))+
+    !d?'用 1.8 版补全进度':stale?'已跨日，请重新提取':'方块'+showRuns(d.bloc)+' · 工厂'+showRuns(d.candy))+
     direct('budget','升阶预算 · '+(s.gems?'单只试算':'库存未知'),ready?cn(ready.id)+' 可升 '+PC_RANK[ready.goal]+(ready.stone&&ready.goal===5?' · 同色石':''):'查看目标与缺口')+
     direct('mines','地下通道 · '+mineTrips(m),collectTime(m,Date.now())||(tripWaves(m).length?'分批派出 '+tripWaves(m).join('＋'):'查看坑位和借宠')));
 }
 function renderToday(){
   const d=snap?.daily,now=Date.now(),stale=d&&d.resetAt<=now;
-  const update=empty('请用 1.7 版本的书签或扩展重新提取。旧摘要里没有这项记录。');
+  const update=empty('请用 1.8 版本的书签或扩展重新提取。旧摘要里没有这项记录。');
   $('todayReset').textContent=d?stamp(d.resetAt)+' 刷新 · 北京时间':'';
   $('todayReset').classList.toggle('star',!!stale);
   if(!d){
@@ -55,7 +55,7 @@ function renderToday(){
 function renderElite(){
   const e=snap?.elite,t=val('gemType');
   if(!e){
-    put('eliteSources',empty('用 1.7 版重新提取后，可核对待选宝石、联盟首通和首领奖励。'));
+    put('eliteSources',empty('用 1.8 版重新提取后，可核对待选宝石、联盟首通和首领奖励。'));
     put('leagueCards','');put('bossCards','');return;
   }
   const {pending,leagues,bosses}=eliteSources(e,t);
@@ -188,7 +188,7 @@ function renderDraft(){
     (plan.reserved.length?'<p class="muted">预留给普通坑　'+esc(plan.reserved.map(x=>x.label).join('、'))+'</p>':'')+
     (!stale&&m.remaining&&borrow?(!m.friends?'<p class="star">未读到好友借宠，当前只排自有精灵。展开「好友借出的」并清空筛选，再提取一次即可加入。</p>':
       m.partial?'<p class="star">借宠名单可能不全，仅纳入本次可见的精灵。</p>':
-      m.friends.some(f=>f.left==null)?'<p class="muted">旧摘要未记录每位好友的剩余额度，已扣除可见借用。请用 1.7 版重读后确认。</p>':''):'')+
+      m.friends.some(f=>f.left==null)?'<p class="muted">旧摘要未记录每位好友的剩余额度，已扣除可见借用。请用 1.8 版重读后确认。</p>':''):'')+
     info+(plan.picks.length?'<div class="draftGrid">'+plan.picks.map(renderPitCard).join('')+'</div>'+
     '<p class="muted">按预计耗时从长到短排列。每支入选队伍抽样 '+plan.picks[0].runs+' 次，层数、过关率和碎片为估算。换掉一只会重排整轮。</p>':''));
 }

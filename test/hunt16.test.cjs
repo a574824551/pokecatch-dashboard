@@ -13,7 +13,7 @@ const read=new vm.Script(text('Chrome扩展/read.js'));
 const extract=(o,at=now)=>plain(read.runInNewContext({location:{origin:'https://pokecatch-online.app'},Date:class extends Date{static now(){return at}},localStorage:{getItem:()=>JSON.stringify(o)}}).result);
 test('神兽投球分开保存普通、游走、轮换、异色和形态，不导出识别信息',()=>{
  const a=extract(save()),h=a.hunts;
- assert.equal(a.extractVersion,17);assert.equal(h.boost,1.5);
+ assert.equal(a.extractVersion,18);assert.equal(h.boost,1.5);
  assert.deepEqual(h.active.team,[[272,100,5,1],[462,100,5,0]]);
  assert.equal(h.active.kind,'shiny');assert.equal(api.huntRow(a,'shiny',245).tries,30);
  assert.equal(api.huntRow(a,'normal',643).tries,300);assert.equal(api.huntRow(a,'roam',380).tries,2);
@@ -85,6 +85,6 @@ test('离线 HTML 可用两份读取测速、切换首领、手动估时、清�
    w.accept(extract(save(38,1000000),now+1000000));
    assert.equal(el('huntMethod').value,'fight');assert.equal(el('huntWin').value,'90');
    const old=extract(save());delete old.hunts;delete old.extractVersion;w.accept(old);
-   assert.match(el('huntSource').textContent,/1\.7/);w.show('home');assert.equal(el('huntStrip').hidden,true);
+   assert.match(el('huntSource').textContent,/1\.8/);w.show('home');assert.equal(el('huntStrip').hidden,true);
  }finally{w.close()}
 });

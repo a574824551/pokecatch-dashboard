@@ -101,15 +101,15 @@ function renderSlots(){
   const s=snap?.slots,raw=Number(val('slotBudget')),goal=Number(val('slotGoal')),rate=Number(val('slotYield'));
   const budget=Math.floor(raw*10000),cap=Math.min(budget,snap&&!snap.history?snap.money??budget:budget);
   slotView=null;slotCheck();
-  $('slotAsOf').textContent=s?stamp(snap.at)+' · 库存 '+nfmt(s.coins)+' 代币':'等待 1.7 摘要';
+  $('slotAsOf').textContent=s?stamp(snap.at)+' · 库存 '+nfmt(s.coins)+' 代币':'等待 1.8 摘要';
   $('slotUseRate').hidden=!(s?.balls>0&&s.blue!=null&&s.blue<=s.balls);
   const basis=s?.balls>0&&s.blue!=null?'弹珠台统计 '+nfmt(s.balls)+' 颗球、'+nfmt(s.blue)+' 颗神奇糖果。':'';
   $('slotBasis').textContent=(s?'存档可用 '+(snap.money==null?'金额未知':slotCost(snap.money))+'。':'')+
     (cap<budget?'按余额限制总预算。':'')+basis+'默认每万代币 32 颗是玩家样本，弹珠收益只作估算。';
   const fail=msg=>{put('slotAnswer',empty(msg));$('slotOrigin').textContent='';$('slotModes').hidden=true;$('slotSteps').innerHTML='';$('slotCopy').disabled=true;$('slotDone').textContent=''};
   $('slotActions').hidden=!s;
-  if(!s)return fail(snap?.extractVersion===17?'未读到完整的游戏城计数或本地计算条件，请等游戏保存后重新提取。':
-    '旧摘要不能复算个人顺序。请重新拖入 1.7 书签或重新加载扩展，停下自动旋转并等 5 秒，在原游戏页读取。无需先花金币。');
+  if(!s)return fail([17,18].includes(snap?.extractVersion)?'未读到完整的游戏城计数或本地计算条件，请等游戏保存后重新提取。':
+    '旧摘要不能复算个人顺序。请重新拖入 1.8 书签或重新加载扩展，停下自动旋转并等 5 秒，在原游戏页读取。无需先花金币。');
   if(slotCompare&&['mismatch','different','range'].includes(slotCompare.status)){
     $('slotActions').hidden=true;return fail('前后记录无法验证，已暂停显示推荐。请单独导入当前账号新提取的一份摘要。');
   }
