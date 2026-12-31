@@ -18,12 +18,12 @@ function collectTime(m,now){
   return last<=now?'已过预计齐收时间，请重读':'预计 '+stamp(last)+' 齐收 · 约 '+Math.ceil((last-now)/60000)+' 分钟后';
 }
 const mineMemberKey=m=>m.join('/');
-function mineProfile(m,key,s,ix,loan,shinyRates){
+function mineProfile(m,key,s,ix,loan,shinyRates,godBonus=0){
   const [id,lv,rank,shiny]=m,meta=DB.mon[id],facts=PC_FACTS.species[id];
   if(!meta||!facts||!lv||rank==null||rank>5||lv>100)return null;
   const [types,base,learn,single]=facts;
   const training=loan?null:s.training?.[ix];
-  const mult=(1+(shiny?(loan?0.1:shinyRates[meta[2]]||0):0))*1.15**rank;
+  const mult=(1+(shiny?(loan?0.1:shinyRates[meta[2]]||0):0))*(1+godBonus)*1.15**rank;
   const [hp,atk,def,spa,spd,spe]=base.map((v,k)=>{
     const stat=PC_STATS[k-1],w=(training?.up?.[stat]||0)/25;
     const taste=k===0?1:training?.down===stat ? .8 : 1+.2*w*(1.6-.6*w);
@@ -50,13 +50,38 @@ function mineCompatible(team,x){
 function mineRoster(s,{hold,protect,borrow,exclude}){
   const m=s.mines,blocked=new Map(),spent=new Set(m.usedIndices||[]);
   if(!m.usedIndices)for(const row of m.used||[])blocked.set(mineMemberKey(row),(blocked.get(mineMemberKey(row))||0)+1);
+  // Arceus can change to other owned forms of its color while exploring.
+  // It consumes that color's single daily use. Count each rank-V form once.
+  const god=row=>DB.mon[row[0]]?.[1]===493,colors=new Set((m.used||[]).filter(god).map(row=>+!!row[3]));
+  const forms=new Set(),faces=new Map();
+  s.mons.forEach((row,i)=>{
+    if(!god(row))return;
+    if(row[2]===5&&row[4]!==-3)forms.add(row[0]);
+    if(spent.has(i)||row[4]===-2||hold&&row[4]>0||protect.includes(i)||exclude.has('m'+i))colors.add(+!!row[3]);
+  });
+  const godBonus=forms.size>=18 ? .2 : forms.size*.01;
   const rates=getDex(s).rs.map((r,i)=>Math.min(.2,.02*Math.floor(10*r.shiny/DB.limits[i])));
   const candidates=[];
   for(let i=0;i<s.mons.length;i++){
     const row=s.mons[i],pos=row[4],signature=mineMemberKey(row.slice(0,4));
     if(blocked.get(signature)){blocked.set(signature,blocked.get(signature)-1);continue}
-    if(spent.has(i)||pos<0||hold&&pos>0||protect.includes(i)||s.training?.[i]?.factory||exclude.has('m'+i))continue;
-    const x=mineProfile(row,'m'+i,s,i,null,rates);if(x)candidates.push(x);
+    if(god(row)&&colors.has(+!!row[3])||s.training?.[i]?.untyped||spent.has(i)||pos<0||hold&&pos>0||protect.includes(i)||s.training?.[i]?.factory||exclude.has('m'+i))continue;
+    const x=mineProfile(row,'m'+i,s,i,null,rates,god(row)?godBonus:0);
+    if(!x)continue;
+    if(!god(row)){candidates.push(x);continue}
+    const color=+!!x.shiny;
+    if(!faces.has(color))faces.set(color,[]);
+    faces.get(color).push(x);
+  }
+  for(const list of faces.values()){
+    list.sort((a,b)=>b.lv-a.lv||b.rank-a.rank);
+    const [main,...other]=list;
+    if(other.length){
+      main.faces=other;
+      for(const type in main.power)main.power[type]=Math.max(...list.map(x=>x.power[type]));
+      main.label+='（同色共 '+list.length+' 形态）';
+    }
+    candidates.push(main);
   }
   const limits=new Map(),taken=new Map();
   for(const f of m.friends||[]){
@@ -73,7 +98,8 @@ function mineRoster(s,{hold,protect,borrow,exclude}){
 // Screen individual candidates, then score complete triples against specific dual
 // types. Keep alternatives that still work when earlier pits use the top picks.
 function pitTriples(pool,roster,goal){
-  const affinity=x=>pool.types.reduce((a,t)=>a+x.power[t],0)*(1+(x.loan?.bonus||0)/250);
+  const ignoreLoan=goal==='geodes'||goal==='depth';
+  const affinity=x=>pool.types.reduce((a,t)=>a+x.power[t],0)*(ignoreLoan?1:1+(x.loan?.bonus||0)/250);
   const ranked=roster.map(x=>({x,score:affinity(x)})).sort((a,b)=>b.score-a.score);
   const chosen=[];
   for(const loan of [false,true]){
@@ -98,7 +124,7 @@ function pitTriples(pool,roster,goal){
         const v=.63*best+.37*(x+y+z)-.12*Math.min(x,y,z);
         sum+=v*(i<pool.guard.length?2:1);worst=Math.min(worst,v);
       }
-      const score=(sum+6*worst)*(1+(third.loan?.bonus||0)/(goal==='depth'?1e5:goal==='shards'?100:300));
+      const score=(sum+6*worst)*(1+(third.loan?.bonus||0)/(ignoreLoan?Infinity:goal==='shards'?100:300));
       rows.push({team:[...pair,third],score});
     }
   }
@@ -121,6 +147,8 @@ function pitShortlist(rows){
 }
 function pitUtility(e,goal){
   if(goal==='depth')return e.depth+.18*e.lo+20*e.p300+9*e.p250+5*e.p200;
+  // Optimize direct drops of supreme geodes. Lower tiers only break ties.
+  if(goal==='geodes')return e.geodes[4]+e.geodes[3]*1e-4+e.geodes[2]*1e-6;
   if(goal==='shards')return e.shards;
   if(goal==='speed')return e.shards*60/e.minutes;
   return e.shards*.55+e.depth*.22+e.lo*.05+5*e.p250+8*e.p300-.09*e.minutes;
@@ -138,7 +166,7 @@ function pitEvaluate(row,pool,starts,goal,runs){
     const wall=PIT_WALL[PIT_STARTS.indexOf(start)];
     const delta=(PIT_WALL[PIT_STARTS.indexOf(initial)]-wall)*Math.max(0,Math.min(250,e.depth)-initial);
     const minutes=Math.max(1,e.minutes-((start-initial)*(wall+12)+delta)/60);
-    const score=pitUtility({...e,start,minutes,shards:pitReward(start,e.depth,bonus)},goal);
+    const score=pitUtility({...e,start,minutes,...pitLoot(start,e.depth,bonus,pool.supreme)},goal);
     if(score>top){best=start;top=score}
   }
   if(best!==initial)e=pitEstimate(row.team,pool,best,runs);
@@ -242,11 +270,13 @@ function proposeMines(s,{hold=true,borrow=true,reserve=true,protect=[],now=Date.
   const minutes=Math.max(0,...picks.map(p=>p.minutes));
   const wait=preview?Math.max(0,...m.slots.filter(x=>x.status==='active'&&x.end).map(x=>x.end-now)):0;
   if(minutes&&m.resetAt&&now+wait+minutes*60000>=m.resetAt)warnings.push('预计齐收会跨日。若还有剩余次数，注意在刷新前派完。');
-  return {picks,reserved,reason:warnings.join(' '),goal,preview,minutes,
+  const geodes=Array.from({length:5},(_,i)=>picks.reduce((a,x)=>a+x.geodes[i],0));
+  const rareCandy=picks.reduce((a,x)=>a+x.rareCandy,0);
+  return {picks,reserved,geodes,rareCandy,reason:warnings.join(' '),goal,preview,minutes,
     skipped:bays.filter(b=>!picks.some(p=>p.index===b.index)),shards:picks.reduce((a,x)=>a+x.shards,0)};
 }
 function pitSummary(p){
-  return p.start+' 层起 · 平均 '+p.depth+' 层 · 约 '+p.minutes+' 分钟 · 碎片约 '+Math.round(p.shards);
+  return p.start+' 层起 · 平均 '+p.depth+' 层 · 约 '+p.minutes+' 分钟 · 碎片约 '+Math.round(p.shards)+' · 至尊晶洞约 '+p.geodes[4].toFixed(2);
 }
 function mineDraftLines(s,plan){
   const m=s?.mines;if(!m)return [];

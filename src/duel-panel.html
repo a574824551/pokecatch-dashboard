@@ -1,0 +1,33 @@
+<article id="duel" hidden>
+<section>
+  <div class="line"><h2>神兽配队</h2><span id="duelSource" class="pill"></span></div>
+  <p class="muted">选一个目标，同时试算全自有和借一只的六人队。胜率只算这一场能否打赢，抓到的概率另算。</p>
+  <div class="duelForm">
+    <label>查找神兽<input type="search" id="duelQuery" placeholder="名称或编号" autocomplete="off"></label>
+    <label>目标与形态<select id="duelTarget"></select></label>
+    <label>挑战阶段<select id="duelStage"></select></label>
+    <label>每队复测<select id="duelRuns"><option value="300">300 场 · 快速</option><option value="1000" selected>1,000 场</option><option value="3000">3,000 场 · 精细</option></select></label>
+    <button id="duelGo" disabled>开始模拟</button>
+  </div>
+  <p id="duelFacts"></p>
+  <div class="options">
+    <label><input id="duelStars" type="checkbox"> 只用闪光</label>
+    <label><input id="duelRelease" type="checkbox"> 假设已收回占用队员</label>
+    <label><input id="duelTrade" type="checkbox" checked> 培养时考虑交换闪光</label>
+    <label>培养参考 <select id="duelFocus"><option value="auto">较高胜率队</option><option value="self">全自有队</option><option value="loan">借宠队</option></select></label>
+  </div>
+  <details><summary>借宠属性与模拟范围</summary>
+    <div class="options">
+      <label>未知闪图加成 % <input id="duelBonus" type="number" min="0" max="20" value="0"></label>
+      <label>未知借宠口味 <select id="duelTaste"><option value="">无加减</option><option value="atk">满物攻，减特攻</option><option value="spa">满特攻，减物攻</option></select></label>
+      <button id="duelRestore" hidden>恢复已排除的借宠</button>
+    </div>
+    <p>只对缺失的借宠属性使用以上假设。友情奖励不计战力，借宠按全招式可用估算。自有队员按摘要的口味、禁用招式和地区闪光图鉴估算。占用包括培育屋、地下通道与糖果工厂。</p>
+    <p>按 v0.6.401 的属性、速度、招式、异常状态和首领反击等逐场模拟，先筛候选再换位复赛，无法穷举全部队伍。按满血入场，不计遭遇前消耗、世界首领换形与随机天气变化。实际开放时间、借用资格以游戏为准。</p>
+    <p>相同输入可复现。95% 区间只反映抽样波动，实际规则偏差另计。即使复测全胜，也仍可能翻车。</p>
+  </details>
+  <p id="duelProgress" role="status" aria-live="polite"></p>
+  <progress id="duelMeter" hidden max="100" value="0" aria-label="配队进度"></progress>
+</section>
+<div id="duelResult"></div>
+</article>

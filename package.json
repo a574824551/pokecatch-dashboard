@@ -1,6 +1,6 @@
 {
   "name": "pokecatch-dashboard",
-  "version": "1.8.2",
+  "version": "2.1.0",
   "private": true,
   "description": "PokeCatch 中文挂机看板，提供离线 HTML、Chrome 扩展和本地摘要分析。",
   "scripts": {

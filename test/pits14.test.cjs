@@ -3,7 +3,7 @@ const {JSDOM,VirtualConsole}=require('jsdom');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const api=Function(['catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch']
   .map(k=>read('src/'+k+'.js')).join('\n')+
-  '\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);return {proposeMines,pitPool,pitStarts,pitReward,mineRoster,pitJoint,validCopy,MINE_NAMES,PC_PITS,PC_MOVE_LIST,PC_FACTS,DB};')();
+  '\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);return {proposeMines,pitPool,pitStarts,pitReward,pitBest,pitStrike,pitMoves,pitHpPower,pitLoot,mineCompatible,mineRoster,pitJoint,validCopy,MINE_NAMES,PC_PITS,PC_MOVE_LIST,PC_FACTS,DB};')();
 const {proposeMines,pitPool,pitStarts,pitReward,mineRoster,pitJoint,validCopy}=api;
 const ids=[3,272,279,481,445,609,462,250,226,80,80,70801,376,485,382,72481,589,282,598];
 function sample(){
@@ -14,8 +14,8 @@ function sample(){
       records:{meteor:{best:284,from:100,runs:25,team:[[3,1,0],[272,1,0],[376,1,1]]}},
       friends:[72481,445,376,289].map(id=>({id,state:'ready',no:1,left:1,bonus:10,shiny:1,rank:5,level:100}))}};
 }
-test('v0.6.35 tables cover 12 themes, all regional progression levels and every move',()=>{
-  assert.equal(api.PC_PITS.version,'0.6.35');
+test('v0.6.401 tables cover 12 themes, all regional progression levels and every move',()=>{
+  assert.equal(api.PC_PITS.version,'0.6.401');
   assert.equal(api.PC_PITS.moves.length,api.PC_MOVE_LIST.length);
   assert.equal(Object.keys(api.MINE_NAMES).length,12);
   for(const [i,key] of api.PC_MOVE_LIST.entries()){
@@ -96,4 +96,51 @@ test('hourly yield compares one synchronized collection, including time spent wa
   const pick=(key,shards,minutes)=>({team:[{key}],minutes,shards,score:60*shards/minutes});
   const q=pitJoint([{choices:[pick('a',30,15),pick('b',90,60)]},{choices:[pick('c',80,60)]}],2,'speed');
   assert.equal(q[0].team[0].key,'b');
+});
+
+test('0.6.401 move lists, base stats and HP-sensitive move selection use current values',()=>{
+  const {PC_FACTS:{species},PC_MOVE_LIST:keys,pitMoves,pitStrike,pitBest,pitHpPower}=api;
+  assert.deepEqual(species[289][1],[150,100,100,60,65,60]);
+  assert.deepEqual([184,308,660].map(id=>species[id][1][1]),[90,100,95]);
+  const learned=id=>new Map(species[id][2].flatMap((lv,i,arr)=>i%2?[]:[[keys[arr[i+1]],lv]]));
+  assert.deepEqual(['thunder-fang','ice-fang','fire-fang'].map(k=>learned(248).get(k)),[94,97,100]);
+  assert.equal(learned(716).get('geomancy'),65);
+  assert.equal(learned(6).get('dragon-claw'),44);
+  const stats=[200,200,200,200,200,200],learn=[1,keys.indexOf('water-spout'),1,keys.indexOf('surf')];
+  const moves=pitMoves(['water'],learn,stats,100),target={types:['normal'],stats};
+  const full=pitStrike(moves,target,100,1),fallback=pitStrike(pitMoves(['water'],learn,stats,100,['water-spout']),target,100,1);
+  assert.ok(pitBest(full,1,1).force>pitBest(fallback,1,1).force);
+  assert.deepEqual(pitBest(full,.1,1),pitBest(fallback,.1,1));
+  assert.equal(pitHpPower('crush-grip',.7,.2),.2);
+  assert.equal(pitHpPower('brine',1,.5),2);
+  assert.equal(pitHpPower('reversal',.03,.7),5);
+  assert.equal(pitHpPower('flail',1,1),.5);
+});
+test('Arceus shares a use per color and one position per team, excluding untyped and helper rows',()=>{
+  const s=sample(),options={hold:true,borrow:false,protect:[],exclude:new Set()};
+  s.mons=[[493,100,5,0,0],[49301,100,5,0,0],[49302,100,5,1,0],[49303,100,4,1,0],[376,100,5,1,-1]];
+  s.training={3:{untyped:true}};
+  const team=mineRoster(s,options);
+  assert.equal(team.length,2);
+  assert.equal(team[0].faces[0].id,49301);
+  assert.equal(team[1].faces,undefined);
+  assert.equal(team[0].stats[0],Math.floor(350*1.15**5*1.03));
+  assert.equal(api.DB.mon[49301][3],'supreme');
+  assert.equal(api.mineCompatible([team[0]],team[1]),false);
+  s.mines.used=[s.mons[1].slice(0,4)];
+  assert.deepEqual(mineRoster(s,options).map(x=>x.id),[49302]);
+  s.mines.used=[];s.mons[1][4]=-2;
+  assert.deepEqual(mineRoster(s,options).map(x=>x.id),[49302]);
+});
+test('250+ floor weights, daily bonus boundaries and aggregate geode estimates',()=>{
+  const {pitLoot}=api,base=pitLoot(100,249),deep=pitLoot(100,250),loan=pitLoot(100,250,10);
+  assert.equal(pitLoot(100,149).geodes[4],0);
+  assert.ok(Math.abs(deep.geodes[4]-base.geodes[4]-2*1.2*1.15*(.45/725.95+.57/88.99))<1e-8);
+  assert.deepEqual(loan.geodes,deep.geodes);
+  assert.equal(loan.shards,deep.shards*1.1);
+  assert.equal(loan.rareCandy,deep.rareCandy*1.1);
+  const q=proposeMines(sample(),{goal:'geodes',reserve:false,start:150});
+  assert.equal(q.picks.length,2);
+  assert.equal(q.geodes[4],q.picks[0].geodes[4]+q.picks[1].geodes[4]);
+  assert.ok(q.rareCandy>0&&q.geodes[4]>0);
 });

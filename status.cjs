@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
 const args=process.argv.slice(2),context={};
 const read=n=>fs.readFileSync(path.join(__dirname,'src',n+'.js'),'utf8');
-vm.runInNewContext(['exchange-read','slots','catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(read).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);'+'\nthis.tools={proposeMines,mineDraftLines,getDex,cn,report,validCopy,stones,tagMon,locationInfo,forecast,stamp};',context);
+vm.runInNewContext(['breeding','exchange-read','exchange-data','exchange','pusher-read','pusher','slots','catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(read).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);'+'\nthis.tools={proposeMines,mineDraftLines,getDex,cn,report,validCopy,stones,tagMon,locationInfo,forecast,stamp};',context);
 const {getDex,cn,report,validCopy,stones,tagMon,locationInfo,forecast,stamp}=context.tools;
 function summary(filename){
   const stat=fs.lstatSync(filename);

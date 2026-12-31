@@ -108,7 +108,9 @@ function exRoutes(ctx,u,egg=false){
 }
 function exParents(s,shiny,roster=exRoster(s,shiny)){
   const roots=new Map();
+  const helpers=new Set((s.nursery?.supports||[]).map(h=>s.parents[h.slot]).filter(Boolean).map(([id,star])=>id+'/'+star));
   for(const u of roster.units){
+    if(u.p===-1&&helpers.has(u.id+'/'+Number(shiny)))continue;
     if(u.noEgg||u.id===132||PC_NO_EGG.has(u.id)||PC_EXCHANGE.noEgg.includes(u.id)||
        !DB.mon[u.root]||exGrade(u.root)<0||u.p===-3)continue;
     if(PC_EXCHANGE.questEgg?.includes(u.id)&&!s.trade?.eggQuest?.includes(u.id)&&u.p!==-1)continue;

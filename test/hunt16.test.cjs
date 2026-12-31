@@ -13,7 +13,7 @@ const read=new vm.Script(text('Chrome扩展/read.js'));
 const extract=(o,at=now)=>plain(read.runInNewContext({location:{origin:'https://pokecatch-online.app'},Date:class extends Date{static now(){return at}},localStorage:{getItem:()=>JSON.stringify(o)}}).result);
 test('神兽投球分开保存普通、游走、轮换、异色和形态，不导出识别信息',()=>{
  const a=extract(save()),h=a.hunts;
- assert.equal(a.extractVersion,18);assert.equal(h.boost,1.5);
+ assert.equal(a.extractVersion,21);assert.equal(h.boost,1.5);
  assert.deepEqual(h.active.team,[[272,100,5,1],[462,100,5,0]]);
  assert.equal(h.active.kind,'shiny');assert.equal(api.huntRow(a,'shiny',245).tries,30);
  assert.equal(api.huntRow(a,'normal',643).tries,300);assert.equal(api.huntRow(a,'roam',380).tries,2);
@@ -42,12 +42,12 @@ test('250 个普通有效球失败后才加成，逐球累乘，限时果按到�
  assert.equal(api.huntPlan({kind:'normal',misses:-1}),null);
  assert.equal(api.huntPlan({kind:'normal',misses:.2}),null);
 });
-test('闪光永远按每胜一球 1% 计算，99 次失败不抵扣未来胜场',()=>{
+test('非轮换闪光按每胜一球 1% 计算，99 次失败不抵扣未来胜场',()=>{
  const r=api.huntPlan({kind:'shiny',n:100,misses:300,boost:1.5,boostMs:99999999,perHour:20});
  assert.equal(r.next,.01);assert.deepEqual(plain(r.targets.map(x=>x[1])),[69,230,299]);assert.equal(r.targets[0][2],3.45);
  assert.equal(api.huntPace(90,135),24);assert.equal(api.huntPace(0,1),null);
  assert.equal(api.huntPercent(r.probability),'63.40%');assert.equal(r.chance(0),0);
- assert.equal(api.huntPlan({kind:'mega',misses:1000}).next,.01);
+ assert.equal(api.huntPlan({kind:'mega',misses:1000}).next,.761);
 });
 test('同档测速排除计数退回、目标更换、阵容改变、已结束和异常速度',()=>{
  let a=extract(save()),b=extract(save(36,900000),now+900000);
@@ -85,6 +85,44 @@ test('离线 HTML 可用两份读取测速、切换首领、手动估时、清�
    w.accept(extract(save(38,1000000),now+1000000));
    assert.equal(el('huntMethod').value,'fight');assert.equal(el('huntWin').value,'90');
    const old=extract(save());delete old.hunts;delete old.extractVersion;w.accept(old);
-   assert.match(el('huntSource').textContent,/1\.8/);w.show('home');assert.equal(el('huntStrip').hidden,true);
+   assert.match(el('huntSource').textContent,/2\.1/);w.show('home');assert.equal(el('huntStrip').hidden,true);
  }finally{w.close()}
+});
+test('新版周二按组展示，普通、闪光及 X/Y 计数互不污染，不推断未公布周',()=>{
+  const tue=Date.parse('2027-01-05T12:00:00Z');
+  assert.deepEqual(plain(api.huntSchedule(tue)),{week:'2027-01-05',bosses:[71501,71502],active:true});
+  assert.deepEqual(plain(api.huntSchedule(tue+86400000).bosses),[]);
+  assert.equal(api.huntWindow('shiny',73831,tue,5).hours,0);
+  assert.equal(api.huntWindow('shiny',71501,tue,5).hours,5);
+  assert.equal(api.huntPlan({kind:'shiny',id:71502,misses:249}).next,.01);
+  const p=api.huntPlan({kind:'shiny',id:71502,misses:250,boost:1.5,boostMs:6000000,n:2,perHour:100});
+  assert.equal(p.next,.011);assert.equal(p.boosted,0);assert.ok(Math.abs(p.probability-(1-.989*.988))<1e-10);
+  assert.equal(api.huntPlan({kind:'mega',misses:1239}).next,1);
+  assert.equal(api.huntPlan({kind:'shiny',id:717,misses:1239}).next,.01);
+  assert.equal(api.huntPlan({kind:'shiny',id:493,misses:1239}).next,.01);
+  assert.equal(api.huntTips(71501)[0],72821);assert.equal(api.huntTips(71502)[0],435);
+  const s=save();s.megaRaid={pick:{w:'2027-01-12',id:73831,uid:'secret'}};s.elite[71502]={mc:{tries:250},cx:{tries:290}};
+  const a=extract(s);
+  assert.equal(api.huntRow(a,'mega',71502).tries,250);assert.equal(api.huntRow(a,'shiny',71502).tries,290);
+  assert.deepEqual(plain(api.huntSchedule(tue+86400000,a.hunts).bosses),[73821,73831,73841]);
+  assert.doesNotMatch(JSON.stringify(a.hunts),/secret/);
+  assert.match(api.huntLines(a).join('\n'),/下一球 5.10%/);
+});
+test('二盾普通和闪光依期次隔离，旧期待选保留。Ⅰ至Ⅳ为至尊三选一，Ⅴ解锁闪光',()=>{
+  const s=save(),of=['fire','dragon','flying'];
+  s.wb={tryEd:5,caught:5,fight:{n:5,fallAt:now-47*3600000,s2:now-30*3600000,types:of},s2:{ed:5,n:3,used:{PRIVATE:1}}};
+  s.elite[493]={ed:5,t:5,r:{t:5},cx:{tries:28},picks:[{ed:4,t:3,of},{ed:5,t:4,of,uid:'secret'},{ed:5,t:5,of},{ed:5,t:1,of:['attack','fire','dragon']}]};
+  const a=extract(s),h=a.hunts;
+  assert.equal(h.world.tier,5);assert.equal(h.world.picks.length,2);assert.equal(h.world.second,true);
+  assert.equal(api.huntRow(a,'world',493).caught,true);assert.equal(api.huntRow(a,'shiny',493).tries,28);
+  assert.equal(api.huntWindow('shiny',493,now,8,h).hours,1);
+  assert.doesNotMatch(JSON.stringify(h),/secret|PRIVATE|attack/);
+  assert.deepEqual(plain(api.validHunts(h)),h);
+  s.wb.ed=6;
+  const b=extract(s);
+  assert.equal(b.hunts.world.tier,0);assert.equal(b.hunts.world.picks.length,2);
+  assert.equal(api.huntRow(b,'world',493),undefined);assert.equal(api.huntRow(b,'shiny',493),undefined);
+  assert.equal(api.huntWindow('shiny',493,now,8,b.hunts).hours,0);
+  const rows=api.huntShieldRows([[493,100,5,1,0],[49301,100,5,1,0],[3,100,0,0,0],[3,100,0,1,-1],[130,100,0,0,0]],'water');
+  assert.equal(rows.length,2);assert.equal(rows[0].row[0],3);assert.equal(rows[0].score,307.5);
 });

@@ -3,7 +3,7 @@ const {JSDOM,VirtualConsole}=require('jsdom');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const capture=new vm.Script(read('Chrome扩展/read.js'));
 const model={};
-vm.runInNewContext(['catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(f=>read('src/'+f+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
+vm.runInNewContext(['breeding','catalog','facts','sched','training','daily','elite','model','hunt','planner','pit-data','pit-sim','dispatch'].map(f=>read('src/'+f+'.js')).join('\n')+'\nconst PC_MOVE_KEYS=new Set(PC_MOVE_LIST);',model);
 const plain=x=>JSON.parse(JSON.stringify(x));
 const family=(...ids)=>ids.map(id=>({mon:{id,shiny:id!==132}}));
 // Synthetic regression case. The first natural hit is at 75, with a berry hit at 74.
@@ -42,7 +42,7 @@ test('server flags override saved colors, old summaries stay readable, invalid i
   const s=get({eggs:[{id:374,so:0,shiny:true},{id:436,so:1},{id:363,shiny:false}]});
   assert.deepEqual(s.eggs,[[374,false,true],[436,true,true],[363,false,true]]);
   const preserved=plain(model.validCopy({...s,eggPlan:undefined}));
-  assert.equal(preserved.eggPlan,null);assert.deepEqual(preserved.eggNext,[75,376]);
+  assert.equal(preserved.eggPlan,null);assert.equal(preserved.eggNext,null);
   assert.match(model.report(preserved,null),/旧摘要没有逐蛋记录/);
   assert.equal(get({mons:family(376)}).eggPlan.reason,'ditto');
   assert.equal(get({mons:family(132,707,150,474,17201,442,47901)}).eggPlan.reason,'parent');
@@ -85,7 +85,7 @@ test('the bookmark, extension, old-summary upgrade and UI filters agree',async()
   const el=id=>w.document.getElementById(id);
   try{
     w.accept({...s,eggPlan:undefined});el('openNursery').click();
-    assert.equal(el('intro').hidden,false);assert.match(el('eggForecast').textContent,/1\.8/);assert.equal(el('eggDetail').hidden,true);
+    assert.equal(el('intro').hidden,false);assert.match(el('eggForecast').textContent,/2\.1/);assert.equal(el('eggDetail').hidden,true);
     w.accept(s);assert.equal(el('eggRows').children.length,5);
     assert.match(el('eggAction').textContent,/第 1、2、14、74 颗/);assert.match(el('eggRows').textContent,/第 75 颗.*自然闪不用喂/);
     el('eggFilter').value='feed';el('eggFilter').dispatchEvent(new w.Event('change'));
@@ -133,7 +133,7 @@ test('刺刺耳只看独立形态位，命中可以超过 100 颗，提前换目
 });
 test('新版摘要只存刺刺耳预测结果，导回两次一致，混入无效位置不影响闪蛋',()=>{
   const a=get({mons:family(132,445,6,74481),laid:217});
-  assert.equal(a.extractVersion,18);
+  assert.equal(a.extractVersion,21);
   const {windows}=a.eggPlan.spiky;
   assert.ok(windows.length===3&&windows[0][0]>100);
   const [n,slot]=windows[0],parents=family(132,445,6,74481);
@@ -167,7 +167,8 @@ test('看板在没有电鼠亲本时也显示可换位置，缺记录时提示�
     w.accept(a);assert.match(el('eggs').textContent,/刺刺耳皮丘/);el('openNursery').click();
     assert.match(el('spiky').textContent,/原阵容不会出/);
     assert.ok(el('spiky').textContent.includes('先产 '+(n-1)+' 颗'));
-    assert.ok(el('spiky').textContent.includes('第 '+(slot+1)+' 位'));
+    // In this save slot 0 is the helper. Guest positions start at 1.
+    assert.ok(el('spiky').textContent.includes('第 '+slot+' 个寄放位'));
     w.accept(get({mons:family(132,445,6,74481),laid:217+n-1}));
     el('eggFilter').value='spiky';el('eggFilter').dispatchEvent(new w.Event('change'));
     assert.match(el('eggRows').textContent,/第 1 颗.*需换亲本/);
@@ -177,7 +178,7 @@ test('看板在没有电鼠亲本时也显示可换位置，缺记录时提示�
     w.accept(get({mons:family(132),laid:217+n-1}));
     assert.equal(el('eggDetail').hidden,true);assert.match(el('spiky').textContent,/最早第 1 颗/);
     delete a.eggPlan.spiky;a.extractVersion=14;w.accept(a);
-    assert.equal(el('intro').hidden,false);assert.match(el('spiky').textContent,/1\.8 版/);
+    assert.equal(el('intro').hidden,false);assert.match(el('spiky').textContent,/2\.1 版/);
     assert.equal(el('spiky').querySelectorAll('.spikyList').length,0);
   }finally{w.close()}
 });

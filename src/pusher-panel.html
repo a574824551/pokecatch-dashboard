@@ -1,0 +1,53 @@
+<article id="pusher" hidden>
+<section class="ps-top">
+  <div class="line"><h2>推币机 · 选石与投币</h2><span class="pill neutral" id="psAt"></span></div>
+  <small class="ps-risk">社区工具提醒，提前预测可能违反游戏规则，存在清档或封号风险。</small>
+  <div id="psInit" hidden><p id="psHelp"></p>
+    <button id="psDemo" type="button">试用示例台面</button></div>
+  <div id="psSummary" hidden>
+    <div id="psMeta"></div>
+    <div class="ps-strip" id="psNext"></div>
+    <div id="psMega"></div>
+  </div>
+</section>
+<div id="psWork" hidden>
+  <div class="ps-columns">
+    <section id="psControl">
+      <div class="line"><h2>我要推哪颗</h2><small id="psSize"></small></div>
+      <div class="ps-filter">
+        <select id="psKind" aria-label="奖品类别"><option value="all">全部奖品</option><option value="on">已在场</option><option value="legend">传说宝石</option><option value="rare">稀有及以上</option><option value="gem">全部宝石</option><option value="stone">进化石</option><option value="evo">进化道具</option><option value="mega">胡地超级石</option></select>
+        <input type="search" id="psFind" placeholder="搜 传说冰、火之石、胡地…" aria-label="搜索奖品" maxlength="40">
+      </div>
+      <select id="psPick" aria-label="选择目标和出现次序"></select>
+      <div id="psFocus" aria-live="polite"></div>
+      <div id="psAim"></div>
+      <div class="ps-tools"><button class="link" id="psPractice" hidden>演示 ×1 时机</button><button class="link" id="psArrive" hidden>已投到这颗出奖</button></div>
+      <div id="psRun" hidden>
+        <div id="psTime"><i id="psPin"></i><i id="psDot"></i></div>
+        <small>节奏示范，未同步游戏。圆点经过蓝线时按 ×1。</small>
+      </div>
+      <div class="ps-count">
+        <label>提取后已投 <input id="psUsed" type="number" min="0" max="10000" step="1" inputmode="numeric" value="0"> 枚</label><button class="link" id="psZero">归零</button>
+        <div id="psButtons"><button data-coins="1">+1</button><button data-coins="5">+5</button><button data-coins="10">+10</button><button data-coins="50">+50</button><button data-coins="100">+100</button></div>
+        <small>只记录游戏里已发射的枚数。重新导入会归零，台面位置需另行校正。</small>
+      </div>
+    </section>
+    <section class="ps-plot">
+      <div class="line"><h2 id="psMapTitle">台面位置</h2><button id="psUndo" class="link">恢复原位</button></div>
+      <div id="psBoard"></div>
+      <p class="muted" id="psHint"></p>
+      <div id="psOn"></div>
+    </section>
+  </div>
+  <section>
+    <div class="line"><h2>出现顺序</h2><small id="psRange"></small></div>
+    <div id="psList"></div>
+    <button class="link" id="psMore">展开全部</button>
+  </section>
+</div>
+<section class="ps-note"><details><summary>投币时机怎么算，哪些情况要重新读取？</summary>
+<p>等自动投币和排队发射都停止，等最后一枚落稳后再等 10 秒提取。每投 50 枚出一件普通奖品，按当前商店和宝石池估算。胡地石在场时暂停计数。出现只表示从上方落下，经底部绿色通道掉出才算到手。</p>
+<p>用 ×1，盯住移动投币口。以它最左和最右的折返点为 0% 和 100%，单程约 1.60 秒。点画布的左右位置不会改变发射方向。看板按目标相对得分槽的位置给出瞄点，半路会经过 8 排随机碰撞，还会受到币堆挤压。建议每次只试一枚，推板走完一轮再看。</p>
+<p>本页不读取实时游标，不代投，也无法保证推到指定出口。推进地区、更新游戏、换设备或台面变化后请重新提取。使用预测功能前请留意游戏规则。</p>
+</details></section>
+</article>

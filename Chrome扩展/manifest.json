@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PokeCatch 挂机看板",
-  "version": "1.8.2",
-  "description": "在已登录的游戏标签页读取本地进度，推荐闪光亲本，比较交换与孵蛋方案，查看游戏城倍率与停手计划、神兽捕获、图鉴、矿坑自动配队、好友借宠、口味培养、精英奖励、升阶预算、孵蛋投喂、刺刺耳皮丘倒计时、Mega 石与 48 小时预报。只读，不上传进度。",
+  "version": "2.1.0",
+  "description": "在已登录的游戏页读取本地进度。查看新版培育屋、按窝喂果、闪光交换、神兽配队与胜率模拟、升阶和矿坑配队。只在本机计算，不上传进度。",
   "permissions": ["activeTab", "scripting"],
   "action": { "default_title": "在 PokeCatch 游戏页读取进度" },
   "background": { "service_worker": "worker.js" },

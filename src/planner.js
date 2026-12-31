@@ -14,6 +14,7 @@ function trainingText(s,index){
   const boost=Object.entries(b?.up||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>PC_FLAVOR[k]+' +'+tastePct(v)+'%');
   const parts=b?.down?[...boost,'嫌'+PC_FLAVOR[b.down]+' −20%']:['未读到口味'];
   if(b?.off.length)parts.push('已关 '+b.off.map(k=>PC_FACTS.moves[k][0]).join('、'));
+  if(b?.untyped)parts.push('待选择属性');
   if(b?.factory)parts.push('糖果工厂占用');
   return parts.join(' · ');
 }
@@ -74,8 +75,8 @@ function rankInfo(s,index,target){
   const row=s?.mons[index];
   if(!row)return null;
   const [id,level,rank,shiny,place]=row,meta=DB.mon[id],info=PC_FACTS.species[id];
-  const grade=PC_RARITY[meta?.[3]];
-  if(grade==null||!info||rank<0||rank>=5)return null;
+  const grade=id===287||id===288?1:PC_RARITY[meta?.[3]];
+  if(s.training?.[index]?.untyped||grade==null||!info||rank<0||rank>=5)return null;
   const goal=Number.isInteger(target)?Math.min(5,Math.max(rank+1,target)):rank+1;
   const need=(goal*(goal+1)-rank*(rank+1))/2;
   const megaKey={282:'gardevoirite',373:'salamencite',445:'garchompite'}[id];
@@ -163,13 +164,13 @@ function rankCandidates(s,fuse=false){
     const n=stock?p.types.reduce((a,t)=>a+gemSupply(stock,t,p.grade,fuse),0):null;
     p.missing=n==null?null:Math.max(0,p.need-n);
     p.ready=p.level===100&&!p.blocked&&!p.evolves&&p.missing===0;
-    p.priority=1000*(p.ready&&p.stone&&p.goal===5)+300*(p.rank>0||p.stone&&p.shiny)+200*p.ready+
+    p.priority=3000*p.shiny+1000*(p.ready&&p.stone&&p.goal===5)+300*(p.rank>0||p.stone&&p.shiny)+200*p.ready+
       45*p.rank+22*p.shiny+20*(p.place>0)+(p.level||0)/5-100*p.evolves;
   }
   return rows.sort((a,b)=>b.priority-a.priority||a.id-b.id);
 }
 function rankNotes(s){
   if(!s.gems)return [];
-  const a=rankCandidates(s).filter(p=>p.ready&&(p.rank||p.stone&&p.shiny));
-  return a.length?['下一阶现有材料够用（逐只独立核算） · '+a.slice(0,8).map(p=>tagMon(s.mons[p.index])+' → '+PC_RANK[p.goal]+(p.stone&&p.goal===5?' 可触发同色石':'')).join(' / ')]:[];
+  const a=rankCandidates(s).filter(p=>p.shiny&&p.ready);
+  return a.length?['闪光下一阶材料够用（逐只独立核算） · '+a.slice(0,8).map(p=>tagMon(s.mons[p.index])+' → '+PC_RANK[p.goal]+(p.stone&&p.goal===5?' 可触发同色石':'')).join(' / ')]:[];
 }

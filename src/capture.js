@@ -7,7 +7,7 @@ function extractPC(s, time=Date.now(), doc=null){
   if(!Array.isArray(m)||!s.dex||!s.adv)throw Error('没有识别到队伍、图鉴和冒险记录。请选择游戏进度文件。');
   const u=s.under||{},p=s.pension||{},adv=s.adv,mega=s.mega,group=a(s.team);
   const out={schema:'pc-view-1',at:time,chapter:count(adv.chapter),zone:count(adv.zone?.id??adv.zone),special:!!(adv.event||adv.zone||adv.tower||adv.league||adv.elite),money:count(s.money),shards:count(u.shards??s.shards??s.items?.['event-shard']),underBest:count(u.best??u.record),tower:count(s.tower?.best?.floor),battles:count(s.stats?.battles),fruit:count(s.items?.['starf-berry']),berryEnd:s.buffs?.shiny?.key==='starf-berry'&&!(s.buffs.shiny.side==='from'&&s.link?.side==='to')?count(s.buffs.shiny.until):null,mons:[],dex:[],spark:[],gems:null,mega:null,eggs:[],parents:[]};
-  out.extractVersion=18;
+  out.extractVersion=21;
   out.bp=count(s.tower?.bp);
   if(count(s.tower?.top)!=null)out.tower=Math.max(s.tower.top,out.tower??0);
   const rosterIndex=new Map(),busy=new Set(a(s.candy?.run?.mons).map(x=>x?.src).filter(x=>x!=null));
@@ -87,6 +87,7 @@ function extractPC(s, time=Date.now(), doc=null){
   out.daily=readDaily(s,time);
   out.elite=readElite(s);
   out.hunts=readHunts(s,time);
+  if(typeof readPusher==='function')readPusher(s,out,start?roll:null);
   if(typeof readSlots==='function')out.slots=readSlots(s,start?roll:null);
   if(typeof readExchange==='function')readExchange(s,out,rosterIndex);
   out.mines=readMines(s,time,m,doc,rosterIndex);

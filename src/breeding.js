@@ -55,3 +55,84 @@ const PC_NO_EGG=new Set([
   49306,49307,49308,49309,49310,49311,49312,49313,49314,49315,49316,49317,64101,64201,64501,64601,64602,
   64801,64901,64902,64903,64904,71501,71502,72001,73801,73811,73821,73831,73841,77191,90025,90125,90225
 ]);
+
+// v0.6.401. Positions are zero-based within parents. Counters are one-based
+// individual eggs. Two eggs in one nest advance two counters but use one parent.
+const PC_PEN_LEVELS=[60,800,2500,6000,13000,25000,44000];
+const PC_PEN_DITTO=[1.03,1.05,1.08,1.12,1.18,1.25,1.30];
+const PC_PEN_HATCH=[265,260,250,240,230,210,210],PC_PEN_TWO=[5,7,10,13,16,20,25];
+function nurseryEffects(parents,supports){
+  const get=(...ids)=>supports.find(s=>ids.includes(parents[s.slot]?.[0]));
+  const ditto=get(132),hatch=get(113,242,440),feed=get(492),extra=+!!get(494);
+  const rank=s=>s.rank+extra;
+  return {layMinutes:240,hatchMinutes:hatch?PC_PEN_HATCH[rank(hatch)]:270,
+    shinyMult:ditto&&parents[ditto.slot][1]?PC_PEN_DITTO[rank(ditto)]:1,
+    twinPct:hatch?PC_PEN_TWO[rank(hatch)]:0,autoFeed:!!feed,autoBerry:!!feed&&rank(feed)>=4};
+}
+function validNursery(raw,parents,eggs,plan){
+  const nat=(n,max=Number.MAX_SAFE_INTEGER,min=0)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+  const stamp=n=>n===null||nat(n,8640000000000000,1);
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||!Array.isArray(parents)||parents.length>6||
+    !Array.isArray(eggs)||eggs.length>8||typeof raw.legacy!=='boolean')return null;
+  const {legacy,level,points,slots,nests,supportSlots,progressMs}=raw;
+  if(!nat(points)||level!==1+PC_PEN_LEVELS.filter(n=>points>=n).length||
+     !nat(slots,4,1)||!nat(nests,4,1)||!nat(supportSlots,2,1)||
+     !nat(progressMs,14400000)||!Array.isArray(raw.supports)||raw.supports.length>supportSlots||
+     parents.length-raw.supports.length>slots)return null;
+  const supports=[],blocked=new Set();
+  for(const r of raw.supports){
+    if(!r||!nat(r.slot,parents.length-1)||blocked.has(r.slot)||!nat(r.rank,5)||!stamp(r.until))return null;
+    supports.push({slot:r.slot,rank:r.rank,until:r.until});blocked.add(r.slot);
+  }
+  if(!Array.isArray(raw.eggs)||raw.eggs.length!==eggs.length)return null;
+  const packed=[];
+  for(const [i,r] of raw.eggs.entries()){
+    if(!r||r.slot!==i||typeof r.twin!=='boolean'||!stamp(r.at))return null;
+    if(r.twin&&(i===0||packed[i-1].twin||packed[i-1].at!==r.at||eggs[i][0]!==eggs[i-1][0]||eggs[i][0]===17201))return null;
+    const no=nat(r.no,Number.MAX_SAFE_INTEGER,1)?r.no:null;
+    packed.push({slot:i,at:r.at,twin:r.twin,no,berry:r.berry===true,bred:r.bred===true});
+  }
+  if(packed.filter(e=>!e.twin).length>nests)return null;
+  const fx=nurseryEffects(parents,supports);
+  if(Object.keys(fx).some(k=>raw[k]!==fx[k]))return null;
+  const hasDitto=supports.some(r=>parents[r.slot][0]===132);
+  if(plan&&(!plan.reason&&!hasDitto||plan.rows?.some(([slot])=>blocked.has(slot))||
+      plan.spiky?.windows?.some(([,slot])=>blocked.has(slot))||blocked.has(plan.spiky?.current?.[1])))return null;
+  if(!Array.isArray(raw.twins)||raw.twins.length>50||!fx.twinPct&&raw.twins.length)return null;
+  const twins=[];
+  for(const no of raw.twins){
+    if(!nat(no,101,2)||twins.length&&no<=twins.at(-1)+1)return null;
+    const a=plan?.rows?.[no-2],b=plan?.rows?.[no-1];
+    if(plan&&(!a||a[1]===17201||no<=100&&(!b||a[0]!==b[0]||a[1]!==b[1])||
+      plan.spiky?.windows?.some(([n])=>n===no)))return null;
+    twins.push(no);
+  }
+  const d=raw.dittoPlan;
+  if(!d||typeof d.eligible!=='boolean'||d.eligible&&!hasDitto)return null;
+  const dittoPlan={eligible:d.eligible};
+  for(const key of ['natural','boosted']){
+    const n=d[key],second=d[key+'Twin'];
+    if(n!==null&&(!d.eligible||!nat(n,6000,1))||typeof second!=='boolean'||
+       second&&(!fx.twinPct||n===null||n<2))return null;
+    dittoPlan[key]=n;dittoPlan[key+'Twin']=second;
+  }
+  if(d.natural!==null&&(d.boosted===null||d.boosted>d.natural||
+     d.boosted===d.natural&&d.naturalTwin!==d.boostedTwin))return null;
+  return {legacy,level,points,slots,nests,supportSlots,progressMs,supports,eggs:packed,...fx,twins,dittoPlan};
+}
+// The game consumes one queued berry per egg, both at the moment the nest is
+// filled. To cover only the second egg, the first must still be covered.
+function nurseryFeed(s,limit=75){
+  const plan=s?.eggPlan;
+  if(!plan||plan.reason||!Array.isArray(plan.rows))return [];
+  const twins=new Set(s.nursery?.twins||[]),requests=[];
+  for(let i=0;i<Math.min(limit,plan.rows.length);i++){
+    const no=i+1;
+    if(plan.rows[i][2]!==1||no<=plan.queued)continue;
+    const first=twins.has(no)?no-1:no;
+    if(requests.at(-1)?.no!==first)requests.push({no:first,count:0,targets:[]});
+    const r=requests.at(-1);
+    r.targets.push(no);r.count=no-Math.max(first-1,plan.queued);
+  }
+  return requests;
+}

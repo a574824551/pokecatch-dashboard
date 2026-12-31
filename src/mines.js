@@ -1,8 +1,8 @@
 // Project the game's public expedition records and the visible loan picker.
 // Local identifiers are only used for joins and never copied to the output.
 function readMines(s,time,roster,doc,rosterIndex){
-  const u=s.under, list=x=>Array.isArray(x)?x:[], num=x=>Number.isSafeInteger(x)&&x>=0?x:null;
-  if(!u||typeof u!=='object')return null;
+  const hasMine=s.under&&typeof s.under==='object'&&!Array.isArray(s.under);
+  const u=hasMine?s.under:{}, list=x=>Array.isArray(x)?x:[], num=x=>Number.isSafeInteger(x)&&x>=0?x:null;
   const themes=['flooded','volcanic','crystal','dark','ancient','galleries',
     'lush','industrial','frozen','ossuary','hideout','meteor'];
   const theme=x=>themes.includes(x)?x:null;
@@ -15,7 +15,7 @@ function readMines(s,time,roster,doc,rosterIndex){
     const [chapter,badge]=PC_ELITE_LEAGUES[key];
     if(unlocked>chapter||list(badges).includes(badge))progressDex=end;
   }
-  // v0.6.35 stores up to four teams per theme. Drop timestamps and all raw identifiers.
+  // v0.6.401 stores up to four teams per theme. Drop timestamps and all raw identifiers.
   const records={};
   for(const key of themes){
     const log=u.log?.[key],runs=num(log?.n);
@@ -44,6 +44,7 @@ function readMines(s,time,roster,doc,rosterIndex){
   const active=new Set(),spent=new Set(),used=[],usedIndices=[],slots=[];
   const identity=r=>Array.isArray(r)?{uid:r[0],id:r[1],level:r[2],...r[7]}:r;
   const row=o=>[o.id,num(o.level),num(o.rank)??0,+(o.shiny===true||o.shiny===1)];
+  // The new helper flag belongs to a pension row. Its Pokémon is still in row.mon.
   const pool=[...roster,...list(s.pension?.mons).map(x=>x?.mon),...list(s.link?.stash?.mons)];
   const byUid=new Map(pool.map(identity).filter(x=>x&&x.uid!=null).map(x=>[String(x.uid),x]));
   if(!reset)for(const [uid,flag] of Object.entries(u.used||{}))if(flag)spent.add(uid);
@@ -70,57 +71,95 @@ function readMines(s,time,roster,doc,rosterIndex){
     used.push(row(o));
     if(rosterIndex?.has(uid))usedIndices.push(rosterIndex.get(uid));
   }
-  const result={remaining,limit,resetAt:hi,slots,used,friends:null,partial:false,records,deepest,progressDex,
+  // A legendary picker may be visible before the first expedition is saved.
+  const result={remaining,limit:hasMine?limit:null,resetAt:hi,slots:hasMine?slots:[],used,friends:null,partial:false,records,deepest,progressDex,
     usedIndices:usedIndices.length===used.length?usedIndices:null};
+  // The underground and legendary team pickers share the same lend tab.
+  // Offers only show a subset of stats. The game saves a keyed copy when a
+  // loan is placed in a team. Names and portrait text are not reliable joins.
   const picker=doc?.querySelector?.('#evt-pick.open');
   const root=picker?.querySelector?.('#evt-lend');
-  if(!root||root.hidden||!picker.querySelector('#evt-seg [data-tab="lend"].on'))return result;
+  const hidden=e=>!e||e.hidden||e.closest?.('[hidden],[aria-hidden="true"]')||
+    e.style?.display==='none'||e.style?.visibility==='hidden';
+  const opened=!hidden(picker)&&!hidden(root)&&!!picker.querySelector('#evt-seg [data-tab="lend"].on');
+  const keyOK=k=>typeof k==='string'&&/^f:[^:\s]+:[^:\s]+$/.test(k);
+  const copies=s.fl?.copies;
+  const selected=new Set([...list(s.road),...Object.values(s.eventTeams||{}).flatMap(list)].filter(keyOK));
+  if(!opened&&(!selected.size||!copies))return hasMine?result:null;
+  const cells=opened?Array.from(root.querySelectorAll('.evt-lend-grid .pc-cell[data-uid]')).filter(c=>!hidden(c)):[];
+  const slotsShown=opened?Array.from(picker.querySelectorAll('#evt-team .slot.lent[data-uid]')).filter(c=>!hidden(c)):[];
+  if(opened&&!cells.length&&!slotsShown.length&&(!root.querySelector('.pg-empty')||
+    /登录|登入|sign in|connecte-toi/i.test(root.textContent)))return hasMine?result:null;
   const normal=t=>String(t||'').normalize('NFKC').replace(/[\s·・•.。'’★☆﹣-]/g,'').toLowerCase();
   const names=new Map(Object.entries(PC_LABELS).map(([i,x])=>[normal(x),Number(i)]).filter(([k])=>k));
   const friends=[],numbers=new Map(),keys=new Set(),fl=different(s.fl?.day)?{}:s.fl?.used||{};
-  // Three daily uses per lender, including Pokémon no longer visible in the picker.
-  // A dispatched loan already counts in fl.used. Do not deduct the active team again.
   const loanDay=s.fl?.day===day||different(s.fl?.day),loans=new Map();
   const lender=uid=>uid.slice(2,uid.lastIndexOf(':'));
+  // Three daily uses per lender, including offers no longer visible. An
+  // expedition is already counted in fl.used. Do not deduct it a second time.
   if(loanDay)for(const key of Object.keys(fl)){
-    if(!key.startsWith('f:'))continue;
+    if(!keyOK(key))continue;
     const owner=lender(key);
     loans.set(owner,(loans.get(owner)||0)+1);
   }
-  const selected=list(Object.values(s.eventTeams||{})).flat().filter(id=>typeof id==='string'&&id.startsWith('f:'));
-  const cells=root.querySelectorAll('.evt-lend-grid .pc-cell[data-uid]');
-  const total=Number(picker.querySelector('#evt-seg [data-tab="lend"] em')?.textContent??NaN);
-  if(!cells.length&&!root.querySelector('.pg-empty'))return result;
-  if(!cells.length&&/登录|登入|sign in|connecte-toi/i.test(root.textContent))return result;
   const group=key=>{if(!numbers.has(key))numbers.set(key,numbers.size+1);return numbers.get(key);};
-  for(const cell of cells){
-    const uid=cell.dataset.uid||'';
-    if(!uid.startsWith('f:')||keys.has(uid))continue;
-    keys.add(uid);
-    const title=(cell.title||'').split(/\s+·\s+/)[0];
+  function append(uid,cell=null,inTeam=false){
+    if(!keyOK(uid)||keys.has(uid))return;
+    if(friends.length>=2000){result.partial=true;return}
+    const raw=copies&&Object.hasOwn(copies,uid)?copies[uid]:null;
+    const copy=raw&&(!raw.uid||raw.uid===uid)&&num(raw.id)&&PC_LABELS[raw.id]?raw:null;
+    if(!cell&&!copy)return;
+    const title=inTeam?'':(cell?.title||'').split(/\s+·\s+/)[0];
     const label=title.match(/^(.+?)\s*(?:Lv\.?|Nv\.?|等级|等級|レベル|L[vV])\s*(\d{1,3})\s*$/iu);
-    const img=Array.from(cell.querySelectorAll('img, [data-id]')).find(x=>!x.closest('.evt-lend-face'));
-    const sprite=img?.getAttribute('src')?.match(/\/(?:sprites|pokemon|mons|art)\/(?:shiny\/)?(?:shiny-)?(\d{1,6})(?:-shiny)?\.(?:webp|png|gif)(?:$|\?)/i);
-    let id=names.get(normal(label?.[1]));
-    if(!id&&sprite&&PC_LABELS[+sprite[1]])id=+sprite[1];
-    if(!id){result.partial=true;continue;}
-    const head=cell.closest('.evt-lend-grid')?.previousElementSibling;
+    // Skip badges, stars and trainer portraits even if they precede the sprite.
+    const image=cell&&Array.from(cell.querySelectorAll('img, [data-id]')).filter(x=>!x.closest('.evt-lend-face'))
+      .map(x=>x.getAttribute('src')?.match(/(?:^|\/)(?:sprites|pokemon|mons|art)\/(?:shiny\/)?(?:shiny-)?(\d{1,6})(?:-shiny)?\.(?:webp|png|gif)(?:$|[?#])/i))
+      .find(x=>x&&PC_LABELS[+x[1]]);
+    const id=image?+image[1]:names.get(normal(label?.[1]||cell?.querySelector('.name')?.textContent))||copy?.id;
+    if(!id){result.partial=true;return}
+    const rn=cell?.querySelector('.rk-n')?.textContent.trim().normalize('NFKC')||'';
+    const numeral=['','I','II','III','IV','V'].indexOf(rn);
+    const savedRank=copy?.rank??0;
+    const rank=rn?(numeral>=0?numeral:/^[0-5]$/.test(rn)?+rn:null):
+      (!cell||inTeam)?num(savedRank)!=null&&savedRank<=5?savedRank:null:0;
+    const shown=label?.[2]||cell?.querySelector('.lvl:not(.evt-cd),.lv')?.textContent.match(/\d{1,3}/)?.[0];
+    const level=shown?Number(shown):num(copy?.level);
+    const shiny=!!cell?.querySelector('.shiny-ico,.shiny-mk,.mon-sh,[data-shiny="1"]')||!!image&&/shiny/i.test(image[0])||
+      (!cell||inTeam&&!image)&&(copy?.shiny===true||copy?.shiny===1);
+    const consistent=copy&&copy.id===id&&copy.level===level&&(copy.rank??0)===rank&&
+      (copy.shiny===true||copy.shiny===1)===shiny;
+    // Keep a real zero separate from unknown. Friendship bonuses never
+    // substitute for the lender's regional shiny bonus or taste values.
+    const sb=consistent&&shiny&&num(copy.sb)!=null&&copy.sb<=20?copy.sb:null;
+    const taste=consistent&&copy.taste?cleanTraining({down:copy.taste.h,up:copy.taste.up}):null;
+    const head=cell?.closest('.evt-lend-grid')?.previousElementSibling;
     const bonus=head?.querySelector('em')?.textContent?.match(/(\d+)\s*%/);
     const hearts=Number(head?.querySelector('.fg-hb span')?.textContent??NaN);
-    const rn=cell.querySelector('.rk-n')?.textContent.trim().normalize('NFKC')||'';
-    const rank=['','I','II','III','IV','V'].indexOf(rn);
-    const level=Number(label?.[2]||cell.querySelector('.lvl:not(.evt-cd)')?.textContent.match(/\d{1,3}/)?.[0]);
     const owner=lender(uid),left=loanDay?Math.max(0,3-(loans.get(owner)||0)):null;
-    const state=active.has(uid)?'busy':spent.has(uid)||fl[uid]||left===0?'used':cell.classList.contains('evt-lock')?
+    const state=active.has(uid)?'busy':spent.has(uid)||fl[uid]||left===0?'used':
+      !cell?'unknown':cell.classList.contains('evt-lock')?
       (/今天已借|今日已借|已派出|emprunté|borrowed today/i.test(cell.title)?'used':'locked'):'ready';
-    const shiny=!!cell.querySelector('.shiny-ico,.shiny-mk,.mon-sh,[data-shiny="1"]')||/shiny/i.test(img?.getAttribute('src')||'');
-    friends.push({no:group(owner),left,id,level:level>=1&&level<=100?level:null,
-      rank:rank>=0?rank:/^[0-5]$/.test(rn)?+rn:null,shiny:+shiny,
-      bonus:bonus?+bonus[1]:[0,3,6,10,15][hearts]??null,state});
+    keys.add(uid);
+    friends.push({no:group(owner),left,id,level:level>=1&&level<=100?level:null,rank,shiny:+shiny,
+      bonus:bonus&&+bonus[1]<=100?+bonus[1]:[0,3,6,10,15][hearts]??null,state,sb,
+      taste:taste?.down?{h:taste.down,up:taste.up}:null});
   }
-  result.partial ||= !!picker.querySelector('#evt-search')?.value?.trim()||
-    (Number.isFinite(total)&&friends.filter(m=>m.state==='ready').length<total)||
-    !!picker.querySelector('#evt-team .slot.lent')||selected.some(id=>!keys.has(id)&&active.has(id));
+  for(const cell of cells)append(cell.dataset.uid,cell);
+  // A chosen Pokémon disappears from the offer grid but remains in a slot.
+  // In a closed picker only saved selections are observable. Never infer
+  // availability from the mere presence of yesterday's cached team.
+  for(const cell of slotsShown)append(cell.dataset.uid,cell,true);
+  if(!opened){
+    for(const uid of selected)append(uid);
+    if(!friends.length)return hasMine?result:null;
+    result.partial=true;
+  }else{
+    const total=Number(picker.querySelector('#evt-seg [data-tab="lend"] em')?.textContent??NaN);
+    result.partial ||= !!picker.querySelector('#evt-search')?.value?.trim()||
+      (Number.isFinite(total)&&friends.filter(m=>m.state==='ready').length<total)||
+      !!picker.querySelector('#evt-team .slot.lent:not([data-uid])')||
+      [...selected].some(id=>!keys.has(id)&&active.has(id));
+  }
   result.friends=friends;
   return result;
 }

@@ -149,3 +149,24 @@ td:nth-child(-n+3){white-space:nowrap}tr:hover{background:#f6faf6}#stones td:nth
 .spikyList>div{display:grid;gap:3px;background:#fffefa;padding:10px 13px;border-radius:9px}
 .spikyList b{font-size:17px}.spikyList small{color:#806231}.eggTable .spikySlot{color:#92600b;font-weight:600}
 @media(max-width:620px){.spikyList{grid-template-columns:1fr}.spikyList>div{grid-template-columns:1fr auto;align-items:center}.spikyPanel{padding:12px}.spikyList b{font-size:15px}}
+
+/* 2.0 | 辅助位、双蛋和闪光备战 */
+.v20grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px;margin:12px 0}
+.v20tile{min-width:0;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:13px;border:1px solid var(--edge);background:linear-gradient(145deg,#f3faf5,#fbfcfa);overflow-wrap:anywhere}
+.v20tile b{font-size:18px;font-weight:680;line-height:1.55;color:var(--green)}
+.v20tile p{font-size:13px;line-height:1.7;margin:3px 0}
+.v20tile small,.v20tile span,#dittoGuide small{color:var(--muted);font-size:12px}
+.v20tile button{align-self:start;margin-top:6px}
+.v20line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding:7px 0}
+#sparkSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sparkSteps .v20tile:first-child{background:#edf9ee;border-color:#9bcba6}
+#sparkSteps .v20tile small:last-of-type{margin-top:auto}
+#sparkSteps strong{font-size:13px}
+#compat{margin-bottom:12px}
+#parkView .v20park{margin:12px 0;padding:14px;border-radius:15px;background:#f6f8f4}
+#parkView .v20tile{background:white}
+#eggAction .eggTip small{overflow-wrap:anywhere}
+@media(max-width:880px){#sparkSteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#sparkSteps{grid-template-columns:minmax(0,1fr)}#parkView .v20grid{grid-template-columns:repeat(2,minmax(0,1fr))}#parkView .v20tile{padding:10px}#parkView .v20tile b{font-size:15px}}
+
+.v20extra{grid-column:1/-1;padding:6px 2px 0}.v20extra h3{margin:0}.v20extra .v20line{margin-top:7px;align-items:center;font-size:13px}.v20extra .v20line strong{color:var(--green)}

@@ -31,19 +31,22 @@ function exShortcuts(ids,caption){
 function exForecast(s,first){
   if(!s)return '';
   const p=s.eggPlan;
-  if(!s.parents?.some(x=>x[0]===132))return '<div class="exCall exWarn">想孵指定家族，先安排百变怪和对应的亲本。</div>';
+  if(!s.nursery)return '<p class="muted">旧摘要无法区分辅助与寄放。请用 2.1 重新提取后再试排亲本。</p>';
+  if(!s.nursery.supports.some(h=>s.parents[h.slot]?.[0]===132))return '<div class="exCall exWarn">想孵指定家族，百变怪放辅助位，对应亲本放寄放位。</div>';
   if(!exUI.shiny)return '<p class="muted">按同色普通亲本推荐。实际孵出的颜色以游戏为准。</p>';
   const ix=p?.rows?.findIndex(r=>r[2]>0&&s.parents[r[0]]?.[1])??-1;
   if(ix<0)return '<p class="muted">'+(p?.rows?.length?'当前预测范围内没有已命中的异色亲本蛋。':'未读到逐颗预测，仍可根据现有亲本选择家族。')+'</p>';
   const [slot,baby,mode]=p.rows[ix],total=p.laid+p.waiting+ix+1;
-  const berry=mode===2?'自然命中，不必喂果':p.queued>ix?'已有果效覆盖':(p.stock===0?'缺靛莓果，':'')+'在这颗生成前喂 1 颗靛莓果';
-  const parked=first&&s.parents.findIndex(([id,star])=>id===first.unit.id&&star);
+  const before=ix-(s.nursery.twins.includes(ix+1)?1:0);
+  const task=nurseryFeed(s,ix+1).find(o=>o.targets.includes(ix+1));
+  const berry=mode===2?'自然命中，不必喂果':p.queued>ix?'已有果效覆盖':s.nursery.autoBerry?'核对谢米自动喂果':(p.stock!=null&&p.stock<task.count?'缺靛莓果，':'')+'在第 '+(before+1)+' 颗生成前喂 '+task.count+' 颗靛莓果';
+  const parked=first&&s.parents.findIndex(([id,star],i)=>id===first.unit.id&&star&&!s.nursery.supports.some(h=>h.slot===i));
   const switchTip=first&&first.unit.id!==s.parents[slot][0]&&baby!==17201?
-    '如果要孵'+cn(first.unit.root)+'，'+(ix?'等前 '+ix+' 颗新蛋生成后，':'')+'在这颗生成前'+
-    (parked>=0?'把第 '+(parked+1)+' 格和第 '+(slot+1)+' 格对调':'将第 '+(slot+1)+' 格换成★'+cn(first.unit.id))+
+    '如果要孵'+cn(first.unit.root)+'，'+(before?'等前 '+before+' 颗新蛋生成后，':'')+'在这窝生成前'+
+    (parked>=0?'把第 '+guestNumber(s,parked)+' 格和第 '+guestNumber(s,slot)+' 格对调':'将第 '+guestNumber(s,slot)+' 格换成★'+cn(first.unit.id))+
     '。保持有效亲本数量不变，换后再提取核对。':'';
   return '<div class="exCall"><b>预计第 '+(ix+1)+' 颗新蛋 · 累计第 '+total+' 颗</b>　'+esc(berry)+
-    '<small>按摘要中的排列，第 '+(slot+1)+' 格 ★'+esc(cn(s.parents[slot][0]))+' → '+esc(cn(baby))+'。'+esc(switchTip)+'以游戏孵化结果为准。</small></div>';
+    '<small>按摘要中的排列，第 '+guestNumber(s,slot)+' 格 ★'+esc(cn(s.parents[slot][0]))+' → '+esc(cn(baby))+'。'+esc(switchTip)+'以游戏孵化结果为准。</small></div>';
 }
 function exLeaders(s,star,now,compact=false){
   const groups=exGeneralEggs(s,star,now);
@@ -157,7 +160,8 @@ function renderExchange(){
   if(s)put('exLeaders',exLeaders(s,star,now));
   exUI.limits={};exUI.view=on?exTarget(s,id,star,now,val('exSort')):null;
   if(!id){
-    put('exSummary',empty('没有匹配的可指定目标。试试其他名称、编号或稀有度。传说、Mega 等不可交换的形态已排除。'));
+    const ditto=star&&['132','百变怪'].includes(exStrip(val('exQuery')));
+    put('exSummary',ditto?'<div class="exCall"><b>★百变怪不开放异色交换</b><small>可挂关都 05 / 09，或用一只百变怪当辅助、另一只当亲本。</small><button class="link" data-jump="nursery">去培育屋试算 →</button></div>':empty('没有匹配的可指定目标。试试其他名称、编号或稀有度。传说、Mega 等不可交换的形态已排除。'));
     put('exFamily','');$('exNotice').textContent='';return;
   }
   const v=exUI.view,grade=exGrade(id),price=exScore(id,star,now);
@@ -170,7 +174,7 @@ function renderExchange(){
   put('exFamily',family.length>1?exShortcuts(family,'同系比价'):'');
   $('exNotice').textContent=!s?'可先查询目标评分。导入游戏摘要后，按你实际持有的精灵比较交换与孵蛋路线。':
     (star?'卡洛斯热度 ×'+exValue(exKalos(now))+'，按今天计算。':'普通色按独立规则估值。')+
-    (s.trade?' 已读取收藏和占用情况。':' 旧摘要按中性个体值估算，可能漏掉收藏。用 1.8 书签重新提取可补全。');
+    (s.trade?' 已读取收藏和占用情况。':' 旧摘要按中性个体值估算，可能漏掉收藏。用 2.1 书签重新提取可补全。');
   if(!on)return;
   exShowOffers();exShowHatch();
 }

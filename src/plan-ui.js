@@ -8,18 +8,18 @@ function renderQuick(){
   const s=dx&&snap;
   $('quickPlan').hidden=!s;
   if(!s)return;
-  const m=s.mines,d=s.daily,available=rankCandidates(s).filter(x=>x.ready&&(x.rank>0||x.stone&&x.shiny));
+  const m=s.mines,d=s.daily,available=rankCandidates(s).filter(x=>x.shiny&&x.ready);
   const ready=available[0],pending=s.elite?.leagues.reduce((a,x)=>a+x.pending.length,0);
   const stale=d&&d.resetAt<=Date.now();
   const direct=(dest,title,info)=>'<button data-jump="'+dest+'"><small>'+esc(title)+'</small><b>'+esc(info)+' <span>→</span></b></button>';
   put('quickPlan',direct('today',d?'每日机会 · 联盟待选 '+planNum(pending)+' 颗':'今日与精英',
-    !d?'用 1.8 版补全进度':stale?'已跨日，请重新提取':'方块'+showRuns(d.bloc)+' · 工厂'+showRuns(d.candy))+
-    direct('budget','升阶预算 · '+(s.gems?'单只试算':'库存未知'),ready?cn(ready.id)+' 可升 '+PC_RANK[ready.goal]+(ready.stone&&ready.goal===5?' · 同色石':''):'查看目标与缺口')+
+    !d?'用 2.1 版补全进度':stale?'已跨日，请重新提取':'方块'+showRuns(d.bloc)+' · 工厂'+showRuns(d.candy))+
+    direct('budget','升阶预算 · '+(s.gems?'单只试算':'库存未知'),ready?'★'+cn(ready.id)+' 可升 '+PC_RANK[ready.goal]+(ready.stone&&ready.goal===5?' · 同色石':''):'查看目标与缺口')+
     direct('mines','地下通道 · '+mineTrips(m),collectTime(m,Date.now())||(tripWaves(m).length?'分批派出 '+tripWaves(m).join('＋'):'查看坑位和借宠')));
 }
 function renderToday(){
   const d=snap?.daily,now=Date.now(),stale=d&&d.resetAt<=now;
-  const update=empty('请用 1.8 版本的书签或扩展重新提取。旧摘要里没有这项记录。');
+  const update=empty('请用 2.1 版本的书签或扩展重新提取。旧摘要里没有这项记录。');
   $('todayReset').textContent=d?stamp(d.resetAt)+' 刷新 · 北京时间':'';
   $('todayReset').classList.toggle('star',!!stale);
   if(!d){
@@ -55,7 +55,7 @@ function renderToday(){
 function renderElite(){
   const e=snap?.elite,t=val('gemType');
   if(!e){
-    put('eliteSources',empty('用 1.8 版重新提取后，可核对待选宝石、联盟首通和首领奖励。'));
+    put('eliteSources',empty('用 2.1 版重新提取后，可核对待选宝石、联盟首通和首领奖励。'));
     put('leagueCards','');put('bossCards','');return;
   }
   const {pending,leagues,bosses}=eliteSources(e,t);
@@ -85,6 +85,7 @@ function renderBudget(){
   const ok=!!(s&&dx);
   if(!ok)pcQueue=[];
   const {result,stock}=rankBudget(s,pcQueue,fuse);
+  renderSparkPrep(ok?s:null,stock);
   $('clearPlan').disabled=!result.length;
   const step=(action,i,title,disabled=false)=>'<button data-act="'+action+'" data-idx="'+i+'" '+(disabled?'disabled':'')+'>'+title+'</button>';
   const gradeHint=p=>GRADES[p.grade]+' · '+p.types.map(t=>TYPES[t]).join(' / ');
@@ -104,7 +105,7 @@ function renderBudget(){
       (offers?'<p>'+offers+'</p>':'')+
       (p.conversions.length?'<p>合成　'+p.conversions.map(c=>TYPES[c.type]+' · '+GRADES[c.from]+' ×'+c.n*3+' → '+GRADES[c.from+1]+' ×'+c.n).join('　')+'</p>':'')+
       (p.grade===3&&p.missing>0?p.types.map(t=>'<button class="link" data-type="'+t+'">查传说'+TYPES[t]+'来源 →</button>').join('　'):'')+
-      '<small>'+esc(rankConditions(p))+' · 需升阶 '+(p.goal-p.rank)+' 次</small></div>';
+      sparkAlt(p,s)+'<small>'+esc(rankConditions(p))+' · 需升阶 '+(p.goal-p.rank)+' 次</small></div>';
   });
   put('planned',items.join('')||empty(ok?'在下方选一只精灵，试算下一阶或直升Ⅴ阶。计划只在这个页面保留。':'请先读取摘要。'));
   const used=new Set(pcQueue.map(x=>x.index)),query=val('rankSearch'),pick=val('rankFilter');
@@ -114,7 +115,7 @@ function renderBudget(){
   $('rankCount').textContent=rows.length+' 只';$('rankMore').hidden=rows.length<=pcLimit;
   put('rankChoices',rows.slice(0,pcLimit).map(p=>'<div class="pcCandidate"><div class="line"><b>'+esc(tagMon(s.mons[p.index]))+'</b>'+
     '<span class="pill '+(p.missing?'amber':'')+'">'+(p.missing==null?'库存未知':p.missing?'差 '+p.missing+' 颗':'材料够用')+'</span></div>'+
-    '<p>'+gradeHint(p)+' · 下一阶需 '+p.need+' 颗</p><small>'+esc(rankConditions(p))+'</small>'+
+    '<p>'+gradeHint(p)+' · 下一阶需 '+p.need+' 颗</p>'+sparkAlt(p,s)+'<small>'+esc(rankConditions(p))+'</small>'+
     '<div class="options">'+step('next',p.index,'加入 '+PC_RANK[p.goal]+' 阶')+(p.goal<5?step('max',p.index,'算到Ⅴ阶'):'')+'</div></div>').join('')||empty('暂时没有匹配的精灵。'));
 }
 function rankConditions(p){
@@ -152,6 +153,7 @@ function renderPitCard(p,i){
     '<small>'+MINE_TYPES[p.theme].map(k=>TYPES[k]).join(' · ')+(record?'　最高 '+record.best+' 层':'')+'</small>'+
     '<div class="pitCrew">'+line+'</div><div class="pitScore"><strong>平均 '+p.depth+' 层</strong>　约 '+p.minutes+' 分钟<br>'+
     '约 '+Math.round(p.shards)+' 碎片 · '+Math.round(p.shards*60/p.minutes)+' / 小时</div>'+
+    (p.geodes?'<small>晶洞 '+p.geodes.reduce((a,b)=>a+b,0).toFixed(1)+' 个 · 传说 '+p.geodes[3].toFixed(2)+' · 至尊 '+p.geodes[4].toFixed(2)+'</small>':'')+
     '<small>过 200 / 250 / 300 层</small><small>'+[p.p200,p.p250,p.p300].map(pct).join('　/　')+'</small></div>';
 }
 function renderDraft(){
@@ -183,12 +185,13 @@ function renderDraft(){
   const skipped=plan.skipped?.length?' · 本轮跳过 '+plan.skipped.map(b=>b.index+' 号'+mineName(b.theme)).join('、'):'';
   const info=plan.picks.length?'<div class="pitTotal"><div><strong>'+(plan.preview?'收回后预排':'建议派 '+plan.picks.length+' 队')+
     ' · 约 '+Math.round(plan.shards)+' 碎片</strong><br>从派出到齐收约 '+plan.minutes+' 分钟 · '+Math.round(60*plan.shards/plan.minutes)+' 碎片 / 小时'+skipped+
+    (plan.geodes?'<br>预计 '+Math.round(plan.rareCandy)+' 颗神奇糖果 · 传说晶洞 '+plan.geodes[3].toFixed(2)+' 个 · 至尊晶洞 '+plan.geodes[4].toFixed(2)+' 个':'')+
     '</div><button id="pitTaste">看这批的口味</button></div>':'';
   put('draftLines',(plan.reason?'<p class="pitNotice">'+esc(plan.reason)+'</p>':'')+
     (plan.reserved.length?'<p class="muted">预留给普通坑　'+esc(plan.reserved.map(x=>x.label).join('、'))+'</p>':'')+
     (!stale&&m.remaining&&borrow?(!m.friends?'<p class="star">未读到好友借宠，当前只排自有精灵。展开「好友借出的」并清空筛选，再提取一次即可加入。</p>':
       m.partial?'<p class="star">借宠名单可能不全，仅纳入本次可见的精灵。</p>':
-      m.friends.some(f=>f.left==null)?'<p class="muted">旧摘要未记录每位好友的剩余额度，已扣除可见借用。请用 1.8 版重读后确认。</p>':''):'')+
+      m.friends.some(f=>f.left==null)?'<p class="muted">旧摘要未记录每位好友的剩余额度，已扣除可见借用。请用 2.1 版重读后确认。</p>':''):'')+
     info+(plan.picks.length?'<div class="draftGrid">'+plan.picks.map(renderPitCard).join('')+'</div>'+
     '<p class="muted">按预计耗时从长到短排列。每支入选队伍抽样 '+plan.picks[0].runs+' 次，层数、过关率和碎片为估算。换掉一只会重排整轮。</p>':''));
 }
@@ -196,6 +199,7 @@ function setupPlan(){
   for(const [t,name] of Object.entries(TYPES))$('gemType').add(new Option(name,t));
   $('gemType').value='water';$('gemType').onchange=renderElite;
   $('allowFuse').onchange=renderBudget;
+  $('sparkGroup').onchange=renderBudget;
   for(const id of ['rankFilter','rankShiny','rankSearch'])$(id).oninput=()=>{pcLimit=24;renderBudget()};
   $('rankMore').onclick=()=>{pcLimit+=24;renderBudget()};
   $('clearPlan').onclick=()=>{pcQueue=[];renderBudget()};
@@ -227,6 +231,7 @@ function setupPlan(){
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('button');if(!b)return;
     if(b.dataset.jump)show(b.dataset.jump);
+    if(b.dataset.shine)openSparkPath(Number(b.dataset.shine));
     if(b.dataset.type){$('gemType').value=b.dataset.type;show('today');$('gemType').scrollIntoView?.({block:'center'})}
     const i=Number(b.dataset.idx),action=b.dataset.act;
     if(!action)return;

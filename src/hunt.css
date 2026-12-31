@@ -25,3 +25,9 @@
 .huntLogRow{grid-template-columns:1fr auto}.huntBar{grid-template-columns:86px 1fr 68px;gap:7px}
 .huntBar b{font-size:13px}#bossOutput .stat b{font-size:20px}
 }
+.huntRaidRow{display:grid;grid-template-columns:minmax(170px,1fr) 1fr 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #e2eee7}
+.huntRaidRow small{display:block}.huntRaidRow button,#huntWorld button{color:var(--green);padding:9px}
+.huntGroup+.huntGroup{margin-top:12px;border-top:2px solid #badac9}
+.huntPicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px;margin:10px 0}
+.huntPicks span{font-size:13px;color:#235943;background:#fafffc;padding:7px 9px;border:1px solid #d9eadf;border-radius:8px}
+@media(max-width:650px){.huntRaidRow{grid-template-columns:1fr 1fr}.huntRaidRow div{grid-column:1/-1}.huntRaidRow button{font-size:13px}}

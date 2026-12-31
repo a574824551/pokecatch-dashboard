@@ -10,7 +10,7 @@ const PC_ELITE_LEAGUES={
 };
 // The ordered types determine which gem is awarded. Ordinary story bosses,
 // roaming bosses and eligible alternate forms share the same reward tiers.
-// The four Deoxys forms share one entry. Arceus and Genesect drives have no elite track.
+// The four Deoxys forms share one entry. Arceus has a separate edition track. Genesect drives have none.
 const PC_ELITE_TYPES={
   144:'ice flying',145:'electric flying',146:'fire flying',150:'psychic',151:'psychic',
   243:'electric',244:'fire',245:'water',249:'psychic flying',250:'fire flying',251:'psychic grass',
@@ -171,4 +171,31 @@ function eliteLines(e){
   }
   lines.push('同一联盟档位只能选一颗。首领限时和轮换以游戏为准。');
   return lines;
+}
+
+// Shared by both projections. Weekly bosses are chosen as a group; capture
+// histories remain separate for every form and for each colour.
+const PC_RAID_GROUPS=[[71501,71502],[77191],[73801,73811],[73821,73831,73841]];
+function huntRaidGroup(id){return PC_RAID_GROUPS.find(ids=>ids.includes(id))?.slice()||[]}
+const PC_ARCEUS_TYPES=['normal','fire','water','grass','electric','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
+function worldRecord(raw){
+  if(!raw||typeof raw!=='object')return null;
+  const ed=n=>Number.isInteger(n)&&n>0&&n<=100000?n:null;
+  const trio=x=>Array.isArray(x)&&x.length===3&&x.every(k=>PC_ARCEUS_TYPES.includes(k))&&new Set(x).size===3?x.slice():[];
+  const picks=[],seen=new Set();
+  for(const p of (Array.isArray(raw.picks)?raw.picks:[]).slice(0,208)){
+    const of=trio(p?.of);
+    if(!ed(p?.ed)||![1,2,3,4].includes(p?.t)||!of.length||seen.has(p.ed+'/'+p.t))continue;
+    seen.add(p.ed+'/'+p.t);picks.push({ed:p.ed,t:p.t,of});
+  }
+  const edition=ed(raw.edition),tier=edition&&eliteTier(raw.tier)?raw.tier:0;
+  const fallAt=edition&&Number.isSafeInteger(raw.fallAt)&&raw.fallAt>0&&raw.fallAt<8500000000000000?raw.fallAt:null;
+  const second=!!edition&&(raw.second===true||tier>0);
+  return {edition,fallAt,second,types:second?trio(raw.types):[],tier,picks,full:raw.full===true};
+}
+function raidRecord(raw){
+  const week=raw?.week,boss=raw?.boss;
+  if(!huntRaidGroup(boss).length||typeof week!=='string'||!/^\d{4}-\d\d-\d\d$/.test(week))return null;
+  const date=new Date(week);
+  return date.getUTCDay()===2&&date.toISOString().slice(0,10)===week?{week,boss}:null;
 }

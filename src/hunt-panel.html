@@ -1,17 +1,31 @@
 <article id="boss" hidden>
 <section>
-<div class="line"><h2>神兽捕获</h2><span id="huntBadge" class="pill">未选择目标</span></div>
+<div class="line"><h2>神兽捕获</h2><button id="duelFromHunt">模拟这个目标的阵容 →</button><span id="huntBadge" class="pill">未选择目标</span></div>
 <p id="huntSource" class="muted"></p>
 <div class="huntControls">
-<label>捕获阶段<select id="bossType"><option value="shiny">闪光神兽 · 1%</option><option value="normal">普通定点神兽</option><option value="mega">传说 Mega / 原始首次</option><option value="world">阿尔宙斯捕获期</option><option value="custom">自定义单球概率</option></select></label>
+<label>捕获阶段<select id="bossType"><option value="shiny">闪光神兽（含轮换）</option><option value="normal">普通定点神兽</option><option value="mega">传说 Mega / 原始首次</option><option value="world">阿尔宙斯捕获期</option><option value="custom">自定义单球概率</option></select></label>
 <label id="huntTargetLabel">目标<select id="huntTarget"></select></label>
 <label>胜后单球概率 %<input id="ratePct" type="number" min="0" max="100" step="any" value="1" readonly></label>
 <label id="huntFailLabel">此前连续未中球数<input id="huntMiss" type="number" min="0" max="100000000" step="1" value="0"></label>
 <label>未来有效投球数<input id="wins" type="number" min="1" max="1000000" step="1" value="100"></label>
 </div>
 <div id="huntInfo"></div>
+<div id="huntAdvice"></div>
 <div id="bossOutput" aria-live="polite"></div>
 <p id="bossHint" class="muted"></p>
+</section>
+<section>
+<div class="line"><h2>周二传说团战</h2><span class="pill" id="raidWeek"></span></div>
+<p class="muted" id="raidNote"></p>
+<div id="huntRaid"></div>
+<p class="muted">通关卡洛斯并持有对应本体后挑战。同组可分别打，首次捕获与闪光各自累计，换周也保留。先抓普通，再过精英Ⅴ，最后挂闪光。</p>
+</section>
+<section>
+<div class="line"><h2>阿尔宙斯</h2><span class="pill amber">本地最后记录</span></div>
+<div id="huntWorld"></div>
+<p class="muted">第一道盾破后有 24 小时。先抓本期普通或集齐 18 种普通形态，才能参加二盾。二盾三条血依次揭晓属性，每天最多出手 3 次，同一只不能重复用。破盾后总窗口延至 48 小时，精英Ⅰ至Ⅳ各自三选一至尊宝石，Ⅴ解锁闪光捕获。每期可抓一只闪光。</p>
+<label>二盾当前属性　<select id="huntShield"></select></label>
+<div id="huntShieldTeam"></div>
 </section>
 <!-- PRIVATE_REPLAY -->
 <section>
@@ -26,7 +40,7 @@
 <p id="huntSpeed"></p>
 <div id="huntTimeline" aria-live="polite"></div>
 <p class="muted">按有效投球的平均速度估算，战败和未投球的场次不累积捕获次数。昼夜以北京时间计算。超过 8 小时游戏仅补算最近 8 小时，若跨过关门时间请提前回游戏。月相、世界首领开放期和轮换资格请在游戏中核对。</p>
-<details class="pcMore"><summary>哪些操作会影响离线结果？</summary><p>离线补算使用账号和离线起点。合成存档实测中，起点仅差 1 毫秒，命中就从第 47 球变成第 74 球。战斗进度、换人、招式、状态、暴击和命中也可能改变后续过程。线上战斗不能用这个方法预测。仅凭累计球数不能推算哪一球会抓到。</p><p>矿坑在派队时独立模拟，等计时不会逐层占用主线随机数。派队时若改变队员或最后动作时间，仍会影响结果。离线培育屋在冒险补算后处理。闪光神兽单球固定 1%，捕获果不加成。</p></details>
+<details class="pcMore"><summary>哪些操作会影响离线结果？</summary><p>离线补算使用账号和离线起点。0.6.401 的一组合成存档中，起点相差 1 毫秒，首次捕获所需时间相差约 48 秒。战斗进度、换人、招式、状态、暴击和命中也可能改变后续过程。线上战斗不能用这个方法预测。仅凭累计球数不能推算哪一球会抓到。</p><p>矿坑在派队时独立模拟，等计时不会逐层占用主线随机数。派队时若改变队员或最后动作时间，仍会影响结果。离线培育屋在冒险补算后处理。常规闪光神兽单球固定 1%，传说 Mega 和原始团战另有累加，捕获果均不加成。</p></details>
 </section>
 <section><div class="line"><h2>已记录的投球</h2><label><input id="huntHistory" type="checkbox"> 显示已捕获</label></div>
 <div id="huntLog"></div>
